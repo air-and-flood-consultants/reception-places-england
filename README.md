@@ -3,7 +3,7 @@
 **How many children will start at this primary school in the next three years, and how far can you trust the answer?**
 
 Fewer children are starting school in England, and unevenly. Council place planners, governors and academy trusts must plan classes and budgets years ahead.
-London's boroughs expect reception places needed to fall by about 2.5% between 2025/26 and 2029/30, and by 6.4% in inner London, in
+London's boroughs expect reception places needed to fall by about 2.5% between 2025/26 and 2029/30, and in inner London by 6.4% over four years, in
 [London Councils' report of February 2026](https://www.londoncouncils.gov.uk/news-and-press-releases/2026/sharp-decline-london-pupil-numbers-puts-school-standards-risk).
 Those are figures for whole areas. This tool gives a likely range for each of 15,715 state primary and all-through schools, for January 2027, 2028 and 2029,
 and shows what the same method would have said in the past beside what happened.
@@ -27,6 +27,9 @@ Every forecast in the test uses only what was known three years before. We teste
 - **Births nearby say little about one school.** Moving a school's intake by the change in births around it made the forecast worse, not better: 5.3 children out, against 5.2.
   Used only to choose the range, births narrowed nothing and improved its score by about 1%.
 - **London is the hardest.** There the average was 7.1 children out and 4.7 too high, and simply repeating last year's intake did better, at 6.7. The range still held 80%.
+
+- **Areas differ.** Births near schools for January 2029 are 5% fewer across England than those behind the last three intakes. They are 7% fewer in London and 8% fewer in the South West.
+  In Leeds they are 6% fewer, and in Bradford next door 1% more. This is about areas, and says little about any one school.
 
 Typical error in children for each school, January 2023 to 2026:
 
@@ -101,9 +104,9 @@ reception/bin/python -m pip install "reception-places-england[mcp] @ https://git
 Forecasts for single schools exist. We did not find one that is open, covers all of England and shows its past errors for each school.
 
 - The Greater London Authority makes [projections for each school](https://moderngov.harrow.gov.uk/documents/s166419/Background%20papers%20-%20Annexe%203%20-%20School%20Roll%20Projections%20Methodology%202020.pdf)
-  for the London boroughs that subscribe. They know where each school's pupils live, which open data does not.
+  for the London boroughs that [subscribe](https://data.london.gov.uk/dataset/gla-school-roll-projection-service-templates). They know where each school's pupils live, which open data does not.
 - The Department for Education publishes [how close each council's forecast came](https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/5cd4a1df-d2da-4268-8442-f66db3235f41), for whole councils.
-- Some councils publish their own. [Essex](https://www.essex.gov.uk/school-organisation-and-place-planning/school-forecast-data) gives forecasts by group of schools and reports how close they came.
+- Some councils publish their own. [Essex](https://www.essex.gov.uk/school-organisation-and-place-planning/school-forecast-data) gives primary and secondary forecasts to 2036, with a separate paper on how accurate they have been.
 - [Brighton and Hove admissions model](https://github.com/adamdennett/bh-school-model) is open, and is about who goes to which secondary school in one city.
 
 If your council has its own forecast, it knows things this one cannot. Use this as a check on it, not in place of it. If you know of another open one, please open an issue and we will link to it.

@@ -98,6 +98,14 @@ def test_the_method_findings():
     assert f"about {d[0]:.1f} km for the tenth of schools with the shortest distance, {d[1]:.1f} km for the middle school and 10 km or more" in FLAT_METHOD and d[2] >= 10
 
 
+def test_births_near_schools():
+    near, region, council = M["births_for_2029_near_schools"], M["births_for_2029_by_region"], M["births_for_2029_by_council"]
+    assert f"are {pct(-near['england'])} fewer across England than" in FLAT
+    assert f"They are {pct(-region['London'])} fewer in London and {pct(-region['South West'])} fewer in the South West. In Leeds they are {pct(-council['Leeds'])} fewer, and in Bradford next door {pct(council['Bradford'])} more" in FLAT
+    low, high = min(region, key=region.get), max(region, key=region.get)
+    assert f"it gives {pct(-near['england'], 1)} fewer for England. By region it runs from {pct(-region[low], 1)} fewer in the {low} to {pct(-region[high], 1)} fewer in the {high}. {pct(near['schools_with_fewer'])} of schools" in FLAT_METHOD
+
+
 def test_the_smaller_tables():
     for r, v in M["by_region_3_years"].items():
         assert row(METHOD, r) == [f"{v['typical_error']:.2f}", f"{v['too_high_by']:.2f}", f"{v['last']:.2f}", f"{v['trees']:.2f}", pct(v["inside"])], r

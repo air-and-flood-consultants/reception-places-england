@@ -142,3 +142,7 @@ Schools that fill one class of 30 are among the easiest. Those a little above on
 
 Births behind the intake of January 2027 are 1.8% more than those behind January 2026. For January 2028 they are 1.8% fewer, and for January 2029 2.0% fewer. The schools counted here had 568,310 children in reception in
 January 2026, 14% fewer than in January 2017, the highest year since 2012.
+
+**Near schools.** The page and the README also compare births near each school for January 2029 with those behind its last three intakes, January 2024 to 2026. Each school counts by its average intake. That is a different
+comparison from the one above, against three years and not one, and it gives 5.0% fewer for England. By region it runs from 8.3% fewer in the South West to 1.9% fewer in the West Midlands. 84% of schools have fewer
+births nearby than before.
