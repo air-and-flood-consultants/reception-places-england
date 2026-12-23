@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+.venv/
+.DS_Store
+
+# scratch programs
+scripts/_*.py
+
+# raw downloads, if a relative --raw folder put them inside data/
+data/*/

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reception-places-england"
+version = "0.1.0"
+description = "How many children are likely to start at each state primary school in England in the next three years, with every past forecast beside what happened"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Air & Flood Consultants" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyproj>=3.6"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+build = ["requests>=2.31", "openpyxl", "geopandas", "rasterio", "scipy>=1.11", "scikit-learn>=1.4"]
+test = ["pytest", "scipy>=1.11"]
+
+[project.scripts]
+reception-places = "reception_places.cli:main"
+reception-places-mcp = "reception_places.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reception_places"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "reception_places/data"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

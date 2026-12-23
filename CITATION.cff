@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it."
+title: "reception-places-england: likely reception intakes at state primary schools in England, three years ahead, with past errors"
+authors:
+  - name: "Air & Flood Consultants"
+version: 0.1.0
+date-released: 2026-12-23
+license: Apache-2.0
+repository-code: "https://github.com/air-and-flood-consultants/reception-places-england"
+keywords:
+  - school place planning
+  - pupil projections
+  - primary schools
+  - reception
+  - births
+  - forecasting
+  - open data
+  - England

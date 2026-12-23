@@ -1,0 +1,708 @@
+{
+ "published": "mean3",
+ "margin_set_before_the_test": 0.1,
+ "choice_2020_to_2022": {
+  "years_ahead_1": {
+   "forecasts": 47267,
+   "last": {
+    "typical_error": 4.24,
+    "too_high_by": 0.41,
+    "within_5": 0.724
+   },
+   "trend": {
+    "typical_error": 5.63,
+    "too_high_by": -0.14,
+    "within_5": 0.622
+   },
+   "last_births": {
+    "typical_error": 4.47,
+    "too_high_by": 0.18,
+    "within_5": 0.681
+   },
+   "mean3": {
+    "typical_error": 3.95,
+    "too_high_by": 0.93,
+    "within_5": 0.739
+   },
+   "mean3_births": {
+    "typical_error": 4.09,
+    "too_high_by": 0.35,
+    "within_5": 0.719
+   },
+   "line": {
+    "typical_error": 3.84,
+    "too_high_by": 0.5,
+    "within_5": 0.734
+   },
+   "trees": {
+    "typical_error": 3.54,
+    "too_high_by": 0.49,
+    "within_5": 0.761
+   }
+  },
+  "years_ahead_2": {
+   "forecasts": 47140,
+   "last": {
+    "typical_error": 4.51,
+    "too_high_by": 0.86,
+    "within_5": 0.712
+   },
+   "trend": {
+    "typical_error": 7.43,
+    "too_high_by": -0.45,
+    "within_5": 0.558
+   },
+   "last_births": {
+    "typical_error": 4.71,
+    "too_high_by": 0.43,
+    "within_5": 0.669
+   },
+   "mean3": {
+    "typical_error": 4.44,
+    "too_high_by": 1.55,
+    "within_5": 0.708
+   },
+   "mean3_births": {
+    "typical_error": 4.56,
+    "too_high_by": 0.52,
+    "within_5": 0.688
+   },
+   "line": {
+    "typical_error": 4.23,
+    "too_high_by": 0.87,
+    "within_5": 0.709
+   },
+   "trees": {
+    "typical_error": 4.08,
+    "too_high_by": 0.82,
+    "within_5": 0.722
+   }
+  },
+  "years_ahead_3": {
+   "forecasts": 46963,
+   "last": {
+    "typical_error": 4.99,
+    "too_high_by": 1.59,
+    "within_5": 0.69
+   },
+   "trend": {
+    "typical_error": 9.51,
+    "too_high_by": 0.58,
+    "within_5": 0.487
+   },
+   "last_births": {
+    "typical_error": 5.16,
+    "too_high_by": 0.53,
+    "within_5": 0.646
+   },
+   "mean3": {
+    "typical_error": 4.99,
+    "too_high_by": 2.09,
+    "within_5": 0.678
+   },
+   "mean3_births": {
+    "typical_error": 5.08,
+    "too_high_by": 0.68,
+    "within_5": 0.653
+   },
+   "line": {
+    "typical_error": 4.78,
+    "too_high_by": 1.61,
+    "within_5": 0.682
+   },
+   "trees": {
+    "typical_error": 4.62,
+    "too_high_by": 1.24,
+    "within_5": 0.691
+   }
+  }
+ },
+ "test_2023_to_2026": {
+  "years_ahead_1": {
+   "forecasts": 63071,
+   "last": {
+    "typical_error": 4.56,
+    "too_high_by": 0.75,
+    "within_5": 0.692
+   },
+   "trend": {
+    "typical_error": 5.95,
+    "too_high_by": 0.13,
+    "within_5": 0.588
+   },
+   "last_births": {
+    "typical_error": 4.72,
+    "too_high_by": -0.39,
+    "within_5": 0.649
+   },
+   "mean3": {
+    "typical_error": 4.24,
+    "too_high_by": 1.42,
+    "within_5": 0.708
+   },
+   "mean3_births": {
+    "typical_error": 4.44,
+    "too_high_by": -0.67,
+    "within_5": 0.672
+   },
+   "line": {
+    "typical_error": 4.11,
+    "too_high_by": 0.68,
+    "within_5": 0.705
+   },
+   "trees": {
+    "typical_error": 3.77,
+    "too_high_by": 0.5,
+    "within_5": 0.735
+   }
+  },
+  "years_ahead_2": {
+   "forecasts": 62974,
+   "last": {
+    "typical_error": 4.86,
+    "too_high_by": 1.5,
+    "within_5": 0.68
+   },
+   "trend": {
+    "typical_error": 7.74,
+    "too_high_by": 0.63,
+    "within_5": 0.523
+   },
+   "last_births": {
+    "typical_error": 5.03,
+    "too_high_by": -0.69,
+    "within_5": 0.628
+   },
+   "mean3": {
+    "typical_error": 4.71,
+    "too_high_by": 1.99,
+    "within_5": 0.681
+   },
+   "mean3_births": {
+    "typical_error": 4.89,
+    "too_high_by": -0.82,
+    "within_5": 0.636
+   },
+   "line": {
+    "typical_error": 4.49,
+    "too_high_by": 0.91,
+    "within_5": 0.685
+   },
+   "trees": {
+    "typical_error": 4.35,
+    "too_high_by": 0.51,
+    "within_5": 0.689
+   }
+  },
+  "years_ahead_3": {
+   "forecasts": 62854,
+   "last": {
+    "typical_error": 5.3,
+    "too_high_by": 2.06,
+    "within_5": 0.656
+   },
+   "trend": {
+    "typical_error": 9.66,
+    "too_high_by": 0.9,
+    "within_5": 0.448
+   },
+   "last_births": {
+    "typical_error": 5.46,
+    "too_high_by": -0.83,
+    "within_5": 0.593
+   },
+   "mean3": {
+    "typical_error": 5.21,
+    "too_high_by": 2.5,
+    "within_5": 0.653
+   },
+   "mean3_births": {
+    "typical_error": 5.33,
+    "too_high_by": -0.83,
+    "within_5": 0.603
+   },
+   "line": {
+    "typical_error": 4.92,
+    "too_high_by": 1.16,
+    "within_5": 0.661
+   },
+   "trees": {
+    "typical_error": 4.76,
+    "too_high_by": 0.49,
+    "within_5": 0.663
+   }
+  }
+ },
+ "best_simple_in_the_test": "mean3",
+ "gain_over_best_simple_3_years": {
+  "line": {
+   "gain": 0.055,
+   "range_95pct": [
+    0.049,
+    0.062
+   ]
+  },
+  "trees": {
+   "gain": 0.086,
+   "range_95pct": [
+    0.077,
+    0.096
+   ]
+  }
+ },
+ "gain_of_trees_over_line_3_years": {
+  "gain": 0.033,
+  "range_95pct": [
+   0.028,
+   0.037
+  ]
+ },
+ "gain_of_published_over_last_3_years": {
+  "gain": 0.017,
+  "range_95pct": [
+   0.007,
+   0.027
+  ]
+ },
+ "trees_pass_the_margin": false,
+ "gain_of_trees_1_year": {
+  "gain": 0.111,
+  "range_95pct": [
+   0.103,
+   0.12
+  ]
+ },
+ "by_year_3_years": {
+  "2023": {
+   "last": {
+    "typical_error": 4.92,
+    "too_high_by": 1.59,
+    "within_5": 0.684
+   },
+   "trend": {
+    "typical_error": 9.31,
+    "too_high_by": 0.36,
+    "within_5": 0.469
+   },
+   "last_births": {
+    "typical_error": 5.06,
+    "too_high_by": -0.08,
+    "within_5": 0.634
+   },
+   "mean3": {
+    "typical_error": 4.89,
+    "too_high_by": 1.96,
+    "within_5": 0.673
+   },
+   "mean3_births": {
+    "typical_error": 4.97,
+    "too_high_by": -0.07,
+    "within_5": 0.649
+   },
+   "line": {
+    "typical_error": 4.62,
+    "too_high_by": 1.04,
+    "within_5": 0.684
+   },
+   "trees": {
+    "typical_error": 4.46,
+    "too_high_by": 0.63,
+    "within_5": 0.688
+   }
+  },
+  "2024": {
+   "last": {
+    "typical_error": 5.17,
+    "too_high_by": 1.92,
+    "within_5": 0.666
+   },
+   "trend": {
+    "typical_error": 9.72,
+    "too_high_by": 1.54,
+    "within_5": 0.45
+   },
+   "last_births": {
+    "typical_error": 5.45,
+    "too_high_by": -1.21,
+    "within_5": 0.596
+   },
+   "mean3": {
+    "typical_error": 4.98,
+    "too_high_by": 2.15,
+    "within_5": 0.671
+   },
+   "mean3_births": {
+    "typical_error": 5.21,
+    "too_high_by": -0.85,
+    "within_5": 0.613
+   },
+   "line": {
+    "typical_error": 4.78,
+    "too_high_by": 0.99,
+    "within_5": 0.675
+   },
+   "trees": {
+    "typical_error": 4.69,
+    "too_high_by": 0.3,
+    "within_5": 0.668
+   }
+  },
+  "2025": {
+   "last": {
+    "typical_error": 5.46,
+    "too_high_by": 2.22,
+    "within_5": 0.64
+   },
+   "trend": {
+    "typical_error": 9.81,
+    "too_high_by": 0.87,
+    "within_5": 0.438
+   },
+   "last_births": {
+    "typical_error": 5.59,
+    "too_high_by": -1.02,
+    "within_5": 0.577
+   },
+   "mean3": {
+    "typical_error": 5.35,
+    "too_high_by": 2.82,
+    "within_5": 0.641
+   },
+   "mean3_births": {
+    "typical_error": 5.41,
+    "too_high_by": -0.95,
+    "within_5": 0.59
+   },
+   "line": {
+    "typical_error": 5.04,
+    "too_high_by": 1.3,
+    "within_5": 0.647
+   },
+   "trees": {
+    "typical_error": 4.88,
+    "too_high_by": 0.57,
+    "within_5": 0.651
+   }
+  },
+  "2026": {
+   "last": {
+    "typical_error": 5.64,
+    "too_high_by": 2.49,
+    "within_5": 0.632
+   },
+   "trend": {
+    "typical_error": 9.79,
+    "too_high_by": 0.86,
+    "within_5": 0.436
+   },
+   "last_births": {
+    "typical_error": 5.72,
+    "too_high_by": -1.02,
+    "within_5": 0.566
+   },
+   "mean3": {
+    "typical_error": 5.61,
+    "too_high_by": 3.06,
+    "within_5": 0.627
+   },
+   "mean3_births": {
+    "typical_error": 5.73,
+    "too_high_by": -1.44,
+    "within_5": 0.56
+   },
+   "line": {
+    "typical_error": 5.24,
+    "too_high_by": 1.32,
+    "within_5": 0.637
+   },
+   "trees": {
+    "typical_error": 5.01,
+    "too_high_by": 0.47,
+    "within_5": 0.645
+   }
+  }
+ },
+ "trees_other_settings_3_years": {
+  "councils left out": {
+   "typical_error": 4.76,
+   "gain": 0.086
+  },
+  "fewer leaves": {
+   "typical_error": 4.77,
+   "gain": 0.084
+  },
+  "more leaves": {
+   "typical_error": 4.76,
+   "gain": 0.087
+  },
+  "half the rounds": {
+   "typical_error": 4.77,
+   "gain": 0.084
+  },
+  "first year 2015": {
+   "typical_error": 4.76,
+   "gain": 0.086
+  }
+ },
+ "left_out_3_years": {
+  "no_reception_by_then": 378,
+  "typical_error_if_counted_as_zero": 5.27,
+  "too_new_to_forecast": 668,
+  "share_too_new": 0.011
+ },
+ "by_size_3_years": [
+  {
+   "average_intake": "under 12",
+   "forecasts": 5233,
+   "typical_error": 2.83,
+   "too_high_by": -0.04,
+   "within_5": 0.862,
+   "error_as_share": 0.343,
+   "inside": 0.846
+  },
+  {
+   "average_intake": "12 to 19",
+   "forecasts": 7375,
+   "typical_error": 3.64,
+   "too_high_by": 0.83,
+   "within_5": 0.74,
+   "error_as_share": 0.248,
+   "inside": 0.804
+  },
+  {
+   "average_intake": "20 to 27",
+   "forecasts": 8998,
+   "typical_error": 4.59,
+   "too_high_by": 1.33,
+   "within_5": 0.663,
+   "error_as_share": 0.198,
+   "inside": 0.829
+  },
+  {
+   "average_intake": "28 to 39",
+   "forecasts": 14388,
+   "typical_error": 3.91,
+   "too_high_by": 1.79,
+   "within_5": 0.721,
+   "error_as_share": 0.133,
+   "inside": 0.832
+  },
+  {
+   "average_intake": "40 to 54",
+   "forecasts": 9539,
+   "typical_error": 7.72,
+   "too_high_by": 3.62,
+   "within_5": 0.435,
+   "error_as_share": 0.176,
+   "inside": 0.794
+  },
+  {
+   "average_intake": "55 to 69",
+   "forecasts": 11255,
+   "typical_error": 4.98,
+   "too_high_by": 3.25,
+   "within_5": 0.69,
+   "error_as_share": 0.089,
+   "inside": 0.834
+  },
+  {
+   "average_intake": "70 or more",
+   "forecasts": 6066,
+   "typical_error": 9.65,
+   "too_high_by": 6.96,
+   "within_5": 0.468,
+   "error_as_share": 0.117,
+   "inside": 0.804
+  }
+ ],
+ "by_region_3_years": {
+  "East Midlands": {
+   "forecasts": 6027,
+   "typical_error": 5.09,
+   "too_high_by": 2.44,
+   "within_5": 0.654,
+   "last": 5.3,
+   "trees": 4.68,
+   "inside": 0.817
+  },
+  "East of England": {
+   "forecasts": 7317,
+   "typical_error": 5.16,
+   "too_high_by": 1.95,
+   "within_5": 0.663,
+   "last": 5.18,
+   "trees": 4.76,
+   "inside": 0.82
+  },
+  "London": {
+   "forecasts": 6809,
+   "typical_error": 7.05,
+   "too_high_by": 4.72,
+   "within_5": 0.574,
+   "last": 6.69,
+   "trees": 6.08,
+   "inside": 0.798
+  },
+  "North East": {
+   "forecasts": 3329,
+   "typical_error": 5.04,
+   "too_high_by": 2.27,
+   "within_5": 0.631,
+   "last": 5.35,
+   "trees": 4.65,
+   "inside": 0.814
+  },
+  "North West": {
+   "forecasts": 9490,
+   "typical_error": 4.47,
+   "too_high_by": 2.03,
+   "within_5": 0.689,
+   "last": 4.73,
+   "trees": 4.16,
+   "inside": 0.84
+  },
+  "South East": {
+   "forecasts": 9260,
+   "typical_error": 5.37,
+   "too_high_by": 2.22,
+   "within_5": 0.652,
+   "last": 5.35,
+   "trees": 5.01,
+   "inside": 0.817
+  },
+  "South West": {
+   "forecasts": 7086,
+   "typical_error": 5.13,
+   "too_high_by": 2.59,
+   "within_5": 0.657,
+   "last": 5.22,
+   "trees": 4.61,
+   "inside": 0.809
+  },
+  "West Midlands": {
+   "forecasts": 6760,
+   "typical_error": 4.76,
+   "too_high_by": 1.99,
+   "within_5": 0.678,
+   "last": 4.97,
+   "trees": 4.5,
+   "inside": 0.834
+  },
+  "Yorkshire and the Humber": {
+   "forecasts": 6776,
+   "typical_error": 4.95,
+   "too_high_by": 2.46,
+   "within_5": 0.655,
+   "last": 5.15,
+   "trees": 4.47,
+   "inside": 0.833
+  }
+ },
+ "councils_3_years": {
+  "councils": 153,
+  "average_beats_last_in": 95,
+  "trees_beat_average_in": 141,
+  "trees_beat_average_by_a_tenth_in": 56,
+  "with_100_forecasts": 150,
+  "inside_lowest_and_highest": [
+   0.67,
+   0.9
+  ]
+ },
+ "range": {
+  "wanted": 0.8,
+  "by_year_3_years": {
+   "2023": {
+    "inside": 0.835,
+    "below": 0.077,
+    "above": 0.088,
+    "typical_width": 15.5,
+    "range_score": 1.141
+   },
+   "2024": {
+    "inside": 0.828,
+    "below": 0.078,
+    "above": 0.095,
+    "typical_width": 15.7,
+    "range_score": 1.168
+   },
+   "2025": {
+    "inside": 0.819,
+    "below": 0.09,
+    "above": 0.091,
+    "typical_width": 15.7,
+    "range_score": 1.183
+   },
+   "2026": {
+    "inside": 0.802,
+    "below": 0.104,
+    "above": 0.094,
+    "typical_width": 15.5,
+    "range_score": 1.22
+   }
+  },
+  "years_ahead_1": {
+   "inside": 0.824,
+   "below": 0.091,
+   "above": 0.084,
+   "typical_width": 13.0,
+   "range_score": 0.994
+  },
+  "years_ahead_2": {
+   "inside": 0.82,
+   "below": 0.092,
+   "above": 0.089,
+   "typical_width": 14.1,
+   "range_score": 1.081
+  },
+  "years_ahead_3": {
+   "inside": 0.821,
+   "below": 0.087,
+   "above": 0.092,
+   "typical_width": 15.6,
+   "range_score": 1.178
+  },
+  "size_only_3_years": {
+   "inside": 0.814,
+   "below": 0.108,
+   "above": 0.077,
+   "typical_width": 15.4,
+   "range_score": 1.228
+  },
+  "size_and_last_intake_3_years": {
+   "inside": 0.814,
+   "below": 0.109,
+   "above": 0.077,
+   "typical_width": 15.2,
+   "range_score": 1.193
+  },
+  "councils_left_out_3_years": {
+   "inside": 0.82,
+   "below": 0.088,
+   "above": 0.092,
+   "typical_width": 15.6,
+   "range_score": 1.179
+  }
+ },
+ "read_too_high_share_3_years": 0.572,
+ "read_too_low_share_3_years": 0.367,
+ "england": {
+  "schools_with_a_forecast": 15771,
+  "schools_with_a_reception_2026": 15855,
+  "children_2026": 568310,
+  "highest_year": 2017,
+  "children_then": 659432,
+  "change_since": -0.138,
+  "average_intake_2026": 35.8,
+  "births_behind_each_year_against_2026": {
+   "2027": 0.018,
+   "2028": -0.018,
+   "2029": -0.02
+  },
+  "schools_averaging_28_to_32": 2382,
+  "their_middle_range_2029": [
+   22,
+   31
+  ]
+ }
+}

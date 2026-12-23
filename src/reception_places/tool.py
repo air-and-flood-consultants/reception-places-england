@@ -1,0 +1,210 @@
+"""The three questions this tool answers, as plain functions that return plain dictionaries.
+
+``school``   how many children are likely to be in reception at this school in each of the next three years, and how good were past forecasts?
+``council``  the same for every school in a council area, in alphabetical order
+``near``     the same for the schools around a spot
+"""
+
+from __future__ import annotations
+
+import math
+import re
+
+import numpy as np
+import pandas as pd
+
+from . import tables
+from .model import SIZES
+
+LAST = 2026
+AHEAD = (2027, 2028, 2029)
+CHECKED = (2023, 2024, 2025, 2026)
+YEARS = range(2012, LAST + 1)
+REGISTER = "22 December 2026"
+NOTE = (
+    "The range is what became of 8 in 10 earlier schools like this one, so about 1 in 5 falls outside it. It is a forecast of how many children "
+    "will come if things go on as before. It does not know about new homes, a change to the number of places, a school nearby that opens or closes, "
+    "or anything decided since January 2026. It is not the number of places a council must provide, and on its own it is no reason to change a school."
+)
+COVERS = "state primary and all-through schools in England that had a reception class in a January from 2012 to 2026. Independent, special and nursery schools are not covered"
+MATCHED = (
+    "size, whether the last intake was below, near or above the average, and the change in births nearby",
+    "size, and whether the last intake was below, near or above the average",
+    "size",
+)
+
+
+class NotFound(ValueError):
+    """No school or place matches."""
+
+
+def _whole(v):
+    v = float(v)
+    return int(v) if v == int(v) else round(v, 1)
+
+
+def _why_not(r) -> str | None:
+    """The reason there is no forecast, or None."""
+    if np.isnan(r[f"r{LAST}"]):
+        return f"it had no reception class in January {LAST}, the latest count"
+    if str(r.status) != "Open":
+        return f"the schools register of {REGISTER} lists it as '{str(r.status).lower()}'. Ask the council"
+    if not np.isfinite(r.average):
+        return "it has had a reception class for fewer than three Januaries in a row, which is too short to go on"
+    return None
+
+
+def _band(average: float) -> dict:
+    return tables.how_good()["by_size_3_years"][int(np.digitize(average, SIZES))]
+
+
+def _row(r) -> dict:
+    out = {
+        "urn": int(r.urn), "school": r["name"], "council": r.council, "postcode": r.postcode if isinstance(r.postcode, str) else None,
+        "reception_in_january": {y: _whole(r[f"r{y}"]) for y in YEARS if np.isfinite(r[f"r{y}"])},
+    }
+    why = _why_not(r)
+    if why:
+        return {**out, "forecast": None, "why_no_forecast": f"No forecast: {why}."}
+    return {
+        **out,
+        "forecast": {y: {"likely_range": [int(r[f"low{y}"]), int(r[f"high{y}"])], "started": f"September {y - 1}"} for y in AHEAD},
+        "average_of_last_three": round(float(r.average), 1),
+    }
+
+
+def _full(r) -> dict:
+    out = _row(r)
+    if out["forecast"]:
+        for y in AHEAD:
+            out["forecast"][y].update({
+                "earlier_schools_behind_it": int(r[f"cases{y}"]), "matched_on": MATCHED[int(r[f"grouping{y}"])],
+                "births_nearby_against_last_three_intakes": round(float(r[f"births{y}"]) - 1, 2),
+            })
+        b = _band(r.average)
+        out["how_good_three_years_ahead"] = {
+            "schools_with_an_average_intake_of": b["average_intake"], "the_average_was_out_by": b["typical_error"], "and_read_too_high_by": b["too_high_by"],
+        }
+        g = tables.how_good()["by_region_3_years"][r.region]
+        out["how_good_in_this_region"] = {
+            "region": r.region, "the_average_was_out_by": g["typical_error"], "and_read_too_high_by": g["too_high_by"], "last_intake_again_was_out_by": g["last"],
+            "real_intakes_inside_the_range": g["inside"],
+        }
+    checked = [y for y in CHECKED if np.isfinite(r[f"was{y}"]) and np.isfinite(r[f"r{y}"])]
+    out["past_forecasts_three_years_ahead"] = [
+        {"january": y, "made_from": y - 3, "average_then": float(r[f"was{y}"]), "range_then": [int(r[f"waslow{y}"]), int(r[f"washigh{y}"])], "came": _whole(r[f"r{y}"]),
+         "inside": bool(r[f"waslow{y}"] <= r[f"r{y}"] <= r[f"washigh{y}"])}
+        for y in checked
+    ]
+    return {**out, "note": NOTE}
+
+
+def _tidy(q) -> str:
+    return " ".join(str(q).replace("\u2019", "'").split())
+
+
+def _council(name: str) -> str:
+    names = tables.schools().council.unique()
+    want = _tidy(name).lower()
+    for c in names:
+        if c.lower() == want:
+            return c
+    near = sorted(c for c in names if want and want in c.lower())
+    raise NotFound(f"{_tidy(name) or 'A blank'} is not a council that runs schools in England." + (f" Did you mean {', '.join(near[:5])}?" if near else ""))
+
+
+def school(query: str, council: str | None = None) -> dict:
+    """One school by its number (URN), full postcode or name. Several matches come back as a short list to choose from."""
+    s, q = tables.schools(), _tidy(query)
+    if len(q) < 3:
+        raise NotFound("Give a school's name, full postcode or number (URN).")
+    joined = q.replace(" ", "").upper()
+    if q.isdigit():
+        hit = s[(s.urn == int(q)) | s.before.fillna("").str.split().map(lambda v: q in v)]
+    elif re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]?", joined):
+        raise NotFound(f"{q} is a postcode district, not one place. Give a full postcode such as SE1 6HR, or a school's name.")
+    elif re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}", joined):
+        hit = s[s.postcode.fillna("").str.replace(" ", "").str.upper() == joined]
+        if hit.empty:
+            raise NotFound(f"No school in the table has the postcode {q}. This tool looks up schools' own postcodes, not homes. For the schools around a spot, "
+                           f"use 'near' with its latitude and longitude. It covers {COVERS}.")
+    else:
+        names = s.name.str.replace("\u2019", "'").str.lower()
+        hit = s[names == q.lower()]
+        if hit.empty:
+            hit = s[names.str.contains(q.lower(), regex=False)]
+    if council:
+        hit = hit[hit.council == _council(council)]
+    if hit.empty:
+        raise NotFound(f"No school in the table matches {q}. It covers {COVERS}.")
+    if len(hit) > 1:
+        hit = hit.sort_values(["name", "council"])
+        return {"matches": len(hit), "choose_one": [{"urn": int(r.urn), "school": r["name"], "council": r.council, "postcode": r.postcode if isinstance(r.postcode, str) else None}
+                                                    for _, r in hit.head(20).iterrows()]}
+    return _full(hit.iloc[0])
+
+
+def council(name: str) -> dict:
+    """Every school in a council area that had a reception in January 2026, in alphabetical order. Not a ranking."""
+    c = _council(name)
+    d = tables.schools()
+    d = d[(d.council == c) & d[f"r{LAST}"].notna()].sort_values(["name", "urn"])
+    if d.empty:
+        raise NotFound(f"{c} had no school with a reception class in January {LAST}.")
+    rows = [_row(r) for _, r in d.iterrows()]
+    every = tables.schools().query("council == @c")
+    tried = [(every[f"r{y}"] >= every[f"waslow{y}"]) & (every[f"r{y}"] <= every[f"washigh{y}"]) for y in CHECKED]
+    count = sum(int((every[f"r{y}"].notna() & every[f"was{y}"].notna()).sum()) for y in CHECKED)
+    return {
+        "council": c, "schools": len(rows), "with_a_forecast": sum(bool(r["forecast"]) for r in rows),
+        "children_in_reception": {y: _whole(every[f"r{y}"].sum()) for y in (2016, 2021, LAST)},
+        "past_forecasts_here_three_years_ahead": {"tested": count, "real_intakes_inside_the_range": round(sum(int(t.sum()) for t in tried) / count, 2) if count else None},
+        "in_alphabetical_order": rows, "note": NOTE,
+    }
+
+
+def near(x: float, y: float, km: float = 2.0) -> dict:
+    """The schools within ``km`` of a spot in a straight line, nearest first. ``x, y`` are easting and northing, or latitude and longitude."""
+    if not (math.isfinite(km) and 0 < km <= 10):
+        raise NotFound("The distance must be more than 0 and at most 10 km.")
+    e, n = float(x), float(y)
+    if 49 <= e <= 56 and -7 <= n <= 2.5:
+        from pyproj import Transformer
+
+        e, n = Transformer.from_crs(4326, 27700, always_xy=True).transform(n, e)
+    if not tables.in_england(e, n):
+        raise NotFound(f"{x}, {y} is not in England. Give latitude then longitude, or easting then northing in metres.")
+    d = tables.schools()
+    d = d[d[f"r{LAST}"].notna()]
+    away = np.hypot(d.e - e, d.n - n)
+    first = d.loc[away.idxmin()]
+    d = d.assign(away=away)[away <= km * 1000].sort_values(["away", "urn"])
+    if d.empty:
+        raise NotFound(f"No school with a reception class within {km:g} km. The nearest is {first['name']}, {first.council}, {away.min() / 1000:.1f} km away in a straight line.")
+    return {
+        "easting": round(e), "northing": round(n), "within_km": float(km), "schools": len(d),
+        "nearest_first": [{**_row(r), "km_away": round(r.away / 1000, 1)} for _, r in d.head(30).iterrows()],
+        "note": "Distances are straight lines to the school's position in the register. Schools across the border in Wales or Scotland are not listed. " + NOTE,
+    }
+
+
+def sheet(name: str) -> pd.DataFrame:
+    """A council's schools as a table for a spreadsheet. The caution goes in every row, because rows get copied without the page around them."""
+    c = council(name)
+    out = []
+    for r in c["in_alphabetical_order"]:
+        v = {"urn": r["urn"], "school": r["school"], "council": r["council"], "postcode": r["postcode"]}
+        v.update({f"reception_january_{y}": r["reception_in_january"].get(y) for y in range(LAST - 4, LAST + 1)})
+        for y in AHEAD:
+            lo, hi = r["forecast"][y]["likely_range"] if r["forecast"] else (None, None)
+            v[f"likely_low_january_{y}"], v[f"likely_high_january_{y}"] = lo, hi
+        v["no_forecast_because"] = r.get("why_no_forecast")
+        v["caution"] = "Range that held 8 in 10 earlier schools like this one. Does not know of new homes, changed places or closures. Not a reason on its own to change a school. Made December 2026 from the January 2026 count."
+        out.append(v)
+    d = pd.DataFrame(out)
+    whole = [k for k in d if k.startswith("likely_")]
+    d[whole] = d[whole].astype("Int64")
+    return d
+
+
+__all__ = ["school", "council", "near", "sheet", "NotFound"]

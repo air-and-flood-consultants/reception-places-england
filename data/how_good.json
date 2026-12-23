@@ -1,0 +1,150 @@
+{
+ "by_size_3_years": [
+  {
+   "average_intake": "under 12",
+   "forecasts": 5233,
+   "typical_error": 2.83,
+   "too_high_by": -0.04,
+   "within_5": 0.862,
+   "error_as_share": 0.343,
+   "inside": 0.846
+  },
+  {
+   "average_intake": "12 to 19",
+   "forecasts": 7375,
+   "typical_error": 3.64,
+   "too_high_by": 0.83,
+   "within_5": 0.74,
+   "error_as_share": 0.248,
+   "inside": 0.804
+  },
+  {
+   "average_intake": "20 to 27",
+   "forecasts": 8998,
+   "typical_error": 4.59,
+   "too_high_by": 1.33,
+   "within_5": 0.663,
+   "error_as_share": 0.198,
+   "inside": 0.829
+  },
+  {
+   "average_intake": "28 to 39",
+   "forecasts": 14388,
+   "typical_error": 3.91,
+   "too_high_by": 1.79,
+   "within_5": 0.721,
+   "error_as_share": 0.133,
+   "inside": 0.832
+  },
+  {
+   "average_intake": "40 to 54",
+   "forecasts": 9539,
+   "typical_error": 7.72,
+   "too_high_by": 3.62,
+   "within_5": 0.435,
+   "error_as_share": 0.176,
+   "inside": 0.794
+  },
+  {
+   "average_intake": "55 to 69",
+   "forecasts": 11255,
+   "typical_error": 4.98,
+   "too_high_by": 3.25,
+   "within_5": 0.69,
+   "error_as_share": 0.089,
+   "inside": 0.834
+  },
+  {
+   "average_intake": "70 or more",
+   "forecasts": 6066,
+   "typical_error": 9.65,
+   "too_high_by": 6.96,
+   "within_5": 0.468,
+   "error_as_share": 0.117,
+   "inside": 0.804
+  }
+ ],
+ "by_region_3_years": {
+  "East Midlands": {
+   "forecasts": 6027,
+   "typical_error": 5.09,
+   "too_high_by": 2.44,
+   "within_5": 0.654,
+   "last": 5.3,
+   "trees": 4.68,
+   "inside": 0.817
+  },
+  "East of England": {
+   "forecasts": 7317,
+   "typical_error": 5.16,
+   "too_high_by": 1.95,
+   "within_5": 0.663,
+   "last": 5.18,
+   "trees": 4.76,
+   "inside": 0.82
+  },
+  "London": {
+   "forecasts": 6809,
+   "typical_error": 7.05,
+   "too_high_by": 4.72,
+   "within_5": 0.574,
+   "last": 6.69,
+   "trees": 6.08,
+   "inside": 0.798
+  },
+  "North East": {
+   "forecasts": 3329,
+   "typical_error": 5.04,
+   "too_high_by": 2.27,
+   "within_5": 0.631,
+   "last": 5.35,
+   "trees": 4.65,
+   "inside": 0.814
+  },
+  "North West": {
+   "forecasts": 9490,
+   "typical_error": 4.47,
+   "too_high_by": 2.03,
+   "within_5": 0.689,
+   "last": 4.73,
+   "trees": 4.16,
+   "inside": 0.84
+  },
+  "South East": {
+   "forecasts": 9260,
+   "typical_error": 5.37,
+   "too_high_by": 2.22,
+   "within_5": 0.652,
+   "last": 5.35,
+   "trees": 5.01,
+   "inside": 0.817
+  },
+  "South West": {
+   "forecasts": 7086,
+   "typical_error": 5.13,
+   "too_high_by": 2.59,
+   "within_5": 0.657,
+   "last": 5.22,
+   "trees": 4.61,
+   "inside": 0.809
+  },
+  "West Midlands": {
+   "forecasts": 6760,
+   "typical_error": 4.76,
+   "too_high_by": 1.99,
+   "within_5": 0.678,
+   "last": 4.97,
+   "trees": 4.5,
+   "inside": 0.834
+  },
+  "Yorkshire and the Humber": {
+   "forecasts": 6776,
+   "typical_error": 4.95,
+   "too_high_by": 2.46,
+   "within_5": 0.655,
+   "last": 5.15,
+   "trees": 4.47,
+   "inside": 0.833
+  }
+ }
+}
