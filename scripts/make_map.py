@@ -85,9 +85,9 @@ def main():
     order = ["trend", "last_births", "mean3_births", "last", "mean3", "line", "trees"]
     names = {**SIMPLE, "line": "A weighted sum of all the readings", "trees": "Boosted trees (machine learning)"}
     show = [(names[v] + (" (published)" if v == m["published"] else ""), t[v]["typical_error"], v != m["published"]) for v in order]
-    region = s.assign(born=(s.births2029 * s.average), a=s.average.where(s.births2029.notna())).groupby("region")
+    region = s.groupby("region")
     rows = [
-        [r, f"{d[f'r{tool.LAST}'].sum():,.0f}", f"{d[f'r{tool.LAST}'].sum() / tables.schools().query('region == @r')['r2016'].sum() - 1:+.0%}", f"{d.born.sum() / d.a.sum() - 1:+.0%}",
+        [r, f"{d[f'r{tool.LAST}'].sum():,.0f}", f"{d[f'r{tool.LAST}'].sum() / tables.schools().query('region == @r')['r2016'].sum() - 1:+.0%}", f"{m['births_for_2029_by_region'][r]:+.0%}",
          f"{m['by_region_3_years'][r]['typical_error']:.1f}", f"{m['by_region_3_years'][r]['inside']:.0%}"]
         for r, d in region
     ]
@@ -96,7 +96,7 @@ def main():
         title="How many children will start at this primary school in the next three years?",
         lede=f"The likely number of children in reception at {e['schools_with_a_forecast']:,} state primary and all-through schools in England, up to January 2029, as a range. "
         "Each range is what became of 8 in 10 earlier schools like it. It does not know about new homes, changed places or closures, and it is no reason on its own to change a school."
-        '</p><p class="lede"><label>Find a school: <input id="find" type="search" placeholder="Name, or name and council" '
+        '</p><p class="lede" style="max-width:none;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center"><label>Find a school: <input id="find" type="search" placeholder="Name, or name and council" '
         'style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;width:min(320px,100%)"></label> '
         '<label>Go to a council: <select id="go" style="font:inherit;padding:6px;max-width:100%"><option value="">choose</option>'
         + "".join(f'<option value="{i}">{html.escape(c)}</option>' for i, c in enumerate(councils))
@@ -104,13 +104,13 @@ def main():
         '<option value="width">how wide the range is</option></select></label> <span id="found"></span>',
         tiles=[
             (f"{k['years_ahead_3']['inside']:.0%}", "of real intakes from 2023 to 2026 fell inside the range given three years before"),
-            (f"{pub['typical_error']} children", f"is how far out a school's three-year average was, three years ahead. It read {pub['too_high_by']} too high on average"),
+            (f"{pub['typical_error']:.1f} children",f"is how far out a school's three-year average was, three years ahead. It read {pub['too_high_by']:.1f} too high on average"),
             (f"{e['change_since']:.0%}".replace("-", "−"), f"children in reception in January 2026 against the peak of {e['highest_year']}, in the schools counted here"),
         ],
         data={"points": points, "councils": councils},
         map_js=js,
-        legend_html='<div class="legend" id="key"></div><p class="lede" style="margin-top:8px">Births nearby: children born near the school who reach reception by January 2029, against those behind its last '
-        "three intakes. More births do not promise a fuller school.</p>",
+        legend_html='<div class="legend" id="key"></div><p class="lede" style="margin-top:8px">Births nearby: children born near the school who are the right age for reception in January 2029, against '
+        "those who were for its last three intakes. This is about the area, not the school. More births do not promise a fuller school.</p>",
         body='<h2>One school</h2><div class="bars" id="one">Tap a school on the map, or find it by name, to see its intakes since 2012, its likely range and what this method would have said before.</div>'
         "<h2>How far out is each method, three years ahead?</h2><p class=\"lede\">Typical error in children for each school, January 2023 to 2026, using only what was known three years "
         f"before. Shorter is better. Machine learning was {m['gain_over_best_simple_3_years']['trees']['gain']:.1%} better than the simple average. We had set 10% as the least that would make it worth having, "

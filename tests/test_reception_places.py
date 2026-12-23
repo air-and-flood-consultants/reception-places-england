@@ -75,7 +75,7 @@ def test_only_known_outcomes_teach_the_range(past):
 
 
 def test_the_births_editions_were_out_in_time():
-    """Three years ahead needs births to June two years before the forecast; every edition must be dated by 31 December of the year it is made."""
+    """Three years ahead needs births to June two years before the forecast. Each edition was out by the June when that year's school count came out."""
     import sys
 
     pytest.importorskip("requests")
@@ -86,8 +86,8 @@ def test_the_births_editions_were_out_in_time():
     for _, years, day in EDITIONS.values():
         a, *b = re.findall(r"\d{4}", years)
         out.update({y: day for y in range(int(a), int((b or [a])[0]) + 1)})
-    for made in (2020, 2021, 2022, 2023, 2026):
-        assert out[made - 2] <= f"{made}-12-31"
+    for made in range(2020, 2027):
+        assert out[made - 2] <= f"{made}-06-30"
 
 
 def small():
@@ -206,8 +206,9 @@ def test_places_outside_england_are_refused(spot):
 
 
 def test_near_a_spot():
-    a, b = tool.near(51.4971, -0.1040, 1), tool.near(531700, 179270, 1)
-    assert a["schools"] == b["schools"] > 3
+    a = tool.near(51.4971, -0.1040, 1)
+    assert abs(a["easting"] - 531700) < 60 and abs(a["northing"] - 179270) < 60
+    assert tool.near(a["easting"], a["northing"], 1)["schools"] == a["schools"] > 3
     d = [r["km_away"] for r in a["nearest_first"]]
     assert d == sorted(d) and d[-1] <= 1
     with pytest.raises(tool.NotFound, match="The nearest is .* km away"):

@@ -30,6 +30,7 @@ TEST = range(2023, 2027)
 CHOICE = range(2020, 2023)
 PUBLISHED = "mean3"
 MARGIN = 0.10
+FINE = (4, 6, 8, 12, 14, 20, 24, 28, 31, 35, 40, 47, 55, 61, 70, 90)  # only to report where the range does well and badly
 OTHER = {
     "fewer leaves": dict(max_leaf_nodes=7), "more leaves": dict(max_leaf_nodes=31), "half the rounds": dict(max_iter=100),
 }
@@ -70,7 +71,7 @@ def trees():
 
 def miss(v, y):
     e = np.asarray(v) - np.asarray(y)
-    return {"typical_error": round(float(np.abs(e).mean()), 2), "too_high_by": round(float(e.mean()), 2), "within_5": round(float((np.abs(e) <= 5).mean()), 3)}
+    return {"typical_error": round(float(np.abs(e).mean()), 3), "too_high_by": round(float(e.mean()), 3),"within_5": round(float((np.abs(e) <= 5).mean()), 3)}
 
 
 def gain_range(e_new, e_old, council, draws=4000):
@@ -153,6 +154,11 @@ def main():
          "error_as_share": round(float(err[PUBLISHED][size == k].sum() / f.actual[size == k].sum()), 3), **{"inside": inside(f[size == k], f.actual[size == k])["inside"]}}
         for k in range(len(edges))
     ]
+    fine = np.digitize(f.level, FINE)
+    m["by_finer_size_3_years"] = [
+        {"from": a, "to_below": b, "forecasts": int((fine == k).sum()), **miss(f.m_mean3[fine == k], f.actual[fine == k]), **inside(f[fine == k], f.actual[fine == k])}
+        for k, (a, b) in enumerate(zip((0, *FINE), (*FINE, None)))
+    ]
     region = s.region.to_numpy()[f.i]
     m["by_region_3_years"] = {
         r: {"forecasts": int((region == r).sum()), **miss(f.m_mean3[region == r], f.actual[region == r]), "last": miss(f.m_last[region == r], f.actual[region == r])["typical_error"],
@@ -202,21 +208,41 @@ def main():
         d = frames[y, 3].set_index(s.urn.to_numpy()[frames[y, 3].i])
         for a, b in (("was", "level"), ("waslow", "low"), ("washigh", "high")):
             ahead[f"{a}{y}"] = ahead.urn.map(d[b].round(1 if a == "was" else 0))
-    ahead.sort_values("urn").to_csv(ROOT / "data/forecasts.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    # schools with no forecast now keep their past ones, so that anyone can work the scores out again
+    past_only = pd.DataFrame({"urn": np.setdiff1d(s.urn.to_numpy()[f.i.unique()], ahead.urn)})
+    for y in TEST:
+        d = frames[y, 3].set_index(s.urn.to_numpy()[frames[y, 3].i])
+        for a, b in (("was", "level"), ("waslow", "low"), ("washigh", "high")):
+            past_only[f"{a}{y}"] = past_only.urn.map(d[b].round(1 if a == "was" else 0))
+    every = pd.concat([ahead, past_only])
+    whole = [c for c in every if c.startswith(("low", "high", "cases", "grouping", "waslow", "washigh"))]
+    every[whole] = every[whole].astype("Int64")
+    every.sort_values("urn").to_csv(ROOT / "data/forecasts.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     total = {y: float(np.nansum(past.y(y))) for y in range(2012, 2027)}
     top = max(total, key=total.get)
     one = ahead.average.between(28, 32)
     born = pd.read_csv(ROOT / "results/births_england.csv").set_index("year").births
+    is_open = ahead.urn.map(s.set_index("urn").status) == "Open"
     m["england"] = {
-        "schools_with_a_forecast": len(ahead), "schools_with_a_reception_2026": int((past.y(LAST) > 0).sum()),
+        "schools_with_a_forecast": int(is_open.sum()), "withheld_register_says_closed_or_closing": int((~is_open).sum()),
+        "withheld_too_new": int((past.y(LAST) > 0).sum()) - len(ahead),"schools_with_a_reception_2026": int((past.y(LAST) > 0).sum()),
         "children_2026": round(total[LAST]), "highest_year": top, "children_then": round(total[top]), "change_since": round(total[LAST] / total[top] - 1, 3),
         "average_intake_2026": round(float(np.nanmean(past.y(LAST))), 1),
         "births_behind_each_year_against_2026": {str(y): round(float(born[y - 5] / born[LAST - 5] - 1), 3) for y in range(2027, 2030)},
         "schools_averaging_28_to_32": int(one.sum()), "their_middle_range_2029": [round(float(ahead.low2029[one].median())), round(float(ahead.high2029[one].median()))],
     }
+    # births near schools for January 2029 against those behind the last three intakes, each school counted by its average intake
+    of = ahead[is_open].assign(born=lambda d: d.births2029 * d.average)
+    place = s.set_index("urn").loc[of.urn]
+    for label in ("region", "council"):
+        g = of.groupby(place[label].to_numpy())
+        m[f"births_for_2029_by_{label}"] = {k: round(float(v - 1), 3) for k, v in (g.born.sum() / g.average.sum()).items()}
+    m["births_for_2029_near_schools"] = {
+        "england": round(float(of.born.sum() / of.average.sum() - 1), 3), "schools_with_fewer": round(float((of.births2029 < 1).mean()), 3),
+    }
     (ROOT / "results/metrics.json").write_text(json.dumps(m, indent=1) + "\n")
-    (ROOT / "data/how_good.json").write_text(json.dumps({k: m[k] for k in ("by_size_3_years", "by_region_3_years")}, indent=1) + "\n")
-    print(json.dumps({k: m[k] for k in ("england", "gain_over_best_simple_3_years", "range")}))
+    (ROOT / "data/how_good.json").write_text(json.dumps({k: m[k] for k in ("by_finer_size_3_years", "by_region_3_years")}, indent=1) + "\n")
+    print(json.dumps({k: m[k] for k in ("england", "gain_over_best_simple_3_years", "births_for_2029_near_schools", "births_for_2029_by_region", "births_for_2029_by_council")}))
 
 
 if __name__ == "__main__":

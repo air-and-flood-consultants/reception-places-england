@@ -14,7 +14,6 @@ import numpy as np
 import pandas as pd
 
 from . import tables
-from .model import SIZES
 
 LAST = 2026
 AHEAD = (2027, 2028, 2029)
@@ -55,7 +54,8 @@ def _why_not(r) -> str | None:
 
 
 def _band(average: float) -> dict:
-    return tables.how_good()["by_size_3_years"][int(np.digitize(average, SIZES))]
+    """How past forecasts did for schools of about this size."""
+    return next(b for b in tables.how_good()["by_finer_size_3_years"] if b["to_below"] is None or average < b["to_below"])
 
 
 def _row(r) -> dict:
@@ -83,7 +83,8 @@ def _full(r) -> dict:
             })
         b = _band(r.average)
         out["how_good_three_years_ahead"] = {
-            "schools_with_an_average_intake_of": b["average_intake"], "the_average_was_out_by": b["typical_error"], "and_read_too_high_by": b["too_high_by"],
+            "schools_with_an_average_intake_of": f"{b['from']} or more" if b["to_below"] is None else f"{b['from']} to {b['to_below'] - 1}",
+            "the_average_was_out_by": b["typical_error"], "and_read_too_high_by": b["too_high_by"], "real_intakes_inside_the_range": b["inside"],
         }
         g = tables.how_good()["by_region_3_years"][r.region]
         out["how_good_in_this_region"] = {

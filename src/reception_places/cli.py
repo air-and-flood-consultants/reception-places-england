@@ -21,12 +21,12 @@ def _school(r):
         for y, f in r["forecast"].items():
             print(f"  January {y}, started {f['started']}: {_between(f['likely_range'])}")
         g = r["how_good_three_years_ahead"]
-        print(f"The average of its last three intakes is {r['average_of_last_three']}. Three years ahead, for schools with an average intake of "
-              f"{g['schools_with_an_average_intake_of']}, that average was {g['the_average_was_out_by']} children out and "
-              f"{abs(g['and_read_too_high_by'])} too {'high' if g['and_read_too_high_by'] >= 0 else 'low'} on average.")
+        print(f"The average of its last three intakes is {r['average_of_last_three']}. How that did three years ahead, for January 2023 to 2026:")
+        print(f"  Schools with an average intake of {g['schools_with_an_average_intake_of']}: {g['the_average_was_out_by']:.1f} children out, and "
+              f"{abs(g['and_read_too_high_by']):.1f} too {'high' if g['and_read_too_high_by'] >= 0 else 'low'} on average. {g['real_intakes_inside_the_range']:.0%} fell inside the range.")
         g = r["how_good_in_this_region"]
-        print(f"In {g['region']}, the average was {g['the_average_was_out_by']} out, last year's intake again {g['last_intake_again_was_out_by']}, and "
-              f"{g['real_intakes_inside_the_range']:.0%} of real intakes fell inside the range.")
+        print(f"  Schools in {g['region']}: {g['the_average_was_out_by']:.1f} out, against {g['last_intake_again_was_out_by']:.1f} for last year's intake again. "
+              f"{g['real_intakes_inside_the_range']:.0%} fell inside the range.")
         b = r["forecast"][AHEAD[-1]]
         print(f"Behind the {AHEAD[-1]} range: {b['earlier_schools_behind_it']:,} earlier forecasts, matched on {b['matched_on']}. Births nearby for that year are "
               f"{b['births_nearby_against_last_three_intakes']:+.0%} against those behind the last three intakes.")
