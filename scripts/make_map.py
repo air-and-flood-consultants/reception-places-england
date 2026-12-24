@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 from page import bars, render, table  # noqa: E402
-from reception_places import tables, tool  # noqa: E402
+from reception_places import names as rules, tables, tool  # noqa: E402
 from reception_places.model import SIMPLE  # noqa: E402
 
 BIRTHS = ["#b35806", "#f1a340", "#fee0b6", "#d8daeb", "#998ec3", "#542788"]
@@ -55,10 +55,12 @@ const show=i=>{const q=DATA.points[i],f=q[5],c=q[9],m=q[12];document.getElementB
 (c.length?'<span style="color:var(--ink2)">What this method would have said three years before: '+c.map(v=>`January ${v[0]}, ${v[1]} to ${v[2]}, and ${v[3]} came`).join('; ')+'.</span>':'')};
 dots.forEach((d,i)=>d.on('click',()=>{show(i);document.getElementById('one').scrollIntoView({behavior:'smooth',block:'nearest'})}));
 const box=document.getElementById('find'),said=document.getElementById('found');
-const tidy=v=>v.toLowerCase().replace(/[\\u2018\\u2019\\u02bc`]/g,"'").replace(/[\\s,]+/g,' ').trim();
+const RULES=%(rules)s,AREA=%(area)s;
+const apply=(v,r)=>r.reduce((t,[a,b])=>t.replace(new RegExp(a,'g'),b),v).replace(/ +/g,' ').trim();
+const tidy=v=>apply(v.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,''),RULES);
 const NAMES=DATA.points.map(q=>[tidy(q[2]),tidy(q[2]+' '+DATA.councils[q[3]]),q[11].toLowerCase().replace(' ','')]);
 const pick=i=>{const q=DATA.points[i];said.textContent='';map.setView([q[1],q[0]],14);show(i);document.getElementById('one').scrollIntoView({behavior:'smooth',block:'nearest'})};
-const find=()=>{let w=tidy(box.value);said.textContent='';if(!w)return;
+const find=()=>{let w=apply(tidy(box.value),AREA);said.textContent='';if(!w){if(box.value.trim())said.textContent='Type the name of a school or a council, or a full postcode.';return}
 if(/^[a-z]{1,2}\\d[a-z\\d]?$/.test(w)){said.textContent='That is only the first half of a postcode. Type all of it, such as SE1 6HR, or the name of a school.';return}
 const pc=w.match(/\\b([a-z]{1,2}\\d[a-z\\d]?) ?(\\d[a-z]{2})\\b/),code=pc?pc[1]+pc[2]:'';if(pc)w=tidy(w.replace(pc[0],' '));
 const words=w.split(' '),rank=n=>n[0]===w||n[1]===w?0:n[0].startsWith(w)?1:2,hit=[];
@@ -91,7 +93,7 @@ def main():
             None if why else int(np.digitize(change, BIRTH_STEPS)), None if why else int(np.digitize((f[5] - f[4]) / r.average, WIDTH_STEPS)), checked, f"No forecast: {why}." if why else 0,
             r.postcode if isinstance(r.postcode, str) else "", None if why else [int(r[f"mid{k}"]) for k in tool.AHEAD],
         ])
-    js = JS % {"bc": json.dumps(BIRTHS), "wc": json.dumps(WIDTH), "bw": json.dumps(BIRTH_WORDS), "ww": json.dumps(WIDTH_WORDS),
+    js = JS % {"rules": json.dumps(rules.NAME), "area": json.dumps(rules.COUNCIL), "bc": json.dumps(BIRTHS), "wc": json.dumps(WIDTH), "bw": json.dumps(BIRTH_WORDS), "ww": json.dumps(WIDTH_WORDS),
                "half": f"{m['gain_over_average_3_years']['mean3_half_births']['gain']:.0%}"}
     t, e, k = m["test_2023_to_2026"]["years_ahead_3"], m["england"], m["range"]
     pub = t[m["published"]]

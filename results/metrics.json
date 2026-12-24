@@ -379,6 +379,18 @@
    ]
   }
  },
+ "one_line_formula_3_years": {
+  "choice_2020_to_2022": 4.79,
+  "test_2023_to_2026": 4.968,
+  "london_in_the_test": 6.516,
+  "gain_of_the_middle_over_it": {
+   "gain": 0.007,
+   "range_95pct": [
+    0.002,
+    0.011
+   ]
+  }
+ },
  "middles_added_up_against_real_3_years": 0.021,
  "gain_of_trees_over_line_3_years": {
   "gain": 0.032,
@@ -1136,8 +1148,11 @@
  },
  "england": {
   "schools_with_a_forecast": 15715,
-  "withheld_register_says_closed_or_closing": 56,
-  "withheld_a_0_in_2024_or_2025": 45,
+  "schools_listed": 15895,
+  "withheld": 180,
+  "withheld_register_says_closed_or_closing": 63,
+  "withheld_a_0_in_the_last_three_januaries": 78,
+  "of_these_a_0_in_2026": 35,
   "withheld_too_new": 39,
   "schools_with_a_reception_2026": 15855,
   "children_2026": 568310,

@@ -202,6 +202,72 @@ def test_find_a_school_by_number_old_number_postcode_or_name():
     assert many["matches"] > 100 and len(many["choose_one"]) == 20
 
 
+def found(query, council=None):
+    """The answer to a name, without the forecast: one number, or how many match and the first of them."""
+    r = tool.school(query, council)
+    return (r["matches"], [v["urn"] for v in r["choose_one"]]) if "choose_one" in r else (1, [r["urn"]])
+
+
+def other_ways(name):
+    """The same name as other people write it."""
+    import re
+
+    out = {name.replace(".", ""), name.replace("'", "\u2019"), name.replace("'", ""), name.replace(",", ""), name.upper(), name.replace("-", " ")}
+    out |= {re.sub(r"\bSt\.? ", v, name) for v in ("St ", "St. ", "Saint ")}
+    out |= {name.replace(" & ", " and "), name.replace(" and ", " & ")}
+    out |= {re.sub(r"\b(CofE|C of E|Church of England)\b", v, name) for v in ("CofE", "C of E", "C.E.", "Church of England")}
+    out |= {re.sub(r"\b(RC|Roman Catholic)\b", v, name) for v in ("RC", "R.C.", "Roman Catholic", "Catholic")}
+    return sorted(out - {name})
+
+
+def test_every_way_of_writing_a_name_is_levelled_to_the_same():
+    from reception_places.names import level
+
+    for name in tables.schools().name.unique():
+        assert {level(v) for v in other_ways(name)} <= {level(name)}, name
+
+
+def test_a_stop_or_an_and_sign_does_not_change_the_answer():
+    n = tables.schools().name
+    some = [g.iloc[k] for p in (r"\bSt\. ", r"\bSt ", " & ", " and ", r"C\.E\.", "CofE", "Church of England", r"\bRC\b", "-", ",") for g in [n[n.str.contains(p)]] for k in (0, len(g) // 2, -1)]
+    for name in some:
+        assert {str(found(v)) for v in other_ways(name)} == {str(found(name))}, name
+    # one school in Blackpool is written with the stop, and ten more without
+    assert found("St. Bernadette's Catholic Primary School")[0] >= 11
+    assert found("St. Mary's", "Southwark") == found("St Mary's", "Southwark")
+
+
+def test_councils_as_people_write_them():
+    s = tables.schools()
+    for c in s.council.unique():
+        for v in (c, c.upper(), c.replace(" and ", " & "), c.replace(".", ""), c.replace("-", " "), c.replace(",", ""), f"{c} Council"):
+            assert tool._council(v) == c, v
+    for v, c in {
+        "St Helens": "St. Helens", "Saint Helens": "St. Helens", "Hammersmith & Fulham": "Hammersmith and Fulham", "London Borough of Camden": "Camden", "Royal Borough of Greenwich": "Greenwich",
+        "The Royal Borough of Kensington & Chelsea": "Kensington and Chelsea", "Southwark Council": "Southwark", "Leeds City Council": "Leeds", "Durham County Council": "County Durham", "Durham": "County Durham",
+        "Bristol": "Bristol, City of", "City of Bristol": "Bristol, City of", "Herefordshire": "Herefordshire, County of", "City of York Council": "York", "City of London": "City of London", "City of London Corporation": "City of London",
+        "City of Bradford Metropolitan District Council": "Bradford", "Council of the Isles of Scilly": "Isles of Scilly", "Metropolitan Borough of Wirral": "Wirral",
+    }.items():
+        assert tool._council(v) == c, v
+    for v, says in {"London": "London is 33 councils", "Hull": r"Did you mean Kingston upon Hull, City of\?$","Council": "no council called Council", " ": "Give the name", "Cumbria": "no council called Cumbria", "Kingston": "Kingston upon Thames"}.items():
+        with pytest.raises(tool.NotFound, match=says):
+            tool._council(v)
+    with pytest.raises(tool.NotFound, match="in Camden"):
+        tool.school("Hogwarts", "London Borough of Camden")
+
+
+def test_one_whole_name_says_that_longer_names_hold_it(capsys):
+    from reception_places.names import level
+
+    n = tables.schools().name.map(level)
+    once = n[~n.duplicated(keep=False)]
+    name = next(v for v in once if n.str.contains(v, regex=False).sum() > 1)
+    r = tool.school(name)
+    assert r["other_schools_with_this_in_a_longer_name"] == n.str.contains(name, regex=False).sum() - 1
+    assert cli.main(["school", name]) == 0 and "in a longer name" in capsys.readouterr().out.splitlines()[0]
+    assert "other_schools_with_this_in_a_longer_name" not in tool.school(str(r["urn"]))
+
+
 def test_an_answer_gives_the_range_its_past_and_its_limits():
     r = tool.school(str(some_school().urn))
     assert set(r["forecast"]) == {2027, 2028, 2029}
@@ -279,7 +345,7 @@ def test_a_council_is_in_alphabetical_order_and_adds_up():
     assert sum(v["reception_in_january"][2026] for v in r["in_alphabetical_order"]) == r["children_in_reception"][2026]
     with pytest.raises(tool.NotFound, match="Kingston upon Hull"):
         tool.council("Hull")
-    with pytest.raises(tool.NotFound, match="not a council"):
+    with pytest.raises(tool.NotFound, match="no council called Cardiff in the table"):
         tool.council("Cardiff")
 
 

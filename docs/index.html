@@ -59,10 +59,12 @@ const show=i=>{const q=DATA.points[i],f=q[5],c=q[9],m=q[12];document.getElementB
 (c.length?'<span style="color:var(--ink2)">What this method would have said three years before: '+c.map(v=>`January ${v[0]}, ${v[1]} to ${v[2]}, and ${v[3]} came`).join('; ')+'.</span>':'')};
 dots.forEach((d,i)=>d.on('click',()=>{show(i);document.getElementById('one').scrollIntoView({behavior:'smooth',block:'nearest'})}));
 const box=document.getElementById('find'),said=document.getElementById('found');
-const tidy=v=>v.toLowerCase().replace(/[\u2018\u2019\u02bc`]/g,"'").replace(/[\s,]+/g,' ').trim();
+const RULES=[["['`\u2018\u2019\u02bc\u2032]", ""], ["&", " and "], ["\\.(?=[a-z]\\b)", ""], ["[^a-z0-9]+", " "], ["\\bsaint\\b", "st"], ["\\b(c of e|c ofe|cofe|c e|ce|coe)\\b", "church of england"], ["\\b(roman catholic|r c|rc)\\b", "catholic"]],AREA=[["\\b(the )?(london|royal|metropolitan) borough of\\b", " "], ["\\b((city|county|borough|metropolitan|district|unitary) )*council\\b", " "]];
+const apply=(v,r)=>r.reduce((t,[a,b])=>t.replace(new RegExp(a,'g'),b),v).replace(/ +/g,' ').trim();
+const tidy=v=>apply(v.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,''),RULES);
 const NAMES=DATA.points.map(q=>[tidy(q[2]),tidy(q[2]+' '+DATA.councils[q[3]]),q[11].toLowerCase().replace(' ','')]);
 const pick=i=>{const q=DATA.points[i];said.textContent='';map.setView([q[1],q[0]],14);show(i);document.getElementById('one').scrollIntoView({behavior:'smooth',block:'nearest'})};
-const find=()=>{let w=tidy(box.value);said.textContent='';if(!w)return;
+const find=()=>{let w=apply(tidy(box.value),AREA);said.textContent='';if(!w){if(box.value.trim())said.textContent='Type the name of a school or a council, or a full postcode.';return}
 if(/^[a-z]{1,2}\d[a-z\d]?$/.test(w)){said.textContent='That is only the first half of a postcode. Type all of it, such as SE1 6HR, or the name of a school.';return}
 const pc=w.match(/\b([a-z]{1,2}\d[a-z\d]?) ?(\d[a-z]{2})\b/),code=pc?pc[1]+pc[2]:'';if(pc)w=tidy(w.replace(pc[0],' '));
 const words=w.split(' '),rank=n=>n[0]===w||n[1]===w?0:n[0].startsWith(w)?1:2,hit=[];

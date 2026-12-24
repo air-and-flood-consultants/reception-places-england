@@ -43,6 +43,12 @@ def _school(r):
             print(f"  January {p['january']}: {_between(p['range_then'])}. {p['came']} came{'' if p['inside'] else ', outside the range'}.")
 
 
+def _others(r):
+    n = r.get("other_schools_with_this_in_a_longer_name")
+    if n:
+        print(f"{_n(n, 'other school has', 'other schools have')} these words in a longer name. If you meant one of those, type more of its name, its postcode or its number (URN).")
+
+
 def _table(rows, extra=None):
     print(f"  {'School':<46}{'Jan 2026':>9}" + "".join(f"{f'Jan {y}':>12}" for y in AHEAD) + (f"{'km':>6}" if extra else ""))
     for r in rows:
@@ -91,8 +97,10 @@ def main(argv=None) -> int:
             print(f"  {m['urn']}  {m['school']}, {m['council']}, {m['postcode']}")
         if r["matches"] > len(r["choose_one"]):
             print(f"  and {r['matches'] - len(r['choose_one'])} more")
+        _others(r)
         return 0
     if a.cmd == "school":
+        _others(r)  # first, because the answer may be for another school than the one meant
         _school(r)
     elif a.cmd == "council":
         k = r["children_in_reception"]

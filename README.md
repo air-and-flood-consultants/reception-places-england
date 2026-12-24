@@ -23,7 +23,10 @@ Every forecast in the test uses only what was known three years before. We teste
 - **The middle of the range was 4.9 children out.** It is the average of the school's last three intakes, moved as earlier schools like it moved. That is 5.3% better than the plain average
   (95% range 4.5% to 6.1%), and better in 133 of 153 councils and in all nine regions. It read 0.8 children too high for each school, against 2.5 for the plain average.
 - **We added that middle after the test had been seen.** We first published the plain average, the best of the five simple methods we had tried. An independent check then found three simple methods
-  that beat it. On January 2020 to 2022, the years we keep for choosing, two of the three tie. In the test those two were 4.9 and 5.1 children out.
+  that beat it. On January 2020 to 2022, the years we keep for choosing, two of the three tie: the middle of the range, and half last year's intake with half the average. In the test the middle was 4.9 children out
+  and the other 5.1.
+- **A formula in one line does about as well.** Take half of last year's intake and half of the average, and move the sum by half the change in births nearby. In the test that was 5.0 children out, 0.7% behind the middle.
+  On 2020 to 2022 it was slightly ahead, 4.79 against 4.84. We publish the middle because it belongs with the range, not because it is the only good formula.
 - **Machine learning was not better by enough.** Before the test we said it had to be at least 10% better than the best simple method. It was 3.5% better than the middle
   (95% range 3.1% to 3.8%), and 8.6% better than the plain average.
 - **Births nearby help a little, if you use only part of the change.** Moving a school's average by the whole change in births around it overshoots: 5.3 children out, against 5.2 without births.
@@ -81,6 +84,8 @@ The examples below leave out the `reception/bin/` or `reception\Scripts\` in fro
 reception-places school "SE1 1AF"
 ```
 
+Many schools share a name. Then you get a list to choose from, and `--council Southwark` makes it shorter. It does not matter whether you write "St", "St." or "Saint", "&" or "and", or "CofE" or "Church of England".
+
 **Every school in a council area**, in alphabetical order. It is not a ranking. Add `--csv` for a spreadsheet:
 
 ```bash
@@ -127,7 +132,8 @@ If your council has its own forecast, it knows things this one cannot. Use this 
 - **Some schools are not in the score.** 378 forecasts could not be scored. For 246 the count had no figure by then, mostly because the school had closed or merged. For 132 the count listed the school with
   no child in reception. Counted as if nobody came to any of them, the error is 5.0 and not 4.9. Another 1.1% of receptions could not be forecast, because they were too new or had a 0 in one of the three years.
 - **A 0 in the count is hard to read.** It can mean a class that nobody joined, no reception class that year, or a mistake in the return. The tool shows the 0 and gives no forecast from it.
-- **It withholds a forecast** for 45 schools with a 0 in January 2024 or 2025, for 39 that are too new, and for 56 that the register of 22 December 2026 lists as closed or proposed to close.
+- **It withholds a forecast** for 180 of the 15,895 schools it lists. The register of 22 December 2026 has 63 of them as closed or proposed to close. Of the rest, 78 had a 0 in one of the last three Januaries,
+  35 of them in January 2026, and 39 are too new.
 - **Births are counted by where the mother lived at the birth.** Families move before a child is four or five. A birth year here runs from July to June and matches ten of the twelve months of a school year.
 - **The counts are for January.** The children counted in January 2027 started in September 2026. That count is due out in June 2027.
 - **State primary and all-through schools in England only.** Independent, special and nursery schools are not covered.

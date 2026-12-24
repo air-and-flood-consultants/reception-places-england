@@ -128,6 +128,14 @@ def main():
     m["best_simple_in_the_test_of_those_tried_first"] = min(TRIED_FIRST, key=lambda k: err[k].mean())
     m["gain_over_best_simple_3_years"] = {k: gain_range(err[k], err[best], f.council.to_numpy()) for k in ("line", "trees")}
     m["gain_over_average_3_years"] = {k: gain_range(err[k], err["mean3"], f.council.to_numpy()) for k in ("half_half", "mean3_half_births", "middle", "line", "trees")}
+    # a formula in one line, named by the second independent check: the same readings without the idea of schools like this one
+    line = {k: pd.concat([frames[y, 3] for y in years], ignore_index=True) for k, years in (("choice", CHOICE), ("test", TEST))}
+    line = {k: (v, np.abs((v.now + v.level) / 2 * (1 + v.births_wide) / 2 - v.actual).to_numpy()) for k, v in line.items()}
+    london = s.region.to_numpy()[f.i] == "London"
+    m["one_line_formula_3_years"] = {
+        "choice_2020_to_2022": round(float(line["choice"][1].mean()), 3), "test_2023_to_2026": round(float(line["test"][1].mean()), 3),
+        "london_in_the_test": round(float(line["test"][1][london].mean()), 3), "gain_of_the_middle_over_it": gain_range(err[PUBLISHED], line["test"][1], f.council.to_numpy()),
+    }
     m["middles_added_up_against_real_3_years"] = round(float(f.m_middle.sum() / f.actual.sum() - 1), 3)
     m["gain_of_trees_over_line_3_years"] = gain_range(err["trees"], err["line"], f.council.to_numpy())
     m["gain_of_published_over_last_3_years"] = gain_range(err[PUBLISHED], err["last"], f.council.to_numpy())
@@ -238,10 +246,15 @@ def main():
     one = ahead.average.between(28, 32)
     born = pd.read_csv(ROOT / "results/births_england.csv").set_index("year").births
     is_open = ahead.urn.map(s.set_index("urn").status) == "Open"
+    # the schools that the page and the council lists show, and why some have no forecast: one reason each, in the order the tool gives them
+    three = slice(LAST - 2 - FIRST, LAST + 1 - FIRST)
+    listed = ((past.y(LAST) > 0) | past.none[:, LAST - FIRST]) & (past.intake[:, three] > 0).any(axis=1)
+    going, zero = (s.status != "Open").to_numpy(), past.none[:, three].any(axis=1)
+    short = ~np.isfinite(past.intake[:, three]).all(axis=1)
     m["england"] = {
-        "schools_with_a_forecast": int(is_open.sum()), "withheld_register_says_closed_or_closing": int((~is_open).sum()),
-        "withheld_a_0_in_2024_or_2025": int(((past.y(LAST) > 0) & past.none[:, [LAST - 1 - FIRST, LAST - 2 - FIRST]].any(axis=1)).sum()),
-        "withheld_too_new": int((past.y(LAST) > 0).sum()) - len(ahead) - int(((past.y(LAST) > 0) & past.none[:, [LAST - 1 - FIRST, LAST - 2 - FIRST]].any(axis=1)).sum()),
+        "schools_with_a_forecast": int(is_open.sum()), "schools_listed": int(listed.sum()), "withheld": int((listed & (going | short)).sum()),
+        "withheld_register_says_closed_or_closing": int((listed & going).sum()), "withheld_a_0_in_the_last_three_januaries": int((listed & ~going & zero).sum()),
+        "of_these_a_0_in_2026": int((listed & ~going & past.none[:, LAST - FIRST]).sum()), "withheld_too_new": int((listed & ~going & ~zero & short).sum()),
         "schools_with_a_reception_2026": int((past.y(LAST) > 0).sum()),
         "children_2026": round(total[LAST]), "highest_year": top, "children_then": round(total[top]), "change_since": round(total[LAST] / total[top] - 1, 3),
         "average_intake_2026": round(float(np.nanmean(past.y(LAST))), 1),

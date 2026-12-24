@@ -44,7 +44,8 @@ def test_the_method_tables(k):
 def test_the_readme_findings():
     g, r, e, london = M["gain_over_best_simple_3_years"]["trees"], M["range"], M["england"], M["by_region_3_years"]["London"]
     a, c, left, t = M["gain_over_average_3_years"], M["councils_3_years"], M["left_out_3_years"], {k: v["typical_error"] for k, v in T[3].items() if k != "forecasts"}
-    chosen = M["choice_2020_to_2022"]["years_ahead_3"]
+    chosen, one = M["choice_2020_to_2022"]["years_ahead_3"], M["one_line_formula_3_years"]
+    assert e["withheld"] == e["withheld_register_says_closed_or_closing"] + e["withheld_a_0_in_the_last_three_januaries"] + e["withheld_too_new"] == e["schools_listed"] - e["schools_with_a_forecast"]
     for words in (
         f"each of {e['schools_with_a_forecast']:,} state primary",
         f"We tested {T[3]['forecasts']:,} of them",
@@ -54,7 +55,9 @@ def test_the_readme_findings():
         f"The middle of the range was {t['middle']:.1f} children out",
         f"That is {gain(a['middle'], 'better than the plain average')}, and better in {c['published_beats_average_in']} of {c['councils']} councils and in all nine regions",
         f"It read {T[3]['middle']['too_high_by']:.1f} children too high for each school, against {T[3]['mean3']['too_high_by']:.1f} for the plain average",
-        f"In the test those two were {t['middle']:.1f} and {t['half_half']:.1f} children out",
+        f"In the test the middle was {t['middle']:.1f} children out and the other {t['half_half']:.1f}",
+        f"In the test that was {one['test_2023_to_2026']:.1f} children out, {pct(one['gain_of_the_middle_over_it']['gain'], 1)} behind the middle. "
+        f"On 2020 to 2022 it was slightly ahead, {one['choice_2020_to_2022']:.2f} against {chosen['middle']['typical_error']:.2f}",
         f"had to be at least {pct(M['margin_set_before_the_test'])} better",
         f"It was {gain(g, 'better than the middle')}, and {pct(a['trees']['gain'], 1)} better than the plain average",
         f"overshoots: {t['mean3_births']:.1f} children out, against {t['mean3']:.1f} without births. Moving it by half the change gives {t['mean3_half_births']:.1f}, about {pct(a['mean3_half_births']['gain'])} better",
@@ -66,7 +69,8 @@ def test_the_readme_findings():
         f"the error is {left['typical_error_if_counted_as_zero']:.1f} and not {t['middle']:.1f}",
         f"Another {pct(left['share_not_forecast'], 1)} of receptions could not be forecast",
         f"they add up to {pct(M['middles_added_up_against_real_3_years'], 1)} more children than came",
-        f"for {e['withheld_a_0_in_2024_or_2025']} schools with a 0 in January 2024 or 2025, for {e['withheld_too_new']} that are too new, and for {e['withheld_register_says_closed_or_closing']} that the register",
+        f"for {e['withheld']} of the {e['schools_listed']:,} schools it lists. The register of 22 December 2026 has {e['withheld_register_says_closed_or_closing']} of them as closed or proposed to close. "
+        f"Of the rest, {e['withheld_a_0_in_the_last_three_januaries']} had a 0 in one of the last three Januaries, {e['of_these_a_0_in_2026']} of them in January 2026, and {e['withheld_too_new']} are too new",
         "In the {} councils with 100 or more forecasts to test it held between {:.0%} and {:.0%}. In the other {} there".format(
             c["with_100_forecasts"], *c["inside_lowest_and_highest"], c["councils"] - c["with_100_forecasts"]),
     ):
@@ -87,7 +91,7 @@ def test_the_readme_findings():
 
 
 def test_the_method_findings():
-    c, g, one = M["choice_2020_to_2022"], M["gain_over_best_simple_3_years"], M["gain_of_trees_1_year"]
+    c, g, one, rival = M["choice_2020_to_2022"], M["gain_over_best_simple_3_years"], M["gain_of_trees_1_year"], M["one_line_formula_3_years"]
     other = M["trees_other_settings_3_years"]
     small = [v["gain"] for k, v in other.items() if k != "councils left out"]
     last, e, left, r = M["gain_of_published_over_last_3_years"], M["england"], M["left_out_3_years"], M["range"]
@@ -104,6 +108,8 @@ def test_the_method_findings():
         "both come to 4.84, and the second is ahead by less than 0.01",
         f"at {was[1]['middle']:.2f} against {was[1]['half_half']:.2f} and {was[2]['middle']:.2f} against {was[2]['half_half']:.2f}. In the test they score {t['middle']:.2f} and {t['half_half']:.2f}",
         f"made before the test scored {t['mean3']:.2f}",
+        f"it is {rival['choice_2020_to_2022']:.2f} out on 2020 to 2022, better than the middle's {was[3]['middle']:.2f}. In the test it is {rival['test_2023_to_2026']:.2f} against {t['middle']:.2f}: "
+        f"the middle is {gain(rival['gain_of_the_middle_over_it'], 'better')}. In London it is {rival['london_in_the_test']:.2f} against {M['by_region_3_years']['London']['typical_error']:.2f}",
         f"**The middle gains {gain(a['middle'], 'on the average of three**')}. It is better in {k['published_beats_average_in']} of {k['councils']} councils and in every region",
         f"**The trees gain {gain(g['trees'], 'on the middle**')}, and {pct(a['trees']['gain'], 1)} on the average of three ({pct(a['trees']['range_95pct'][0], 1)} to {pct(a['trees']['range_95pct'][1], 1)})",
         f"One year ahead they gain {pct(one['gain'], 1)} on the middle",
@@ -172,12 +178,14 @@ def test_the_page_can_reach_every_school():
     data = json.loads(PAGE[PAGE.index("const DATA=") + 11 : PAGE.index(";\nconst map=")].replace("<\\/", "</"))
     points, councils = data["points"], data["councils"]
     assert len(points) == len(tool._listed(tables.schools())) and all(len(q) == 13 for q in points)
-    tidy = lambda v: " ".join(v.lower().replace(",", " ").split())  # noqa: E731
-    names = pd.Series([tidy(q[2]) for q in points])
-    full = pd.Series([tidy(f"{q[2]} {councils[q[3]]}") for q in points])
+    from reception_places.names import COUNCIL, NAME, level
+
+    names = pd.Series([level(q[2]) for q in points])
+    full = pd.Series([level(f"{q[2]} {councils[q[3]]}") for q in points])
+    # the page levels names by the tool's own rules
+    assert f"const RULES={json.dumps(NAME)},AREA={json.dumps(COUNCIL)};" in PAGE
     # typing the full name and council puts a school in the first group, and no such group is longer than the list
     assert full.value_counts().max() <= 40 and (names.isin(full).sum() == 0)
     # schools that share their name and council have different postcodes to choose by
     same = pd.DataFrame({"full": full, "postcode": [q[11] for q in points]})[full.duplicated(keep=False)]
     assert not same.duplicated().any()
-    assert "\\u2019" in (ROOT / "scripts/make_map.py").read_text(encoding="utf-8")

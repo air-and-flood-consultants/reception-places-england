@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import math
 import re
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
 
 from . import tables
+from .names import level, level_council
 
 LAST = 2026
 AHEAD = (2027, 2028, 2029)
@@ -111,26 +113,38 @@ def _full(r) -> dict:
 
 
 def _tidy(q) -> str:
-    return " ".join(str(q).replace("\u2019", "'").split())
+    return " ".join(str(q).split())
+
+
+@lru_cache(maxsize=1)
+def _levelled() -> pd.Series:
+    """Every school's name, levelled, in the order of the table."""
+    return tables.schools().name.map(level)
 
 
 def _council(name: str) -> str:
-    names = tables.schools().council.unique()
-    want = _tidy(name).lower()
-    for c in names:
-        if c.lower() == want:
-            return c
-    near = sorted(c for c in names if want and want in c.lower())
-    raise NotFound(f"{_tidy(name) or 'A blank'} is not a council that runs schools in England." + (f" Did you mean {', '.join(near[:5])}?" if near else ""))
+    if not _tidy(name):
+        raise NotFound("Give the name of a council.")
+    names = {level_council(c): c for c in sorted(tables.schools().council.unique())}
+    want = level_council(name)
+    if want in names:
+        return names[want]
+    if want == "london":
+        raise NotFound("London is 33 councils. Give the borough, such as Camden, or 'City of London'.")
+    # areas that ended in a reorganisation ("Pre-LGR 2019 Dorset") can be asked for by that full name, but are not suggested
+    near = [c for k, c in names.items() if want and not c.startswith("Pre-LGR") and (f" {want}" in f" {k}" or f" {k} " in f" {want} ")]
+    raise NotFound(f"There is no council called {_tidy(name)} in the table. It covers England only, and goes by the council that runs schools, which can be the county."
+                   + (f" Did you mean {' or '.join(near[:5])}?" if near else ""))
 
 
 def school(query: str, council: str | None = None) -> dict:
     """One school by its number (URN), full postcode or name. Several matches come back as a short list to choose from."""
-    s, q = tables.schools(), _tidy(query)
-    if len(q) < 3:
+    s, q, more = tables.schools(), _tidy(query), 0
+    area = _council(council) if council else None
+    if len(level(q)) < 3:
         raise NotFound("Give a school's name, full postcode or number (URN).")
     joined = q.replace(" ", "").upper()
-    if q.isdigit():
+    if q.isdecimal():
         hit = s[(s.urn == int(q)) | s.before.fillna("").str.split().map(lambda v: q in v)]
     elif re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]?", joined):
         raise NotFound(f"{q} is a postcode district, not one place. Give a full postcode such as SE1 6HR, or a school's name.")
@@ -140,19 +154,25 @@ def school(query: str, council: str | None = None) -> dict:
             raise NotFound(f"No school in the table has the postcode {q}. This tool looks up schools' own postcodes, not homes. For the schools around a spot, "
                            f"use 'near' with its latitude and longitude. It covers {COVERS}.")
     else:
-        names = s.name.str.replace("\u2019", "'").str.lower()
-        hit = s[names == q.lower()]
+        names, want = _levelled(), level(q)
+        if area:
+            s = s[s.council == area]
+            names = names[s.index]
+        hit, holds = s[names == want], s[names.str.contains(want, regex=False)]
         if hit.empty:
-            hit = s[names.str.contains(q.lower(), regex=False)]
-    if council:
-        hit = hit[hit.council == _council(council)]
+            hit = holds
+        more = len(holds) - len(hit)
+    if area:
+        hit = hit[hit.council == area]
     if hit.empty:
-        raise NotFound(f"No school in the table matches {q}. It covers {COVERS}.")
+        raise NotFound(f"No school in the table matches {q}{f' in {area}' if area else ''}. It covers {COVERS}.")
+    # the whole name was typed, and longer names hold it too: say so, because one of those may be meant
+    others = {"other_schools_with_this_in_a_longer_name": more} if more else {}
     if len(hit) > 1:
-        hit = hit.sort_values(["name", "council"])
-        return {"matches": len(hit), "choose_one": [{"urn": int(r.urn), "school": r["name"], "council": r.council, "postcode": r.postcode if isinstance(r.postcode, str) else None}
+        hit = hit.sort_values(["name", "council", "urn"])
+        return {"matches": len(hit), **others, "choose_one": [{"urn": int(r.urn), "school": r["name"], "council": r.council, "postcode": r.postcode if isinstance(r.postcode, str) else None}
                                                     for _, r in hit.head(20).iterrows()]}
-    return _full(hit.iloc[0])
+    return {**_full(hit.iloc[0]), **others}
 
 
 def council(name: str) -> dict:

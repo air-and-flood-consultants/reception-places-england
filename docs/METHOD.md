@@ -57,8 +57,10 @@ We tried settings on the intakes of January 2020, 2021 and 2022 only. Then we fi
   plain average was the choice, and it was the best of the five in the test too, at 5.21.
 - **What changed after the test.** An independent check then tried about a dozen more simple methods, on the same years and the same test. It named three that beat the plain average in both, and we added those three. We now
   publish the best of them, the middle of our own range. On 2020 to 2022 it does not stand out: it and "half last year, half the average" both come to 4.84, and the second is ahead by less than 0.01. One and two
-  years ahead the middle is ahead, at 3.86 against 3.91 and 4.27 against 4.30. In the test they score 4.93 and 5.10. So a choice made on 2020 to 2022 alone, from the longer list, would have scored one of
+  years ahead the middle is ahead, at 3.86 against 3.91 and 4.27 against 4.30. In the test they score 4.93 and 5.10. So a choice made on 2020 to 2022 alone, from those eight, would have scored one of
   those two, and the choice we really made before the test scored 5.21.
+- **A rival in one line.** A second check tried half last year's intake and half the average, moved by half the change in births nearby. Three years ahead it is 4.79 out on 2020 to 2022, better than the middle's 4.84. In the test it
+  is 4.97 against 4.93: the middle is 0.7% better (95% range 0.2% to 1.1%). In London it is 6.52 against 6.33. So the middle adds little to a plain formula of the same readings. Its use is that it belongs with the range.
 - **The births distance.** In the first version, the distance over which births count was set from the births of 2007 to 2024, which let a little later knowledge in. It now uses 2007 to 2012 only. No typical error
   in section 5 moved by more than 0.02.
 - **The range.** Its groups, and the use of the latest two years of errors, were picked on 2020 to 2022, after we had seen the test errors of the methods in section 5, but before any range was
