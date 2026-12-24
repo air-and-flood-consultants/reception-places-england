@@ -130,12 +130,13 @@ def main():
         map_js=js,
         legend_html='<div class="legend" id="key"></div><p class="lede" id="note" style="margin-top:8px"></p>',
         body='<h2>One school</h2><div class="bars" id="one">Tap a school on the map, or find it by name, to see its intakes since 2012, its likely range and what this method would have said before.</div>'
-        "<h2>How far out is each method, three years ahead?</h2><p class=\"lede\">Typical error in children for each school, January 2023 to 2026, using only what was known three years "
-        f"before. Shorter is better. The blue bar is the one we publish: the school's average, moved as earlier schools like it moved. It is the middle of the range, and {gain:.1%} better than the plain average. "
+        "<h2>How far out is each method, three years ahead?</h2><p class=\"lede\">Typical error in children for each school, January 2023 to 2026. Shorter is better.</p>"
+        + bars(show, top=max(v for _, v, _ in show), fmt="{:.1f}")
+        + "<h2>Which method do we publish, and why?</h2><p class=\"lede\">Each forecast in the chart uses only what was known three years before. "
+        f"The blue bar is the one we publish: the school's average, moved as earlier schools like it moved. It is the middle of the range, and {gain:.1%} better than the plain average. "
         f"Machine learning was {m['gain_over_best_simple_3_years']['trees']['gain']:.1%} better again. We had set 10% as the least that would make it worth having. "
         "The published method and the two that use half of something were added after the first results had been seen. "
         f"Not drawn, because they did worse: the school's own three-year trend, {t['trend']['typical_error']:.1f} children out, and last year's intake moved by births nearby, {t['last_births']['typical_error']:.1f}.</p>"
-        + bars(show, top=max(v for _, v, _ in show), fmt="{:.1f}")
         + "<h2>Did the range hold?</h2><p class=\"lede\">Share of schools whose real intake fell inside the range given three years before. It was built to hold 80%.</p>"
         + table(["January", "Inside", "Fewer came", "More came", "Width of the range, children"],
                 [[y, f"{v['inside']:.0%}", f"{v['below']:.0%}", f"{v['above']:.0%}", f"{v['typical_width']:.0f}"] for y, v in k["by_year_3_years"].items()])
