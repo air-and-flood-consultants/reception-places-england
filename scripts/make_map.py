@@ -33,9 +33,9 @@ const safe=v=>String(v).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;
 const signed=v=>(v>0?'+':'')+v+'%%';
 let layer='width';
 const NOTE={width:'How wide the likely range for January 2029 is, against the average of the last three intakes at the school. A pale dot is a firmer answer. A dark one is a looser answer, most often because the school is small. Tap a school to see its range.',
-births:'Births nearby: children born near the school who are the right age for reception in January 2029, against those who were for its last three intakes. This is about the area, not the school. In our test births said little about a single school, and more births do not promise a fuller one.'};
+births:'Births nearby: children born near the school who are the right age for reception in January 2029, against those who were for its last three intakes. This is about the area, not the school. In our test, moving a school\\'s average by half this change made the forecast %(half)s better, and moving it by all of it made it worse. More births do not promise a fuller school.'};
 const colour=q=>q[5]===null?'#a9b0b8':layer==='births'?BC[q[7]]:WC[q[8]];
-const word=q=>q[5]===null?safe(q[10]):'Likely in reception, January 2029: <b>'+q[5][4]+' to '+q[5][5]+'</b><br>January 2026: <b>'+last(q)+'</b><br>Births nearby for 2029: <b>'+signed(q[6])+'</b>';
+const word=q=>q[5]===null?safe(q[10]):'Likely in reception, January 2029: <b>'+q[5][4]+' to '+q[5][5]+'</b>, middle '+q[12][2]+'<br>January 2026: <b>'+last(q)+'</b><br>Births nearby for 2029: <b>'+signed(q[6])+'</b>';
 const last=q=>q[4][q[4].length-1];
 const dots=DATA.points.map(q=>L.circleMarker([q[1],q[0]],{radius:2.2,stroke:false,fillColor:colour(q),fillOpacity:.9}).bindTooltip(()=>'<b>'+safe(q[2])+'</b><br>'+safe(DATA.councils[q[3]])+'<br>'+word(q)).addTo(map));
 const size=()=>{const z=map.getZoom(),r=z<8?2.2:z<11?3.5:z<13?5.5:8;dots.forEach(d=>d.setRadius(r))};map.on('zoomend',size);
@@ -50,23 +50,32 @@ for(const v of gap<32?[2012,2016,2020,2023,2026,2029]:[2012,2014,2016,2018,2020,
 if(f)A.forEach((a,i)=>{s+=`<rect x="${x(a)-wide/2}" width="${wide}" y="${y(f[2*i+1])}" height="${Math.max(2,y(f[2*i])-y(f[2*i+1]))}" rx="3" fill="#f47230" fill-opacity=".45"/>`;if(gap>=24||f[2*i+1]<100)s+=`<text x="${x(a)}" y="${y(f[2*i+1])-5}" text-anchor="middle" fill="#191919">${f[2*i+1]}</text><text x="${x(a)}" y="${Math.min(H-b-2,y(f[2*i])+13)}" text-anchor="middle" fill="#191919">${f[2*i]}</text>`});
 let d='',on=false;h.forEach((v,i)=>{if(v===null){on=false;return}d+=(on?'L':'M')+x(Y0+i)+' '+y(v);on=true;s+=`<circle cx="${x(Y0+i)}" cy="${y(v)}" r="3" fill="#257de0"/>`});
 return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Children in reception each January, and the likely range for 2027 to 2029" style="width:100%%;height:auto;font:12px system-ui;fill:#5c5c5c">${s}<path d="${d}" fill="none" stroke="#257de0" stroke-width="2"/></svg>`};
-const show=i=>{const q=DATA.points[i],f=q[5],c=q[9];document.getElementById('one').innerHTML=`<b style="font-size:18px">${safe(q[2])}</b>, ${safe(DATA.councils[q[3]])}<br>`+
-(f?`Likely number in reception: <b>${f[0]} to ${f[1]}</b> in January 2027, <b>${f[2]} to ${f[3]}</b> in 2028 and <b>${f[4]} to ${f[5]}</b> in 2029. About 1 in 5 schools falls outside its range.`:safe(q[10]))+chart(q)+(f?'<span style="color:var(--ink2)">Blue: children in reception each January. Orange: the likely range.</span><br>':'')+
+const show=i=>{const q=DATA.points[i],f=q[5],c=q[9],m=q[12];document.getElementById('one').innerHTML=`<b style="font-size:18px">${safe(q[2])}</b>, ${safe(DATA.councils[q[3]])}${q[11]?', '+safe(q[11]):''}<br>`+
+(f?`Likely number in reception: <b>${f[0]} to ${f[1]}</b> in January 2027 (middle ${m[0]}), <b>${f[2]} to ${f[3]}</b> in 2028 (middle ${m[1]}) and <b>${f[4]} to ${f[5]}</b> in 2029 (middle ${m[2]}). About 1 in 5 schools falls outside its range.`:safe(q[10]))+chart(q)+(f?'<span style="color:var(--ink2)">Blue: children in reception each January. Orange: the likely range.</span><br>':'')+
 (c.length?'<span style="color:var(--ink2)">What this method would have said three years before: '+c.map(v=>`January ${v[0]}, ${v[1]} to ${v[2]}, and ${v[3]} came`).join('; ')+'.</span>':'')};
 dots.forEach((d,i)=>d.on('click',()=>{show(i);document.getElementById('one').scrollIntoView({behavior:'smooth',block:'nearest'})}));
 const box=document.getElementById('find'),said=document.getElementById('found');
-box.addEventListener('change',()=>{const w=box.value.toLowerCase().split(/[\\s,]+/).filter(Boolean);if(!w.length)return;
-const hit=[];DATA.points.forEach((q,i)=>{const t=(q[2]+' '+DATA.councils[q[3]]).toLowerCase();if(w.every(v=>t.includes(v)))hit.push(i)});
-if(!hit.length){said.textContent='No school in the table matches. It covers state primary and all-through schools in England.';return}
-said.textContent=hit.length>1?hit.length+' schools match. Showing the first by name. Type more of the name, or its council, for another.':'';
-const i=hit[0],q=DATA.points[i];map.setView([q[1],q[0]],14);show(i)});
+const tidy=v=>v.toLowerCase().replace(/[\\u2018\\u2019\\u02bc`]/g,"'").replace(/[\\s,]+/g,' ').trim();
+const NAMES=DATA.points.map(q=>[tidy(q[2]),tidy(q[2]+' '+DATA.councils[q[3]]),q[11].toLowerCase().replace(' ','')]);
+const pick=i=>{const q=DATA.points[i];said.textContent='';map.setView([q[1],q[0]],14);show(i);document.getElementById('one').scrollIntoView({behavior:'smooth',block:'nearest'})};
+const find=()=>{let w=tidy(box.value);said.textContent='';if(!w)return;
+if(/^[a-z]{1,2}\\d[a-z\\d]?$/.test(w)){said.textContent='That is only the first half of a postcode. Type all of it, such as SE1 6HR, or the name of a school.';return}
+const pc=w.match(/\\b([a-z]{1,2}\\d[a-z\\d]?) ?(\\d[a-z]{2})\\b/),code=pc?pc[1]+pc[2]:'';if(pc)w=tidy(w.replace(pc[0],' '));
+const words=w.split(' '),rank=n=>n[0]===w||n[1]===w?0:n[0].startsWith(w)?1:2,hit=[];
+NAMES.forEach((n,i)=>{if((!code||n[2]===code)&&words.every(v=>n[1].includes(v)))hit.push(i)});
+if(!hit.length){said.textContent=code?'No school in the table has that postcode'+(w?' and that name':'')+'. This looks up the postcodes of schools, not of homes.':'No school in the table matches. Try fewer words, or the full postcode of the school. It covers state primary and all-through schools in England.';return}
+if(hit.length===1){pick(hit[0]);return}
+hit.sort((a,b)=>rank(NAMES[a])-rank(NAMES[b])||a-b);const most=40;
+said.innerHTML=`<p style="margin:0 0 6px">${hit.length.toLocaleString('en-GB')} schools match. Choose one${hit.length>most?', or type its council or postcode too. The first '+most+' are here':''}:</p><div style="max-height:220px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px">`+
+hit.slice(0,most).map(i=>{const q=DATA.points[i];return `<button type="button" data-i="${i}" style="display:block;width:100%%;text-align:left;font:inherit;padding:8px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:#1757ac;cursor:pointer">${safe(q[2])}, ${safe(DATA.councils[q[3]])}${q[11]?', '+safe(q[11]):''}</button>`}).join('')+'</div>'};
+box.addEventListener('change',find);
+said.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
 """
 
 
 def main():
     m = json.loads((ROOT / "results/metrics.json").read_text())
-    s = tables.schools()
-    s = s[s[f"r{tool.LAST}"].notna()].sort_values(["name", "urn"])
+    s = tool._listed(tables.schools()).sort_values(["name", "urn"])
     lon, lat = Transformer.from_crs(27700, 4326, always_xy=True).transform(s.e.to_numpy(), s.n.to_numpy())
     councils = sorted(s.council.unique())
     number = {c: i for i, c in enumerate(councils)}
@@ -80,12 +89,15 @@ def main():
         points.append([
             round(x, 4), round(y, 4), r["name"], number[r.council], history, f, None if why else round(change * 100),
             None if why else int(np.digitize(change, BIRTH_STEPS)), None if why else int(np.digitize((f[5] - f[4]) / r.average, WIDTH_STEPS)), checked, f"No forecast: {why}." if why else 0,
+            r.postcode if isinstance(r.postcode, str) else "", None if why else [int(r[f"mid{k}"]) for k in tool.AHEAD],
         ])
-    js = JS % {"bc": json.dumps(BIRTHS), "wc": json.dumps(WIDTH), "bw": json.dumps(BIRTH_WORDS), "ww": json.dumps(WIDTH_WORDS)}
+    js = JS % {"bc": json.dumps(BIRTHS), "wc": json.dumps(WIDTH), "bw": json.dumps(BIRTH_WORDS), "ww": json.dumps(WIDTH_WORDS),
+               "half": f"{m['gain_over_average_3_years']['mean3_half_births']['gain']:.0%}"}
     t, e, k = m["test_2023_to_2026"]["years_ahead_3"], m["england"], m["range"]
     pub = t[m["published"]]
-    order = ["trend", "last_births", "mean3_births", "last", "mean3", "line", "trees"]
     names = {**SIMPLE, "line": "A weighted sum of all the readings", "trees": "Boosted trees (machine learning)"}
+    order = sorted(names, key=lambda v: -t[v]["typical_error"])
+    gain = m["gain_over_average_3_years"]["middle"]["gain"]
     show = [(names[v] + (" (published)" if v == m["published"] else ""), t[v]["typical_error"], v != m["published"]) for v in order]
     region = s.groupby("region")
     rows = [
@@ -98,15 +110,15 @@ def main():
         title="How many children will start at this primary school in the next three years?",
         lede=f"The likely number of children in reception at {e['schools_with_a_forecast']:,} state primary and all-through schools in England, up to January 2029, as a range. "
         "Each range is what became of 8 in 10 earlier schools like it. It does not know about new homes, changed places or closures, and it is no reason on its own to change a school."
-        '</p><p class="lede" style="max-width:none;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center"><label>Find a school: <input id="find" type="search" placeholder="Name, or name and council" '
+        '</p><p class="lede" style="max-width:none;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center"><label>Find a school: <input id="find" type="search" placeholder="Name, council or full postcode" '
         'style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;width:235px;max-width:100%"></label> '
         '<label>Go to a council: <select id="go" style="font:inherit;padding:6px;max-width:100%"><option value="">choose</option>'
         + "".join(f'<option value="{i}">{html.escape(c)}</option>' for i, c in enumerate(councils))
         + '</select></label> <label>Colour by: <select id="layer" style="font:inherit;padding:6px;max-width:100%"><option value="width">how wide the range is</option>'
-        '<option value="births">births nearby, for January 2029</option></select></label> <span id="found"></span>',
+        '<option value="births">births nearby, for January 2029</option></select></label></p><div id="found" role="status" style="margin:0 0 18px"></div><p hidden>',
         tiles=[
             (f"{k['years_ahead_3']['inside']:.0%}", "of real intakes from 2023 to 2026 fell inside the range given three years before"),
-            (f"{pub['typical_error']:.1f} children",f"is how far out a school's three-year average was, three years ahead. It read {pub['too_high_by']:.1f} too high on average"),
+            (f"{pub['typical_error']:.1f} children", f"is how far the middle of the range was from the real intake, three years ahead. It read {pub['too_high_by']:.1f} too high on average"),
             (f"{e['change_since']:.0%}".replace("-", "−"), f"children in reception in January 2026 against the peak of {e['highest_year']}, in the schools counted here"),
         ],
         data={"points": points, "councils": councils},
@@ -114,8 +126,9 @@ def main():
         legend_html='<div class="legend" id="key"></div><p class="lede" id="note" style="margin-top:8px"></p>',
         body='<h2>One school</h2><div class="bars" id="one">Tap a school on the map, or find it by name, to see its intakes since 2012, its likely range and what this method would have said before.</div>'
         "<h2>How far out is each method, three years ahead?</h2><p class=\"lede\">Typical error in children for each school, January 2023 to 2026, using only what was known three years "
-        f"before. Shorter is better. Machine learning was {m['gain_over_best_simple_3_years']['trees']['gain']:.1%} better than the simple average. We had set 10% as the least that would make it worth having, "
-        "so we publish the simple average with a range.</p>"
+        f"before. Shorter is better. The blue bar is the one we publish: the school's average, moved as earlier schools like it moved. It is the middle of the range, and {gain:.1%} better than the plain average. "
+        f"Machine learning was {m['gain_over_best_simple_3_years']['trees']['gain']:.1%} better again. We had set 10% as the least that would make it worth having. "
+        "The published method and the two that use half of something were added after the first results had been seen.</p>"
         + bars(show, top=max(v for _, v, _ in show), fmt="{:.1f}")
         + "<h2>Did the range hold?</h2><p class=\"lede\">Share of schools whose real intake fell inside the range given three years before. It was built to hold 80%.</p>"
         + table(["January", "Inside", "Fewer came", "More came", "Width of the range, children"],

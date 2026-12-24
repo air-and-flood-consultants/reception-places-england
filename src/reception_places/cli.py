@@ -14,18 +14,22 @@ def _between(v):
     return f"{v[0]} to {v[1]}"
 
 
+def _n(n, one="school", many="schools"):
+    return f"{n:,} {one if n == 1 else many}"
+
+
 def _school(r):
     print(f"{r['school']}, {r['council']}, {r['postcode'] or 'no postcode'} (URN {r['urn']})")
     if r["forecast"]:
         print("Children likely to be in reception (8 in 10 earlier schools like this one were in the range):")
         for y, f in r["forecast"].items():
-            print(f"  January {y}, started {f['started']}: {_between(f['likely_range'])}")
+            print(f"  January {y}, started {f['started']}: {_between(f['likely_range'])}, middle {f['middle']}")
         g = r["how_good_three_years_ahead"]
-        print(f"The average of its last three intakes is {r['average_of_last_three']}. How that did three years ahead, for January 2023 to 2026:")
-        print(f"  Schools with an average intake of {g['schools_with_an_average_intake_of']}: {g['the_average_was_out_by']:.1f} children out, and "
+        print(f"The average of its last three intakes is {r['average_of_last_three']}. How the middle did three years ahead, for January 2023 to 2026:")
+        print(f"  Schools with an average intake of {g['schools_with_an_average_intake_of']}: {g['the_middle_was_out_by']:.1f} children out, and "
               f"{abs(g['and_read_too_high_by']):.1f} too {'high' if g['and_read_too_high_by'] >= 0 else 'low'} on average. {g['real_intakes_inside_the_range']:.0%} fell inside the range.")
         g = r["how_good_in_this_region"]
-        print(f"  Schools in {g['region']}: {g['the_average_was_out_by']:.1f} out, against {g['last_intake_again_was_out_by']:.1f} for last year's intake again. "
+        print(f"  Schools in {g['region']}: {g['the_middle_was_out_by']:.1f} out, against {g['last_intake_again_was_out_by']:.1f} for last year's intake again. "
               f"{g['real_intakes_inside_the_range']:.0%} fell inside the range.")
         b = r["forecast"][AHEAD[-1]]
         print(f"Behind the {AHEAD[-1]} range: {b['earlier_schools_behind_it']:,} earlier forecasts, matched on {b['matched_on']}. Births nearby for that year are "
@@ -72,7 +76,7 @@ def main(argv=None) -> int:
             except OSError as e:
                 print(f"Could not write {a.csv}: {e.strerror}", file=sys.stderr)
                 return 1
-            print(f"{len(d)} schools written to {a.csv}")
+            print(f"{_n(len(d))} written to {a.csv}")
             return 0
         r = school(a.query, a.council) if a.cmd == "school" else council(a.name) if a.cmd == "council" else near(a.x, a.y, a.km)
     except NotFound as e:
@@ -82,7 +86,7 @@ def main(argv=None) -> int:
         print(json.dumps(r, indent=2, ensure_ascii=False))
         return 0
     if "choose_one" in r:
-        print(f"{r['matches']} schools match. Use the number (URN) or add --council:")
+        print(f"{r['matches']:,} schools match. Use the number (URN) or add --council:")
         for m in r["choose_one"]:
             print(f"  {m['urn']}  {m['school']}, {m['council']}, {m['postcode']}")
         if r["matches"] > len(r["choose_one"]):
@@ -92,14 +96,17 @@ def main(argv=None) -> int:
         _school(r)
     elif a.cmd == "council":
         k = r["children_in_reception"]
-        print(f"{r['council']}: {r['schools']} schools with a reception class, {r['with_a_forecast']} with a forecast. In alphabetical order, not a ranking.")
+        print(f"{r['council']}: {_n(r['schools'])}, {r['with_a_forecast']} with a forecast. In alphabetical order, not a ranking.")
+        if r["with_no_child_in_reception_in_2026"]:
+            print(f"The count of January 2026 shows no child in reception at {r['with_no_child_in_reception_in_2026']} of them.")
         print("Children in reception, all of them: " + ", ".join(f"{v:,.0f} in January {y}" for y, v in k.items()) + ".")
         t = r["past_forecasts_here_three_years_ahead"]
         if t["tested"]:
-            print(f"Tested here: of {t['tested']} forecasts made three years before January 2023 to 2026, {t['real_intakes_inside_the_range']:.0%} held.")
+            print(f"Tested here: of {_n(t['tested'], 'forecast', 'forecasts')} made three years before January 2023 to 2026, {t['real_intakes_inside_the_range']:.0%} held."
+                  + (f" {_n(t['not_scored_because_the_count_was_0'], 'more is', 'more are')} not scored, because the count then showed no child in reception." if t["not_scored_because_the_count_was_0"] else ""))
         _table(r["in_alphabetical_order"])
     else:
-        print(f"{r['schools']} schools with a reception class within {r['within_km']:g} km in a straight line" + (", the nearest 30:" if r["schools"] > 30 else ":"))
+        print(f"{_n(r['schools'])} with a reception in the latest counts within {r['within_km']:g} km in a straight line" + (", the nearest 30:" if r["schools"] > 30 else ":"))
         _table(r["nearest_first"], "km_away")
     print(r["note"])
     return 0

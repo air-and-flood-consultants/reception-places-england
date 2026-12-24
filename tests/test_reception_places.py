@@ -32,7 +32,8 @@ def test_the_school_table_is_whole():
     assert s.urn.is_unique and len(s) > 16_000 and s.council.nunique() > 145
     assert not {"head", "headfirstname", "headlastname", "email", "telephone"} & {c.lower() for c in s.columns}
     v = s[[f"r{y}" for y in tool.YEARS]].to_numpy()
-    assert np.nanmin(v) >= 1 and np.nanmax(v) < 400
+    assert ((v == 0) | (v >= 1) | np.isnan(v)).all() and np.nanmax(v) < 400
+    assert 40 <= (v[:, -1] == 0).sum() < 100  # in the count of January 2026 with no child in reception
     assert 560_000 < np.nansum(v[:, -1]) < 575_000  # January 2026
     old = s.before.dropna().str.split().explode()
     assert old.is_unique and not set(old.astype(int)) & set(s.urn)
@@ -48,6 +49,7 @@ def test_every_forecast_is_a_range_in_order():
     s = s[s.average.notna()]
     for y in tool.AHEAD:
         assert (s[f"low{y}"] < s[f"high{y}"]).all() and (s[f"low{y}"] >= 0).all() and (s[f"cases{y}"] >= LEAST).all()
+        assert ((s[f"low{y}"] <= s[f"mid{y}"]) & (s[f"mid{y}"] <= s[f"high{y}"])).all()
     assert np.allclose(s.average, s[["r2024", "r2025", "r2026"]].mean(axis=1), atol=0.11)
 
 
@@ -65,6 +67,27 @@ def test_a_forecast_uses_nothing_later(past):
     later.near[:, 2019 - later.first_birth :] = 999
     later.wide[:, 2019 - later.first_birth :] = 999
     pd.testing.assert_frame_equal(before, later.rows(2020, 3).drop(columns="actual"))
+
+
+def test_the_distance_births_are_counted_over_uses_only_early_births():
+    """The oldest forecasts that anything is fitted on are from January 2014, when births to June 2012 were the latest."""
+    import sys
+
+    pytest.importorskip("scipy")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_data import REACH_YEARS
+
+    assert max(REACH_YEARS) <= 2014 - 2
+
+
+def test_a_zero_is_never_the_start_of_a_forecast_or_scored(past):
+    from reception_places.model import known
+
+    assert past.none.sum() > 500 and np.isnan(past.intake[past.none]).all()
+    for o in (2020, 2023):
+        i = past.rows(o, 3).i
+        assert not past.none[i][:, [o - 2012, o - 2013, o - 2014]].any()
+    assert (known(past, 2023, 3).actual > 0).all()
 
 
 def test_only_known_outcomes_teach_the_range(past):
@@ -96,7 +119,8 @@ def small():
 
 def test_the_simple_methods_do_what_they_say():
     p = simple(small(), 3)
-    assert set(p) == set(SIMPLE)
+    assert {*p, "middle"} == set(SIMPLE)
+    assert p["half_half"].tolist() == [29, 60] and np.allclose(p["mean3_half_births"], [27, 60])
     assert p["last"].tolist() == [28, 60] and p["mean3"].tolist() == [30, 60]
     assert p["trend"].tolist() == [22, 60] and np.allclose(p["last_births"], [25.2, 66]) and np.allclose(p["mean3_births"], [24, 60])
 
@@ -108,6 +132,7 @@ def test_a_range_is_what_became_of_earlier_schools():
     d = pd.DataFrame({"level": level, "r0": rng.uniform(0.8, 1.2, n), "births_wide": rng.uniform(0.8, 1.2, n), "actual": level * rng.uniform(0.5, 1.5, n)})
     r = Ranges().fit(d).predict(d)
     assert np.allclose(r.low / level, 0.6, atol=0.08) and np.allclose(r.high / level, 1.4, atol=0.08)
+    assert np.allclose(r.middle / level, 1.0, atol=0.12) and (d.actual > r.middle).mean() == pytest.approx(0.5, abs=0.01)
     assert r.cases.min() >= LEAST and ((d.actual >= r.low) & (d.actual <= r.high)).mean() == pytest.approx(0.8, abs=0.01)
     few = Ranges().fit(d.head(300)).predict(d)
     assert set(few.grouping.dropna()) <= {1, 2}  # too few cases for the finest groups, so it falls back
@@ -127,16 +152,21 @@ def test_the_weighted_sum_finds_known_weights():
 
 def test_the_published_error_can_be_worked_out_from_the_table():
     """Recomputed from the published table, not read from metrics.json."""
-    s, miss, held, n = tables.schools(), 0, 0, 0
+    s, miss, plain, held, n, zeros = tables.schools(), 0, 0, 0, 0, 0
     for y in tool.CHECKED:
-        d = s[s[f"was{y}"].notna() & s[f"r{y}"].notna()]
+        d = s[s[f"was{y}"].notna()]
         assert np.allclose(d[f"was{y}"], d[[f"r{y - k}" for k in (3, 4, 5)]].mean(axis=1), atol=0.06)
-        miss += (d[f"was{y}"] - d[f"r{y}"]).abs().sum()
+        zeros += (d[f"r{y}"] == 0).sum()
+        d = d[d[f"r{y}"] > 0]
+        miss += (d[f"wasmid{y}"] - d[f"r{y}"]).abs().sum()
+        plain += (d[f"was{y}"] - d[f"r{y}"]).abs().sum()
         held += ((d[f"r{y}"] >= d[f"waslow{y}"]) & (d[f"r{y}"] <= d[f"washigh{y}"])).sum()
         n += len(d)
     m = metrics()
     t = m["test_2023_to_2026"]["years_ahead_3"]
-    assert n == t["forecasts"] and miss / n == pytest.approx(t["mean3"]["typical_error"], abs=0.02)
+    assert zeros == m["left_out_3_years"]["listed_with_no_child_in_reception"] > 50
+    assert n == t["forecasts"] and miss / n == pytest.approx(t["middle"]["typical_error"], abs=0.02)
+    assert plain / n == pytest.approx(t["mean3"]["typical_error"], abs=0.02)
     assert held / n == pytest.approx(m["range"]["years_ahead_3"]["inside"], abs=0.002)
 
 
@@ -144,11 +174,14 @@ def test_the_rule_was_kept():
     m = metrics()
     t = m["test_2023_to_2026"]["years_ahead_3"]
     best = min(SIMPLE, key=lambda k: t[k]["typical_error"])
-    assert best == m["best_simple_in_the_test"]
-    assert m["trees_pass_the_margin"] is (m["gain_over_best_simple_3_years"]["trees"]["gain"] >= m["margin_set_before_the_test"]) is False
-    assert m["published"] in SIMPLE
     c = m["choice_2020_to_2022"]
-    assert min(SIMPLE, key=lambda k: c["years_ahead_1"][k]["typical_error"]) == m["published"]
+    assert best == m["best_simple_in_the_test"] == m["published"]
+    # the published one was added after the test was seen. On the years kept for choosing it ties with one other three years ahead, and is best one and two years ahead
+    three = {k: c["years_ahead_3"][k]["typical_error"] for k in SIMPLE}
+    assert m["best_simple_2020_to_2022"] == min(three, key=three.get) == "half_half" and three["middle"] - three["half_half"] < 0.01
+    assert all(min(SIMPLE, key=lambda k: c[f"years_ahead_{h}"][k]["typical_error"]) == "middle" for h in (1, 2))
+    assert m["best_simple_in_the_test_of_those_tried_first"] == "mean3" and m["gain_over_average_3_years"]["trees"]["gain"] < m["margin_set_before_the_test"]
+    assert m["trees_pass_the_margin"] is (m["gain_over_best_simple_3_years"]["trees"]["gain"] >= m["margin_set_before_the_test"]) is False
 
 
 # --- the tool
@@ -173,7 +206,7 @@ def test_an_answer_gives_the_range_its_past_and_its_limits():
     r = tool.school(str(some_school().urn))
     assert set(r["forecast"]) == {2027, 2028, 2029}
     f = r["forecast"][2029]
-    assert f["likely_range"][0] < f["likely_range"][1] and f["earlier_schools_behind_it"] >= LEAST and f["started"] == "September 2028"
+    assert f["likely_range"][0] <= f["middle"] <= f["likely_range"][1] and f["likely_range"][0] < f["likely_range"][1] and f["earlier_schools_behind_it"] >= LEAST and f["started"] == "September 2028"
     for p in r["past_forecasts_three_years_ahead"]:
         assert p["inside"] == (p["range_then"][0] <= p["came"] <= p["range_then"][1]) and p["came"] == r["reception_in_january"][p["january"]]
     assert "new homes" in r["note"] and "1 in 5" in r["note"]
@@ -183,12 +216,33 @@ def test_no_forecast_and_the_reason():
     s = tables.schools()
     closed = s[s["r2026"].isna()].iloc[0]
     a = tool.school(str(closed.urn))
-    assert a["forecast"] is None and "no reception class in January 2026" in a["why_no_forecast"]
-    new = s[s["r2026"].notna() & s.average.isna() & (s.status == "Open")].iloc[0]
+    assert a["forecast"] is None and "no figure for reception in January 2026" in a["why_no_forecast"]
+    three = s[["r2024", "r2025", "r2026"]]
+    new = s[(s["r2026"] > 0) & three.isna().any(axis=1) & ~(three == 0).any(axis=1) & (s.status == "Open")].iloc[0]
     assert "fewer than three Januaries" in tool.school(str(new.urn))["why_no_forecast"]
     going = s[s["r2026"].notna() & (s.status != "Open")].iloc[0]
     assert "register" in tool.school(str(going.urn))["why_no_forecast"]
 
+
+def test_a_year_with_no_child_is_shown_as_0_and_given_as_the_reason():
+    s = tables.schools()
+    years = ["r2024", "r2025", "r2026"]
+    d = s[(s[years] == 0).any(axis=1) & (s.status == "Open")]
+    assert len(d) > 60
+    for u in d.urn:
+        r = tool.school(str(u))
+        zero = [y for y in (2024, 2025, 2026) if r["reception_in_january"].get(y) == 0]
+        assert zero and all(f"{y}" in r["why_no_forecast"] for y in zero) and "no child in its reception" in r["why_no_forecast"] and "too short" not in r["why_no_forecast"]
+    r = tool.school("139562")  # 30, 30, 0, 23, 25 in 2022 to 2026
+    assert r["reception_in_january"][2024] == 0 and r["forecast"] is None
+    then = {p["january"]: p for p in r["past_forecasts_three_years_ahead"]}
+    assert then[2024]["came"] == 0 and then[2024]["inside"] is False
+    # the count of 2026 shows nobody: still listed by its council, unless it gave its reception up long ago
+    now = s[(s.r2026 == 0) & (s.status == "Open") & (s.r2025 > 0)].iloc[0]
+    row = next(v for v in tool.council(now.council)["in_alphabetical_order"] if v["urn"] == now.urn)
+    assert row["forecast"] is None and "January 2026" in row["why_no_forecast"]
+    old = s[(s.r2026 == 0) & ~(s[years] > 0).any(axis=1)].iloc[0]
+    assert old.urn not in {v["urn"] for v in tool.council(old.council)["in_alphabetical_order"]}
 
 @pytest.mark.parametrize("query, says", [
     ("", "Give a school"), ("a", "Give a school"), ("Hogwarts", "No school in the table matches"), ("SE1", "postcode district"), ("PE13", "postcode district"),
@@ -248,11 +302,15 @@ def test_the_spreadsheet_carries_its_warning_in_every_row(tmp_path, capsys):
 def test_command_line(capsys):
     assert cli.main(["school", "SE1 6HR"]) == 0
     out = capsys.readouterr().out
-    assert "January 2029" in out and "What this method would have said" in out and out.index("likely to be in reception") < out.index("The average of its last three")
+    assert "January 2029" in out and "What this method would have said" in out and out.index("likely to be in reception") < out.index("The average of its last three") and ", middle " in out
     assert cli.main(["school", "SE1 6HR", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["council"] == "Southwark"
     assert cli.main(["council", "Leeds"]) == 0 and "not a ranking" in capsys.readouterr().out
     assert cli.main(["near", "51.4971", "-0.1040"]) == 0 and "straight line" in capsys.readouterr().out
+    assert cli.main(["council", "City of London"]) == 0 and "City of London: 1 school, " in capsys.readouterr().out
+    assert cli.main(["school", "139562"]) == 0
+    out = capsys.readouterr().out
+    assert "2024: 0" in out and "0 came, outside the range" in out and "no child in its reception in January 2024" in out
     assert cli.main(["school", "Hogwarts"]) == 2 and "No school" in capsys.readouterr().err
 
 

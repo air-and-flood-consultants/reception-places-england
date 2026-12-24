@@ -21,7 +21,7 @@ CHECKED = (2023, 2024, 2025, 2026)
 YEARS = range(2012, LAST + 1)
 REGISTER = "22 December 2026"
 NOTE = (
-    "The range is what became of 8 in 10 earlier schools like this one, so about 1 in 5 falls outside it. It is a forecast of how many children "
+    "The range is what became of 8 in 10 earlier schools like this one, so about 1 in 5 falls outside it. The middle is where half of those schools came out below and half above. It is a forecast of how many children "
     "will come if things go on as before. It does not know about new homes, a change to the number of places, a school nearby that opens or closes, "
     "or anything decided since January 2026. It is not the number of places a council must provide, and on its own it is no reason to change a school."
 )
@@ -44,13 +44,23 @@ def _whole(v):
 
 def _why_not(r) -> str | None:
     """The reason there is no forecast, or None."""
+    register = f"the schools register of {REGISTER} lists it as '{str(r.status).lower()}'"
     if np.isnan(r[f"r{LAST}"]):
-        return f"it had no reception class in January {LAST}, the latest count"
+        return f"it has no figure for reception in January {LAST}, the latest count of mainstream state schools" + ("" if str(r.status) == "Open" else f", and {register}")
     if str(r.status) != "Open":
-        return f"the schools register of {REGISTER} lists it as '{str(r.status).lower()}'. Ask the council"
+        return f"{register}. Ask the council"
+    none = [str(y) for y in range(LAST - 2, LAST + 1) if r[f"r{y}"] == 0]
+    if none:
+        return (f"the count shows no child in its reception in January {' and '.join(none) if len(none) < 3 else f'{none[0]}, {none[1]} and {none[2]}'}, and a forecast needs three intakes in a row. "
+                "A 0 can mean a class that nobody joined, no reception class that year, or a mistake in the return. The count does not say which")
     if not np.isfinite(r.average):
-        return "it has had a reception class for fewer than three Januaries in a row, which is too short to go on"
+        return "it has had a reception class for fewer than three Januaries, which is too short to go on"
     return None
+
+
+def _listed(d: pd.DataFrame) -> pd.DataFrame:
+    """Schools in the latest count with a child in reception then or in the two Januaries before. Not those that gave up their reception long ago."""
+    return d[d[f"r{LAST}"].notna() & (d[[f"r{y}" for y in range(LAST - 2, LAST + 1)]] > 0).any(axis=1)]
 
 
 def _band(average: float) -> dict:
@@ -68,7 +78,7 @@ def _row(r) -> dict:
         return {**out, "forecast": None, "why_no_forecast": f"No forecast: {why}."}
     return {
         **out,
-        "forecast": {y: {"likely_range": [int(r[f"low{y}"]), int(r[f"high{y}"])], "started": f"September {y - 1}"} for y in AHEAD},
+        "forecast": {y: {"likely_range": [int(r[f"low{y}"]), int(r[f"high{y}"])], "middle": int(r[f"mid{y}"]), "started": f"September {y - 1}"} for y in AHEAD},
         "average_of_last_three": round(float(r.average), 1),
     }
 
@@ -84,16 +94,16 @@ def _full(r) -> dict:
         b = _band(r.average)
         out["how_good_three_years_ahead"] = {
             "schools_with_an_average_intake_of": f"{b['from']} or more" if b["to_below"] is None else f"{b['from']} to {b['to_below'] - 1}",
-            "the_average_was_out_by": b["typical_error"], "and_read_too_high_by": b["too_high_by"], "real_intakes_inside_the_range": b["inside"],
+            "the_middle_was_out_by": b["typical_error"], "and_read_too_high_by": b["too_high_by"], "real_intakes_inside_the_range": b["inside"],
         }
         g = tables.how_good()["by_region_3_years"][r.region]
         out["how_good_in_this_region"] = {
-            "region": r.region, "the_average_was_out_by": g["typical_error"], "and_read_too_high_by": g["too_high_by"], "last_intake_again_was_out_by": g["last"],
+            "region": r.region, "the_middle_was_out_by": g["typical_error"], "and_read_too_high_by": g["too_high_by"], "last_intake_again_was_out_by": g["last"],
             "real_intakes_inside_the_range": g["inside"],
         }
     checked = [y for y in CHECKED if np.isfinite(r[f"was{y}"]) and np.isfinite(r[f"r{y}"])]
     out["past_forecasts_three_years_ahead"] = [
-        {"january": y, "made_from": y - 3, "average_then": float(r[f"was{y}"]), "range_then": [int(r[f"waslow{y}"]), int(r[f"washigh{y}"])], "came": _whole(r[f"r{y}"]),
+        {"january": y, "made_from": y - 3, "range_then": [int(r[f"waslow{y}"]), int(r[f"washigh{y}"])], "middle_then": round(float(r[f"wasmid{y}"])), "came": _whole(r[f"r{y}"]),
          "inside": bool(r[f"waslow{y}"] <= r[f"r{y}"] <= r[f"washigh{y}"])}
         for y in checked
     ]
@@ -146,20 +156,23 @@ def school(query: str, council: str | None = None) -> dict:
 
 
 def council(name: str) -> dict:
-    """Every school in a council area that had a reception in January 2026, in alphabetical order. Not a ranking."""
+    """Every school in a council area with a reception in the latest counts, in alphabetical order. Not a ranking."""
     c = _council(name)
     d = tables.schools()
-    d = d[(d.council == c) & d[f"r{LAST}"].notna()].sort_values(["name", "urn"])
+    d = _listed(d[d.council == c]).sort_values(["name", "urn"])
     if d.empty:
         raise NotFound(f"{c} had no school with a reception class in January {LAST}.")
     rows = [_row(r) for _, r in d.iterrows()]
     every = tables.schools().query("council == @c")
     tried = [(every[f"r{y}"] >= every[f"waslow{y}"]) & (every[f"r{y}"] <= every[f"washigh{y}"]) for y in CHECKED]
-    count = sum(int((every[f"r{y}"].notna() & every[f"was{y}"].notna()).sum()) for y in CHECKED)
+    count = sum(int(((every[f"r{y}"] > 0) & every[f"was{y}"].notna()).sum()) for y in CHECKED)
+    tried = [t & (every[f"r{y}"] > 0) for t, y in zip(tried, CHECKED)]
+    zeros = sum(int(((every[f"r{y}"] == 0) & every[f"was{y}"].notna()).sum()) for y in CHECKED)
     return {
-        "council": c, "schools": len(rows), "with_a_forecast": sum(bool(r["forecast"]) for r in rows),
+        "council": c, "schools": len(rows), f"with_no_child_in_reception_in_{LAST}": int((d[f"r{LAST}"] == 0).sum()), "with_a_forecast": sum(bool(r["forecast"]) for r in rows),
         "children_in_reception": {y: _whole(every[f"r{y}"].sum()) for y in (2016, 2021, LAST)},
-        "past_forecasts_here_three_years_ahead": {"tested": count, "real_intakes_inside_the_range": round(sum(int(t.sum()) for t in tried) / count, 2) if count else None},
+        "past_forecasts_here_three_years_ahead": {"tested": count, "real_intakes_inside_the_range": round(sum(int(t.sum()) for t in tried) / count, 2) if count else None,
+                                                  "not_scored_because_the_count_was_0": zeros},
         "in_alphabetical_order": rows, "note": NOTE,
     }
 
@@ -175,8 +188,7 @@ def near(x: float, y: float, km: float = 2.0) -> dict:
         e, n = Transformer.from_crs(4326, 27700, always_xy=True).transform(n, e)
     if not tables.in_england(e, n):
         raise NotFound(f"{x}, {y} is not in England. Give latitude then longitude, or easting then northing in metres.")
-    d = tables.schools()
-    d = d[d[f"r{LAST}"].notna()]
+    d = _listed(tables.schools())
     away = np.hypot(d.e - e, d.n - n)
     first = d.loc[away.idxmin()]
     d = d.assign(away=away)[away <= km * 1000].sort_values(["away", "urn"])
@@ -199,11 +211,12 @@ def sheet(name: str) -> pd.DataFrame:
         for y in AHEAD:
             lo, hi = r["forecast"][y]["likely_range"] if r["forecast"] else (None, None)
             v[f"likely_low_january_{y}"], v[f"likely_high_january_{y}"] = lo, hi
+            v[f"middle_january_{y}"] = r["forecast"][y]["middle"] if r["forecast"] else None
         v["no_forecast_because"] = r.get("why_no_forecast")
-        v["caution"] = "Range that held 8 in 10 earlier schools like this one. Does not know of new homes, changed places or closures. Not a reason on its own to change a school. Made December 2026 from the January 2026 count."
+        v["caution"] = "Range that held 8 in 10 earlier schools like this one. Does not know of new homes, changed places or closures. Not a reason on its own to change a school. Do not add the columns up for a council total. Made December 2026 from the January 2026 count."
         out.append(v)
     d = pd.DataFrame(out)
-    whole = [k for k in d if k.startswith("likely_")]
+    whole = [k for k in d if k.startswith(("likely_", "middle_"))]
     d[whole] = d[whole].astype("Int64")
     return d
 

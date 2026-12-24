@@ -11,7 +11,7 @@ server = MCPServer(
     "reception-places-england",
     version=__version__,
     instructions="Likely number of children in reception at state primary schools in England in January 2027, 2028 and 2029, from open data. Always give "
-    "the range first and say that about 1 in 5 falls outside it. Never call a school at risk, never rank schools, and never advise a cut, a merger or a "
+    "the range first, then the middle, and say that about 1 in 5 falls outside the range. Do not add the middles up for a council. Never call a school at risk, never rank schools, and never advise a cut, a merger or a "
     "closure from it. It does not know about new homes, changed places or closures. Never guess a school or a location.",
 )
 

@@ -15,6 +15,8 @@ of January 2020 to the count of January 2023.
 **Intakes.** Children in reception, full time and part time, at each mainstream state school from January 2012 to January 2026.
 
 - Until January 2014 a count of 1 or 2 is hidden. We use 1.5 for each hidden cell.
+- A 0 means that the count lists the school with no child in reception. It can mean a class that nobody joined, no reception class that year, or a mistake in the return. One school had 30 children in January 2023, 0 in
+  2024 and 23 in 2025. We show the 0, make no forecast from three intakes that include one, and score none against one.
 - The 2019 file also holds totals for councils, regions and England. We keep only the school rows.
 - The files for January 2021, 2022 and 2023 on the Department's site are later corrected versions. So the school counts are as corrected, not always as first published.
 
@@ -26,8 +28,9 @@ no later knowledge gets in. We did not use the population estimates for small ar
 For the forecast from January 2020 for January 2023 we need births to June 2018, published in October 2019. The tightest case in the test is the forecast from January 2022: births to June 2020 came out
 on 25 February 2022. So each forecast could have been made in the June when the school count came out.
 
-A small area counts less the further its middle is from the school. The distance at which the count fades is where the areas around the school add up to about 400 births a year. That is about 1.2 km for
-the tenth of schools with the shortest distance, 2.8 km for the middle school and 10 km or more for the tenth with the longest.
+A small area counts less the further its middle is from the school. The distance at which the count fades is where the areas around the school add up to about 400 births a year, on the births of 2007 to 2012. Those were known before the
+oldest forecast that anything here is fitted on. That is about 1.2 km for
+the tenth of schools with the shortest distance, 2.7 km for the middle school and 10 km or more for the tenth with the longest.
 
 Children in reception in January 2026 were born from September 2020 to August 2021. Births in the year to June 2021 cover ten of those twelve months.
 
@@ -39,6 +42,9 @@ Children in reception in January 2026 were born from September 2020 to August 20
 | The school's own three-year trend | the latest January, plus the yearly change over the last two years for each year ahead |
 | Average of the last three intakes | what it says |
 | The two "moved by births nearby" | the figure times births for that intake, divided by births for the intakes it starts from |
+| Half last year's intake, half the average of the last three | what it says |
+| Average of the last three intakes, moved by half the change in births nearby | if births are down 10%, the average goes down 5% |
+| Average of the last three intakes, moved as schools like it moved before | the average times the middle value of what became of earlier schools like it (section 6). This is the middle of the range, and it is published |
 | A weighted sum of all the readings | nine readings with fixed weights, fitted to the smallest typical error |
 | Boosted trees | 20 readings: the last five intakes, the nursery, births nearby, how schools nearby and the whole council are doing |
 
@@ -47,8 +53,14 @@ Children in reception in January 2026 were born from September 2020 to August 20
 We tried settings on the intakes of January 2020, 2021 and 2022 only. Then we fixed them and looked at 2023 to 2026 for the first time.
 
 - **The rule.** The trees are published only if they beat the best simple method three years ahead by at least 10%. If not, the best simple method is.
-- **Which simple method.** Three years ahead, the average of three and last year's intake tied on 2020 to 2022, at 4.99 each. One year ahead the average was better, 3.95 against 4.24. So the average was the
-  choice. It was also the best simple method in the test, so choosing it before or after gives the same answer.
+- **Which simple method.** We had tried five. Three years ahead, the average of three and last year's intake tied on 2020 to 2022, at 4.99 each. One year ahead the average was better, 3.95 against 4.24. So the
+  plain average was the choice, and it was the best of the five in the test too, at 5.21.
+- **What changed after the test.** An independent check then tried about a dozen more simple methods, on the same years and the same test. It named three that beat the plain average in both, and we added those three. We now
+  publish the best of them, the middle of our own range. On 2020 to 2022 it does not stand out: it and "half last year, half the average" both come to 4.84, and the second is ahead by less than 0.01. One and two
+  years ahead the middle is ahead, at 3.86 against 3.91 and 4.27 against 4.30. In the test they score 4.93 and 5.10. So a choice made on 2020 to 2022 alone, from the longer list, would have scored one of
+  those two, and the choice we really made before the test scored 5.21.
+- **The births distance.** In the first version, the distance over which births count was set from the births of 2007 to 2024, which let a little later knowledge in. It now uses 2007 to 2012 only. No typical error
+  in section 5 moved by more than 0.02.
 - **The range.** Its groups, and the use of the latest two years of errors, were picked on 2020 to 2022, after we had seen the test errors of the methods in section 5, but before any range was
   tested on 2023 to 2026.
 
@@ -59,45 +71,54 @@ We tried settings on the intakes of January 2020, 2021 and 2022 only. Then we fi
 | Method | 1 year | 2 years | 3 years | Too high by, 3 years | Within 5 children, 3 years |
 |---|---|---|---|---|---|
 | The school's own three-year trend | 5.95 | 7.74 | 9.66 | 0.91 | 45% |
-| Last year's intake, moved by births nearby | 4.72 | 5.03 | 5.46 | -0.83 | 59% |
-| Average of the last three intakes, moved by births nearby | 4.44 | 4.89 | 5.33 | -0.83 | 60% |
+| Last year's intake, moved by births nearby | 4.73 | 5.03 | 5.46 | -0.85 | 59% |
+| Average of the last three intakes, moved by births nearby | 4.44 | 4.89 | 5.34 | -0.86 | 60% |
 | Last year's intake again | 4.56 | 4.87 | 5.30 | 2.06 | 66% |
 | Average of the last three intakes | 4.24 | 4.71 | 5.21 | 2.50 | 65% |
-| A weighted sum of all the readings | 4.11 | 4.50 | 4.92 | 1.16 | 66% |
+| Half last year's intake, half the average of the last three | 4.21 | 4.61 | 5.10 | 2.28 | 65% |
+| Average of the last three intakes, moved by half the change in births nearby | 4.21 | 4.62 | 5.05 | 0.82 | 65% |
+| Average of the last three intakes, moved as schools like it moved before | 4.12 | 4.52 | 4.93 | 0.77 | 66% |
+| A weighted sum of all the readings | 4.11 | 4.49 | 4.92 | 1.16 | 66% |
 | Boosted trees | 3.77 | 4.35 | 4.76 | 0.49 | 66% |
 
-- **The trees gain 8.6% on the average of three** (95% range 7.7% to 9.6%, from drawing the councils again 4,000 times). That is short of 10%. One year ahead they gain 11.1%, but the rule was set for three.
-- **Most of that is not the trees.** The weighted sum, a plain formula with fewer of the readings, gains 5.5%. The trees gain 3.3% on it.
-- **The gain is steady.** With councils left out of the fit it is 8.6%. With fewer leaves, more leaves, half the rounds, or starting a year later, it is between 8.4% and 8.7%.
-- **The average of three is only 1.7% better than last year's intake** (95% range 0.7% to 2.7%), and better in 95 of 153 councils.
+"The middle" below is the published method, the last but two in the table. The ranges in brackets come from drawing the councils again 4,000 times.
+
+- **The middle gains 5.3% on the average of three** (95% range 4.5% to 6.1%). It is better in 133 of 153 councils and in every region.
+- **The trees gain 3.5% on the middle** (95% range 3.1% to 3.8%), and 8.6% on the average of three (7.7% to 9.5%). Both are short of 10%. One year ahead they gain 8.6% on the middle.
+- **A longer formula adds nothing.** The weighted sum, with more readings, gains 0.3% on the middle, and its 95% range, -0.1% to 0.7%, includes none.
+- **The trees' gain is steady.** With councils left out of the fit it is 3.5%. With fewer leaves, more leaves, half the rounds, or starting a year later, it is between 3.3% and 3.6%.
+- **Births.** Moving the average by the whole change in births makes it worse, 5.34 against 5.21. Moving it by half the change makes it 3.1% better (95% range 2.4% to 3.8%), in 117 of 153 councils.
+- **The average of three is better than last year's intake** in 95 of 153 councils. The middle is 6.9% better than last year's intake (95% range 6.1% to 7.6%).
 
 By the year forecast, three years ahead:
 
-| January | Average of three | Too high by | Last year's intake | Trees |
-|---|---|---|---|---|
-| 2023 | 4.89 | 1.96 | 4.92 | 4.46 |
-| 2024 | 4.98 | 2.15 | 5.17 | 4.69 |
-| 2025 | 5.35 | 2.82 | 5.46 | 4.88 |
-| 2026 | 5.61 | 3.06 | 5.64 | 5.01 |
+| January | The middle | Too high by | Average of three | Last year's intake | Trees |
+|---|---|---|---|---|---|
+| 2023 | 4.66 | 0.67 | 4.89 | 4.92 | 4.46 |
+| 2024 | 4.83 | 0.45 | 4.98 | 5.17 | 4.70 |
+| 2025 | 5.03 | 0.85 | 5.35 | 5.46 | 4.87 |
+| 2026 | 5.23 | 1.13 | 5.61 | 5.64 | 5.02 |
 
 By region, three years ahead:
 
-| Region | Average of three | Too high by | Last year's intake | Trees | Inside the range |
-|---|---|---|---|---|---|
-| East Midlands | 5.09 | 2.44 | 5.30 | 4.68 | 82% |
-| East of England | 5.16 | 1.95 | 5.18 | 4.76 | 82% |
-| London | 7.05 | 4.72 | 6.69 | 6.08 | 80% |
-| North East | 5.04 | 2.27 | 5.34 | 4.65 | 81% |
-| North West | 4.47 | 2.03 | 4.73 | 4.16 | 84% |
-| South East | 5.37 | 2.22 | 5.35 | 5.01 | 82% |
-| South West | 5.13 | 2.59 | 5.22 | 4.61 | 81% |
-| West Midlands | 4.76 | 1.99 | 4.97 | 4.50 | 83% |
-| Yorkshire and the Humber | 4.95 | 2.46 | 5.14 | 4.47 | 83% |
+| Region | The middle | Too high by | Average of three | Last year's intake | Trees | Inside the range |
+|---|---|---|---|---|---|---|
+| East Midlands | 4.84 | 0.71 | 5.09 | 5.30 | 4.68 | 82% |
+| East of England | 4.92 | 0.40 | 5.16 | 5.18 | 4.76 | 82% |
+| London | 6.33 | 2.18 | 7.05 | 6.69 | 6.09 | 80% |
+| North East | 4.83 | 0.59 | 5.04 | 5.34 | 4.65 | 81% |
+| North West | 4.30 | 0.62 | 4.47 | 4.73 | 4.16 | 84% |
+| South East | 5.20 | 0.42 | 5.37 | 5.35 | 5.02 | 82% |
+| South West | 4.78 | 1.00 | 5.13 | 5.22 | 4.60 | 81% |
+| West Midlands | 4.66 | 0.46 | 4.76 | 4.97 | 4.51 | 83% |
+| Yorkshire and the Humber | 4.65 | 0.67 | 4.95 | 5.14 | 4.48 | 83% |
 
-**Left out of the score.** 378 forecasts were for schools with no reception by then. If each counts as nobody came, the typical error of the average is 5.27 and not 5.21. Another 668 receptions, 1.1%, had too short
-a history to forecast.
+**Left out of the score.** 378 forecasts could not be scored. For 246 the count had no figure for the school by then. For 132 it listed the school with no child in reception. If each of the 378 counts as nobody came, the
+typical error of the middle is 4.99 and not 4.93. Another 668 receptions, 1.1%, could not be forecast: 484 were too new, and 184 had a 0 in one of the three years a forecast starts from.
 
-## 6. The range
+**Adding up.** All the middles in the test add up to 2.1% more children than came. So they should not be added up for a council.
+
+## 6. The range and its middle
 
 We put each school with earlier ones like it:
 
@@ -105,32 +126,34 @@ We put each school with earlier ones like it:
 - **last intake**: more than 7% below that average, more than 7% above it, or between;
 - **births nearby**, for the year forecast against those for the last three intakes: more than 8% fewer, up to 8% fewer, or more.
 
-Then we look at what became of them, as a share of their average, in the latest two years known. The range runs from the 10% point to the 90% point. Where fewer than 50 earlier cases match, births are left out, and then the
+Then we look at what became of them, as a share of their average, in the latest two years known. The range runs from the 10% point to the 90% point, and the middle is the 50% point. Where fewer than 50 earlier cases match, births are left out, and then the
 last intake.
 
 | January, three years ahead | Inside | Fewer came | More came | Width |
 |---|---|---|---|---|
-| 2023 | 84% | 8% | 9% | 15.5 |
-| 2024 | 83% | 8% | 10% | 15.7 |
+| 2023 | 84% | 8% | 9% | 15.6 |
+| 2024 | 82% | 8% | 10% | 15.7 |
 | 2025 | 82% | 9% | 9% | 15.7 |
-| 2026 | 80% | 10% | 9% | 15.5 |
+| 2026 | 80% | 10% | 10% | 15.5 |
 
 One year ahead 82% fell inside, with a width of 13.0. With whole councils left out of the earlier cases, three years ahead, it is still 82%.
 
-**What each part adds.** The score below is lower for a range that is narrow and right.
+**What each part adds.** The score below is lower for a range that is narrow and right. "Out by" is the typical error of its middle.
 
-| Range built on | Inside | Width | Score |
-|---|---|---|---|
-| Size only | 81% | 15.4 | 1.228 |
-| Size and last intake | 81% | 15.2 | 1.193 |
-| Size, last intake and births nearby (published) | 82% | 15.6 | 1.178 |
+| Range built on | Inside | Width | Score | Out by |
+|---|---|---|---|---|
+| Size only | 81% | 15.4 | 1.228 | 5.11 |
+| Size and last intake | 81% | 15.2 | 1.193 | 4.98 |
+| Size, last intake and births nearby (published) | 82% | 15.6 | 1.178 | 4.93 |
+
+One number for all schools, the middle value of every recent case, gives 5.13. With the latest year of errors only, the middle is 4.94 out, and with the latest three years 4.93. With whole councils left out it is 4.94.
 
 **Where it does badly.** The share held by average intake, three years ahead:
 
 | Average intake | Forecasts | Inside | Fewer came | More came |
 |---|---|---|---|---|
 | under 4 | 319 | 73% | 6% | 21% |
-| 4 to 5 | 704 | 78% | 9% | 13% |
+| 4 to 5 | 704 | 78% | 9% | 14% |
 | 20 to 23 | 3,369 | 75% | 9% | 16% |
 | 28 to 30 | 10,498 | 87% | 8% | 5% |
 | 31 to 34 | 1,581 | 74% | 12% | 15% |
@@ -144,5 +167,5 @@ Births behind the intake of January 2027 are 1.8% more than those behind January
 January 2026, 14% fewer than in January 2017, the highest year since 2012.
 
 **Near schools.** The page and the README also compare births near each school for January 2029 with those behind its last three intakes, January 2024 to 2026. Each school counts by its average intake. That is a different
-comparison from the one above, against three years and not one, and it gives 5.0% fewer for England. By region it runs from 8.3% fewer in the South West to 1.9% fewer in the West Midlands. 84% of schools have fewer
+comparison from the one above, against three years and not one, and it gives 5.1% fewer for England. By region it runs from 8.4% fewer in the South West to 1.9% fewer in the West Midlands. 84% of schools have fewer
 births nearby than before.

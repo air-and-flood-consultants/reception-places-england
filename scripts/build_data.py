@@ -2,7 +2,8 @@
 
     python scripts/build_data.py --raw <folder>
 
-data/schools.csv.gz   one row for each school: number, name, council, position, and children in reception each January from 2012 to 2026
+data/schools.csv.gz   one row for each school: number, name, council, position, and children in reception each January from 2012 to 2026.
+                      0 means that the count lists the school with no child in reception. Blank means that it has no figure
 data/births.csv.gz    births near each school in each year to 30 June, from 2007 to 2024
 data/england.npz      England on a 250 m grid, so that places outside it are refused
 """
@@ -21,6 +22,7 @@ YEARS = list(range(2012, 2027))
 BIRTH_YEARS = list(range(2007, 2025))
 MAINSTREAM = {"Primary", "Secondary", "Middle Deemed Primary", "Middle Deemed Secondary", "State-funded primary", "State-funded secondary"}
 REACH = {"near": 100, "wide": 400}  # births a year inside the distance that sets how quickly small areas stop counting
+REACH_YEARS = list(range(2007, 2013))  # the births that set that distance: all known before the earliest forecast that anything is fitted on
 
 
 class Groups:
@@ -86,11 +88,17 @@ def main():
     raw = ap.parse_args().raw
     work = raw / "work"
     r = pd.read_csv(work / "rolls.csv.gz", dtype={"old_la": str, "estab": str, "la_code": str, "name": str, "phase": str, "kind": str, "la": str}, low_memory=False)
-    r = r[(r.reception > 0) & r.phase.isin(MAINSTREAM)].sort_values(["year", "reception"]).drop_duplicates(["urn", "year"], keep="last")
+    listed = r[r.phase.isin(MAINSTREAM)]
+    r = listed[listed.reception > 0].sort_values(["year", "reception"]).drop_duplicates(["urn", "year"], keep="last")
     r["laestab"] = r.old_la.str.strip() + "/" + r.estab.str.strip().str.replace(r"\.0$", "", regex=True)
     r["school"] = r.urn.map(link(r, pd.read_csv(raw / "gias/links.csv", encoding="cp1252")))
     assert not r.duplicated(["school", "year"]).any()
     wide = r.pivot(index="school", columns="year", values="reception").reindex(columns=YEARS)
+    # a January in which the count lists the school, under any of its numbers, with no child in reception: 0, not blank
+    none = listed[listed.reception == 0].assign(school=lambda d: d.urn.map(r.drop_duplicates("urn").set_index("urn").school)).dropna(subset="school")
+    none = none.assign(z=0.0).pivot_table(index="school", columns="year", values="z").reindex(index=wide.index, columns=YEARS)
+    print("Januaries with a 0:", (none.notna() & wide.isna()).sum().to_dict())
+    wide = wide.fillna(none)
     nursery = r.pivot(index="school", columns="year", values="nursery").reindex(columns=YEARS)
     last = r.sort_values("year").groupby("school").tail(1).set_index("school")
     reg = pd.read_csv(work / "register.csv.gz", low_memory=False).set_index("URN")
@@ -141,9 +149,10 @@ def main():
     at = c.loc[grid.index, ["e", "n"]].to_numpy()
     dist, near = cKDTree(at).query(s[["e", "n"]].to_numpy(), k=600)
     v = grid.to_numpy()
+    usual = grid[REACH_YEARS].mean(axis=1).to_numpy()
     out = {"urn": s.urn.to_numpy()}
     for label, want in REACH.items():
-        total = np.cumsum(v.mean(axis=1)[near], axis=1)
+        total = np.cumsum(usual[near], axis=1)
         first = np.minimum((total < want).sum(axis=1), dist.shape[1] - 1)
         scale = np.maximum(dist[np.arange(len(s)), first], 300.0)
         w = np.exp(-0.5 * (dist / scale[:, None]) ** 2)

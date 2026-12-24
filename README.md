@@ -19,35 +19,40 @@ and shows what the same method would have said in the past beside what happened.
 Every forecast in the test uses only what was known three years before. We tested 62,854 of them, for the intakes of January 2023 to 2026.
 
 - **The range is the answer, not the single number.** 82% of real intakes fell inside the range given three years before. It was built to hold 80%. The range is wide:
-  about 16 children on average. For a school that takes about 30, the middle range for January 2029 is 22 to 31.
-- **The simple average won, by the rule we set first.** We said machine learning had to be at least 10% better than the best simple method, three years ahead. It was 8.6% better
-  (95% range 7.7% to 9.6%). So we publish the average of the last three intakes, with a range from past errors.
-- **That average reads high while numbers are falling.** Three years ahead it was 2.5 children too high for each school. The range allows for this, so the average often sits near the
-  top of it.
-- **Births nearby say little about one school.** Moving a school's intake by the change in births around it made the forecast worse, not better: 5.3 children out, against 5.2.
-  Used only to choose the range, births narrowed nothing and improved its score by about 1%.
-- **London is the hardest.** There the average was 7.1 children out and 4.7 too high, and simply repeating last year's intake did better, at 6.7. The range still held 80%.
-
+  about 16 children on average. For schools that take about 30 into reception, the typical range for January 2029 is 23 to 31.
+- **The middle of the range was 4.9 children out.** It is the average of the school's last three intakes, moved as earlier schools like it moved. That is 5.3% better than the plain average
+  (95% range 4.5% to 6.1%), and better in 133 of 153 councils and in all nine regions. It read 0.8 children too high for each school, against 2.5 for the plain average.
+- **We added that middle after the test had been seen.** We first published the plain average, the best of the five simple methods we had tried. An independent check then found three simple methods
+  that beat it. On January 2020 to 2022, the years we keep for choosing, two of the three tie. In the test those two were 4.9 and 5.1 children out.
+- **Machine learning was not better by enough.** Before the test we said it had to be at least 10% better than the best simple method. It was 3.5% better than the middle
+  (95% range 3.1% to 3.8%), and 8.6% better than the plain average.
+- **Births nearby help a little, if you use only part of the change.** Moving a school's average by the whole change in births around it overshoots: 5.3 children out, against 5.2 without births.
+  Moving it by half the change gives 5.0, about 3% better than no births. The middle uses births as one of the three things it matches schools on, which made it about 1% better.
+- **London is the hardest.** There the middle was 6.3 children out and 2.2 too high. The plain average was 7.1 out, and last year's intake again 6.7. The range still held 80%.
 - **Areas differ.** Births near schools for January 2029 are 5% fewer across England than those behind the last three intakes. They are 7% fewer in London and 8% fewer in the South West.
-  In Leeds they are 6% fewer, and in Bradford next door 1% more. This is about areas, and says little about any one school.
+  In Leeds they are 6% fewer, and in Bradford next door 1% more. This is about areas. It is not a forecast for any one school.
 
 Typical error in children for each school, January 2023 to 2026:
 
 | Method | Three years ahead | Too high by | One year ahead |
 |---|---|---|---|
 | The school's own three-year trend | 9.7 | 0.9 | 5.9 |
-| Last year's intake, moved by births nearby | 5.5 | -0.8 | 4.7 |
-| Average of the last three intakes, moved by births nearby | 5.3 | -0.8 | 4.4 |
+| Last year's intake, moved by births nearby | 5.5 | -0.9 | 4.7 |
+| Average of the last three intakes, moved by births nearby | 5.3 | -0.9 | 4.4 |
 | Last year's intake again | 5.3 | 2.1 | 4.6 |
-| **Average of the last three intakes (published)** | **5.2** | **2.5** | **4.2** |
+| Average of the last three intakes | 5.2 | 2.5 | 4.2 |
+| Half last year's intake, half the average of the last three * | 5.1 | 2.3 | 4.2 |
+| Average of the last three intakes, moved by half the change in births nearby * | 5.0 | 0.8 | 4.2 |
+| **Average of the last three intakes, moved as schools like it moved before (published)** * | **4.9** | **0.8** | **4.1** |
 | A weighted sum of all the readings | 4.9 | 1.2 | 4.1 |
 | Boosted trees (machine learning) | 4.8 | 0.5 | 3.8 |
 
-The trees do have one real strength: they hardly read high. If you run forecasts for a living, that may matter more to you than our rule. The code for them is here too.
+\* Added after the test had been seen. The code for the trees is here too, for anyone who would rather have the smaller error than the simpler method.
 
 ## Use it
 
-Not a programmer? The [demo map](https://air-and-flood-consultants.github.io/reception-places-england/) needs nothing installed. Type a school's name and see its range.
+Not a programmer? The [demo map](https://air-and-flood-consultants.github.io/reception-places-england/) needs nothing installed. Type a school's name, council or full postcode and see its range.
+If several schools match, the page lists them with their postcodes to choose from.
 
 The rest is for whoever looks after your data. You need [Python](https://www.python.org/downloads/) 3.10 or later. Open a terminal (Terminal on a Mac, PowerShell on Windows)
 and type these lines one at a time. They make a folder called `reception` and put the tool in it.
@@ -116,11 +121,13 @@ If your council has its own forecast, it knows things this one cannot. Use this 
 - **It assumes things go on as before.** It does not know about new homes, a change to the number of places, a school nearby that opens or closes, or a school whose name rises or falls.
 - **It says who is likely to come.** It is not the number of places a council must provide, and on its own it is no reason to change a school. No school is called at risk.
 - **About 1 in 5 falls outside the range.** The share held has slipped, from 84% for January 2023 to 80% for January 2026.
-- **The range is too narrow for some.** It held 73% for schools that take fewer than 4 children, and 72% for averages from 35 to 39. By council it held between 67% and 90%. The tool gives the
-  figures for the school's size, region or council.
-- **Some schools are not in the score.** 378 forecasts were for schools with no reception by the time, mostly closed or merged. Counted as if nobody came, the error is 5.3 and not 5.2. Another 1.1% of
-  receptions were too new to forecast.
-- **It withholds a forecast** for 84 schools with too short a history, and for 56 that the register of 22 December 2026 lists as closed or proposed to close.
+- **The range is too narrow for some.** It held 73% for schools that take fewer than 4 children, and 72% for averages from 35 to 39. In the 150 councils with 100 or more forecasts to test it held
+  between 67% and 89%. In the other 3 there are too few to say. The tool gives the figures for the school's size, region or council.
+- **Do not add the middles up for a council.** Each reads a little high, and that does not cancel out. Across the test they add up to 2.1% more children than came.
+- **Some schools are not in the score.** 378 forecasts could not be scored. For 246 the count had no figure by then, mostly because the school had closed or merged. For 132 the count listed the school with
+  no child in reception. Counted as if nobody came to any of them, the error is 5.0 and not 4.9. Another 1.1% of receptions could not be forecast, because they were too new or had a 0 in one of the three years.
+- **A 0 in the count is hard to read.** It can mean a class that nobody joined, no reception class that year, or a mistake in the return. The tool shows the 0 and gives no forecast from it.
+- **It withholds a forecast** for 45 schools with a 0 in January 2024 or 2025, for 39 that are too new, and for 56 that the register of 22 December 2026 lists as closed or proposed to close.
 - **Births are counted by where the mother lived at the birth.** Families move before a child is four or five. A birth year here runs from July to June and matches ten of the twelve months of a school year.
 - **The counts are for January.** The children counted in January 2027 started in September 2026. That count is due out in June 2027.
 - **State primary and all-through schools in England only.** Independent, special and nursery schools are not covered.

@@ -19,6 +19,9 @@ SIMPLE = {
     "last_births": "Last year's intake, moved by births nearby",
     "mean3": "Average of the last three intakes",
     "mean3_births": "Average of the last three intakes, moved by births nearby",
+    "half_half": "Half last year's intake, half the average of the last three",
+    "mean3_half_births": "Average of the last three intakes, moved by half the change in births nearby",
+    "middle": "Average of the last three intakes, moved as schools like it moved before",
 }
 FEATURES = [
     "level", "r0", "r1", "r2", "r3", "r4", "top5", "nursery0", "nursery1", "births_near", "births_wide", "births_step", "births_per_child",
@@ -40,7 +43,9 @@ class Past:
         assert (schools.urn.to_numpy() == births.urn.to_numpy()).all()
         years = range(FIRST, LAST + 1)
         self.schools = schools.reset_index(drop=True)
-        self.intake = schools[[f"r{y}" for y in years]].to_numpy(float)
+        count = schools[[f"r{y}" for y in years]].to_numpy(float)
+        self.none = count == 0  # in the count with no child in reception: no forecast is made from such a year, and none is scored on it
+        self.intake = np.where(self.none, np.nan, count)
         self.nursery = schools[[f"k{y}" for y in years]].to_numpy(float)
         self.first_birth = min(int(c[4:]) for c in births if c.startswith("near") and c[4:].isdigit())
         n = sum(1 for c in births if c.startswith("near") and c[4:].isdigit())
@@ -99,12 +104,15 @@ class Past:
 
 
 def simple(d: pd.DataFrame, h: int) -> dict:
+    """Every simple method except "middle", which is the middle of ``Ranges``."""
     return {
         "last": d.now.to_numpy(),
         "trend": np.maximum(d.now + h * (d.now - d.back2) / 2, 0).to_numpy(),
         "last_births": (d.now * d.births_step).to_numpy(),
         "mean3": d.level.to_numpy(),
         "mean3_births": (d.level * d.births_wide).to_numpy(),
+        "half_half": ((d.now + d.level) / 2).to_numpy(),
+        "mean3_half_births": (d.level * (1 + d.births_wide) / 2).to_numpy(),
     }
 
 
@@ -116,11 +124,11 @@ GROUPS = (("size", "way", "born"), ("size", "way"), ("size",))
 
 
 class Ranges:
-    """The likely range: what became of earlier schools like this one.
+    """The likely range and its middle: what became of earlier schools like this one.
 
     A school is put with earlier ones of about the same size, whose last intake was also below, near or above their three-year average, and
     where births nearby changed about as much. The range runs from the 10% point to the 90% point of their real intake, as a share of
-    their average. Where fewer than 50 earlier cases match, births are left out, and then the last intake.
+    their average. The middle is the 50% point: half came out below it and half above. Where fewer than 50 earlier cases match, births are left out, and then the last intake.
     """
 
     def __init__(self, groups=GROUPS):
@@ -137,21 +145,21 @@ class Ranges:
         self.tables = []
         for g in self.groups:
             by = ratio.groupby([k[c] for c in g])
-            t = by.quantile([0.1, 0.9]).unstack()
+            t = by.quantile([0.1, 0.9, 0.5]).unstack()[[0.1, 0.9, 0.5]]
             t["n"] = by.size()
             self.tables.append(t[t.n >= LEAST])
         return self
 
     def predict(self, d: pd.DataFrame) -> pd.DataFrame:
-        """Low, high, the number of earlier cases behind them, and which grouping was used (0 is the finest)."""
-        k, out = self.sort(d), np.full((len(d), 4), np.nan)
+        """Low, high, middle, the number of earlier cases behind them, and which grouping was used (0 is the finest)."""
+        k, out = self.sort(d), np.full((len(d), 5), np.nan)
         for i, (g, t) in enumerate(zip(self.groups, self.tables)):
             want = pd.MultiIndex.from_frame(k[list(g)]) if len(g) > 1 else pd.Index(k[g[0]])
             v = t.reindex(want).to_numpy()
             m = np.isnan(out[:, 0]) & np.isfinite(v[:, 0])
-            out[m, :3], out[m, 3] = v[m], i
-        out[:, :2] *= d.level.to_numpy()[:, None]
-        return pd.DataFrame(out, columns=["low", "high", "cases", "grouping"], index=d.index)
+            out[m, :4], out[m, 4] = v[m], i
+        out[:, :3] *= d.level.to_numpy()[:, None]
+        return pd.DataFrame(out, columns=["low", "high", "middle", "cases", "grouping"], index=d.index)
 
 
 def known(past: Past, o: int, h: int, first: int = 2014, recent: int | None = None) -> pd.DataFrame:

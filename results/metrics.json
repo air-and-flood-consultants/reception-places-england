@@ -1,5 +1,5 @@
 {
- "published": "mean3",
+ "published": "middle",
  "margin_set_before_the_test": 0.1,
  "choice_2020_to_2022": {
   "years_ahead_1": {
@@ -15,8 +15,8 @@
     "within_5": 0.622
    },
    "last_births": {
-    "typical_error": 4.473,
-    "too_high_by": 0.183,
+    "typical_error": 4.479,
+    "too_high_by": 0.178,
     "within_5": 0.681
    },
    "mean3": {
@@ -25,18 +25,33 @@
     "within_5": 0.739
    },
    "mean3_births": {
-    "typical_error": 4.088,
-    "too_high_by": 0.347,
+    "typical_error": 4.092,
+    "too_high_by": 0.332,
     "within_5": 0.719
    },
+   "half_half": {
+    "typical_error": 3.909,
+    "too_high_by": 0.668,
+    "within_5": 0.731
+   },
+   "mean3_half_births": {
+    "typical_error": 3.947,
+    "too_high_by": 0.629,
+    "within_5": 0.732
+   },
+   "middle": {
+    "typical_error": 3.858,
+    "too_high_by": 0.578,
+    "within_5": 0.737
+   },
    "line": {
-    "typical_error": 3.836,
-    "too_high_by": 0.501,
+    "typical_error": 3.835,
+    "too_high_by": 0.498,
     "within_5": 0.734
    },
    "trees": {
-    "typical_error": 3.536,
-    "too_high_by": 0.494,
+    "typical_error": 3.535,
+    "too_high_by": 0.499,
     "within_5": 0.761
    }
   },
@@ -53,8 +68,8 @@
     "within_5": 0.558
    },
    "last_births": {
-    "typical_error": 4.713,
-    "too_high_by": 0.434,
+    "typical_error": 4.719,
+    "too_high_by": 0.421,
     "within_5": 0.669
    },
    "mean3": {
@@ -63,18 +78,33 @@
     "within_5": 0.708
    },
    "mean3_births": {
-    "typical_error": 4.555,
-    "too_high_by": 0.519,
-    "within_5": 0.688
+    "typical_error": 4.558,
+    "too_high_by": 0.496,
+    "within_5": 0.687
+   },
+   "half_half": {
+    "typical_error": 4.301,
+    "too_high_by": 1.202,
+    "within_5": 0.708
+   },
+   "mean3_half_births": {
+    "typical_error": 4.405,
+    "too_high_by": 1.022,
+    "within_5": 0.704
+   },
+   "middle": {
+    "typical_error": 4.27,
+    "too_high_by": 0.798,
+    "within_5": 0.712
    },
    "line": {
-    "typical_error": 4.228,
-    "too_high_by": 0.872,
+    "typical_error": 4.227,
+    "too_high_by": 0.868,
     "within_5": 0.709
    },
    "trees": {
     "typical_error": 4.083,
-    "too_high_by": 0.825,
+    "too_high_by": 0.833,
     "within_5": 0.722
    }
   },
@@ -91,9 +121,9 @@
     "within_5": 0.487
    },
    "last_births": {
-    "typical_error": 5.158,
-    "too_high_by": 0.53,
-    "within_5": 0.646
+    "typical_error": 5.161,
+    "too_high_by": 0.507,
+    "within_5": 0.645
    },
    "mean3": {
     "typical_error": 4.994,
@@ -101,18 +131,33 @@
     "within_5": 0.678
    },
    "mean3_births": {
-    "typical_error": 5.079,
-    "too_high_by": 0.682,
-    "within_5": 0.653
+    "typical_error": 5.081,
+    "too_high_by": 0.651,
+    "within_5": 0.652
+   },
+   "half_half": {
+    "typical_error": 4.839,
+    "too_high_by": 1.844,
+    "within_5": 0.682
+   },
+   "mean3_half_births": {
+    "typical_error": 4.929,
+    "too_high_by": 1.372,
+    "within_5": 0.674
+   },
+   "middle": {
+    "typical_error": 4.843,
+    "too_high_by": 1.746,
+    "within_5": 0.678
    },
    "line": {
-    "typical_error": 4.777,
-    "too_high_by": 1.61,
+    "typical_error": 4.772,
+    "too_high_by": 1.604,
     "within_5": 0.682
    },
    "trees": {
-    "typical_error": 4.617,
-    "too_high_by": 1.242,
+    "typical_error": 4.626,
+    "too_high_by": 1.209,
     "within_5": 0.691
    }
   }
@@ -131,8 +176,8 @@
     "within_5": 0.588
    },
    "last_births": {
-    "typical_error": 4.724,
-    "too_high_by": -0.391,
+    "typical_error": 4.728,
+    "too_high_by": -0.398,
     "within_5": 0.649
    },
    "mean3": {
@@ -141,18 +186,33 @@
     "within_5": 0.708
    },
    "mean3_births": {
-    "typical_error": 4.436,
-    "too_high_by": -0.67,
+    "typical_error": 4.438,
+    "too_high_by": -0.686,
     "within_5": 0.672
    },
+   "half_half": {
+    "typical_error": 4.212,
+    "too_high_by": 1.085,
+    "within_5": 0.699
+   },
+   "mean3_half_births": {
+    "typical_error": 4.212,
+    "too_high_by": 0.366,
+    "within_5": 0.702
+   },
+   "middle": {
+    "typical_error": 4.121,
+    "too_high_by": 0.734,
+    "within_5": 0.707
+   },
    "line": {
-    "typical_error": 4.114,
-    "too_high_by": 0.684,
+    "typical_error": 4.113,
+    "too_high_by": 0.681,
     "within_5": 0.705
    },
    "trees": {
-    "typical_error": 3.765,
-    "too_high_by": 0.499,
+    "typical_error": 3.766,
+    "too_high_by": 0.504,
     "within_5": 0.735
    }
   },
@@ -169,9 +229,9 @@
     "within_5": 0.523
    },
    "last_births": {
-    "typical_error": 5.025,
-    "too_high_by": -0.689,
-    "within_5": 0.628
+    "typical_error": 5.028,
+    "too_high_by": -0.704,
+    "within_5": 0.627
    },
    "mean3": {
     "typical_error": 4.707,
@@ -179,19 +239,34 @@
     "within_5": 0.681
    },
    "mean3_births": {
-    "typical_error": 4.89,
-    "too_high_by": -0.825,
-    "within_5": 0.636
+    "typical_error": 4.894,
+    "too_high_by": -0.848,
+    "within_5": 0.635
+   },
+   "half_half": {
+    "typical_error": 4.613,
+    "too_high_by": 1.748,
+    "within_5": 0.679
+   },
+   "mean3_half_births": {
+    "typical_error": 4.619,
+    "too_high_by": 0.573,
+    "within_5": 0.677
+   },
+   "middle": {
+    "typical_error": 4.516,
+    "too_high_by": 0.815,
+    "within_5": 0.683
    },
    "line": {
-    "typical_error": 4.495,
-    "too_high_by": 0.909,
-    "within_5": 0.685
+    "typical_error": 4.493,
+    "too_high_by": 0.902,
+    "within_5": 0.686
    },
    "trees": {
-    "typical_error": 4.346,
-    "too_high_by": 0.505,
-    "within_5": 0.689
+    "typical_error": 4.348,
+    "too_high_by": 0.516,
+    "within_5": 0.69
    }
   },
   "years_ahead_3": {
@@ -207,8 +282,8 @@
     "within_5": 0.448
    },
    "last_births": {
-    "typical_error": 5.456,
-    "too_high_by": -0.833,
+    "typical_error": 5.46,
+    "too_high_by": -0.855,
     "within_5": 0.593
    },
    "mean3": {
@@ -217,24 +292,78 @@
     "within_5": 0.653
    },
    "mean3_births": {
-    "typical_error": 5.333,
-    "too_high_by": -0.828,
+    "typical_error": 5.337,
+    "too_high_by": -0.857,
     "within_5": 0.603
    },
+   "half_half": {
+    "typical_error": 5.096,
+    "too_high_by": 2.277,
+    "within_5": 0.651
+   },
+   "mean3_half_births": {
+    "typical_error": 5.046,
+    "too_high_by": 0.82,
+    "within_5": 0.648
+   },
+   "middle": {
+    "typical_error": 4.935,
+    "too_high_by": 0.773,
+    "within_5": 0.658
+   },
    "line": {
-    "typical_error": 4.921,
-    "too_high_by": 1.163,
+    "typical_error": 4.92,
+    "too_high_by": 1.162,
     "within_5": 0.661
    },
    "trees": {
-    "typical_error": 4.759,
-    "too_high_by": 0.494,
+    "typical_error": 4.763,
+    "too_high_by": 0.492,
     "within_5": 0.663
    }
   }
  },
- "best_simple_in_the_test": "mean3",
+ "best_simple_in_the_test": "middle",
+ "best_simple_2020_to_2022": "half_half",
+ "best_simple_in_the_test_of_those_tried_first": "mean3",
  "gain_over_best_simple_3_years": {
+  "line": {
+   "gain": 0.003,
+   "range_95pct": [
+    -0.001,
+    0.007
+   ]
+  },
+  "trees": {
+   "gain": 0.035,
+   "range_95pct": [
+    0.031,
+    0.038
+   ]
+  }
+ },
+ "gain_over_average_3_years": {
+  "half_half": {
+   "gain": 0.022,
+   "range_95pct": [
+    0.017,
+    0.026
+   ]
+  },
+  "mean3_half_births": {
+   "gain": 0.031,
+   "range_95pct": [
+    0.024,
+    0.038
+   ]
+  },
+  "middle": {
+   "gain": 0.053,
+   "range_95pct": [
+    0.045,
+    0.061
+   ]
+  },
   "line": {
    "gain": 0.055,
    "range_95pct": [
@@ -246,30 +375,31 @@
    "gain": 0.086,
    "range_95pct": [
     0.077,
-    0.096
+    0.095
    ]
   }
  },
+ "middles_added_up_against_real_3_years": 0.021,
  "gain_of_trees_over_line_3_years": {
-  "gain": 0.033,
+  "gain": 0.032,
   "range_95pct": [
-   0.028,
-   0.037
+   0.027,
+   0.036
   ]
  },
  "gain_of_published_over_last_3_years": {
-  "gain": 0.017,
+  "gain": 0.069,
   "range_95pct": [
-   0.007,
-   0.027
+   0.061,
+   0.076
   ]
  },
  "trees_pass_the_margin": false,
  "gain_of_trees_1_year": {
-  "gain": 0.111,
+  "gain": 0.086,
   "range_95pct": [
-   0.103,
-   0.12
+   0.079,
+   0.094
   ]
  },
  "by_year_3_years": {
@@ -285,9 +415,9 @@
     "within_5": 0.469
    },
    "last_births": {
-    "typical_error": 5.063,
-    "too_high_by": -0.084,
-    "within_5": 0.634
+    "typical_error": 5.067,
+    "too_high_by": -0.105,
+    "within_5": 0.633
    },
    "mean3": {
     "typical_error": 4.893,
@@ -295,19 +425,34 @@
     "within_5": 0.673
    },
    "mean3_births": {
-    "typical_error": 4.974,
-    "too_high_by": -0.069,
+    "typical_error": 4.977,
+    "too_high_by": -0.098,
     "within_5": 0.649
    },
+   "half_half": {
+    "typical_error": 4.746,
+    "too_high_by": 1.777,
+    "within_5": 0.677
+   },
+   "mean3_half_births": {
+    "typical_error": 4.802,
+    "too_high_by": 0.932,
+    "within_5": 0.672
+   },
+   "middle": {
+    "typical_error": 4.655,
+    "too_high_by": 0.665,
+    "within_5": 0.684
+   },
    "line": {
-    "typical_error": 4.625,
-    "too_high_by": 1.038,
+    "typical_error": 4.627,
+    "too_high_by": 1.039,
     "within_5": 0.684
    },
    "trees": {
-    "typical_error": 4.458,
-    "too_high_by": 0.632,
-    "within_5": 0.688
+    "typical_error": 4.461,
+    "too_high_by": 0.586,
+    "within_5": 0.686
    }
   },
   "2024": {
@@ -322,8 +467,8 @@
     "within_5": 0.45
    },
    "last_births": {
-    "typical_error": 5.451,
-    "too_high_by": -1.211,
+    "typical_error": 5.455,
+    "too_high_by": -1.233,
     "within_5": 0.596
    },
    "mean3": {
@@ -332,19 +477,34 @@
     "within_5": 0.671
    },
    "mean3_births": {
-    "typical_error": 5.214,
-    "too_high_by": -0.853,
+    "typical_error": 5.219,
+    "too_high_by": -0.883,
     "within_5": 0.613
    },
+   "half_half": {
+    "typical_error": 4.916,
+    "too_high_by": 2.036,
+    "within_5": 0.667
+   },
+   "mean3_half_births": {
+    "typical_error": 4.9,
+    "too_high_by": 0.632,
+    "within_5": 0.66
+   },
+   "middle": {
+    "typical_error": 4.829,
+    "too_high_by": 0.452,
+    "within_5": 0.666
+   },
    "line": {
-    "typical_error": 4.784,
-    "too_high_by": 0.987,
-    "within_5": 0.675
+    "typical_error": 4.781,
+    "too_high_by": 0.989,
+    "within_5": 0.676
    },
    "trees": {
-    "typical_error": 4.693,
-    "too_high_by": 0.303,
-    "within_5": 0.668
+    "typical_error": 4.698,
+    "too_high_by": 0.295,
+    "within_5": 0.669
    }
   },
   "2025": {
@@ -359,9 +519,9 @@
     "within_5": 0.438
    },
    "last_births": {
-    "typical_error": 5.594,
-    "too_high_by": -1.02,
-    "within_5": 0.577
+    "typical_error": 5.599,
+    "too_high_by": -1.046,
+    "within_5": 0.576
    },
    "mean3": {
     "typical_error": 5.347,
@@ -369,19 +529,34 @@
     "within_5": 0.641
    },
    "mean3_births": {
-    "typical_error": 5.411,
-    "too_high_by": -0.946,
+    "typical_error": 5.416,
+    "too_high_by": -0.978,
     "within_5": 0.59
    },
+   "half_half": {
+    "typical_error": 5.246,
+    "too_high_by": 2.522,
+    "within_5": 0.637
+   },
+   "mean3_half_births": {
+    "typical_error": 5.116,
+    "too_high_by": 0.922,
+    "within_5": 0.64
+   },
+   "middle": {
+    "typical_error": 5.029,
+    "too_high_by": 0.85,
+    "within_5": 0.648
+   },
    "line": {
-    "typical_error": 5.039,
+    "typical_error": 5.037,
     "too_high_by": 1.304,
     "within_5": 0.647
    },
    "trees": {
-    "typical_error": 4.878,
-    "too_high_by": 0.572,
-    "within_5": 0.651
+    "typical_error": 4.874,
+    "too_high_by": 0.602,
+    "within_5": 0.652
    }
   },
   "2026": {
@@ -396,8 +571,8 @@
     "within_5": 0.436
    },
    "last_births": {
-    "typical_error": 5.717,
-    "too_high_by": -1.016,
+    "typical_error": 5.719,
+    "too_high_by": -1.037,
     "within_5": 0.566
    },
    "mean3": {
@@ -406,113 +581,132 @@
     "within_5": 0.627
    },
    "mean3_births": {
-    "typical_error": 5.732,
-    "too_high_by": -1.443,
-    "within_5": 0.56
+    "typical_error": 5.735,
+    "too_high_by": -1.472,
+    "within_5": 0.559
+   },
+   "half_half": {
+    "typical_error": 5.476,
+    "too_high_by": 2.773,
+    "within_5": 0.624
+   },
+   "mean3_half_births": {
+    "typical_error": 5.365,
+    "too_high_by": 0.794,
+    "within_5": 0.618
+   },
+   "middle": {
+    "typical_error": 5.228,
+    "too_high_by": 1.128,
+    "within_5": 0.636
    },
    "line": {
-    "typical_error": 5.236,
-    "too_high_by": 1.322,
-    "within_5": 0.637
+    "typical_error": 5.234,
+    "too_high_by": 1.317,
+    "within_5": 0.638
    },
    "trees": {
-    "typical_error": 5.008,
-    "too_high_by": 0.471,
-    "within_5": 0.645
+    "typical_error": 5.018,
+    "too_high_by": 0.486,
+    "within_5": 0.644
    }
   }
  },
  "trees_other_settings_3_years": {
   "councils left out": {
    "typical_error": 4.76,
-   "gain": 0.086
+   "gain": 0.035
   },
   "fewer leaves": {
    "typical_error": 4.77,
-   "gain": 0.084
+   "gain": 0.033
   },
   "more leaves": {
    "typical_error": 4.76,
-   "gain": 0.087
+   "gain": 0.036
   },
   "half the rounds": {
    "typical_error": 4.77,
-   "gain": 0.084
+   "gain": 0.033
   },
   "first year 2015": {
    "typical_error": 4.76,
-   "gain": 0.086
+   "gain": 0.035
   }
  },
  "left_out_3_years": {
-  "no_reception_by_then": 378,
-  "typical_error_if_counted_as_zero": 5.27,
-  "too_new_to_forecast": 668,
-  "share_too_new": 0.011
+  "forecasts": 378,
+  "listed_with_no_child_in_reception": 132,
+  "no_figure_in_the_count": 246,
+  "typical_error_if_counted_as_zero": 4.99,
+  "receptions_not_forecast": 668,
+  "share_not_forecast": 0.011,
+  "of_these_a_0_in_the_three_years": 184,
+  "of_these_too_new": 484
  },
  "by_size_3_years": [
   {
    "average_intake": "under 12",
    "forecasts": 5233,
-   "typical_error": 2.83,
-   "too_high_by": -0.044,
-   "within_5": 0.862,
-   "error_as_share": 0.343,
+   "typical_error": 2.829,
+   "too_high_by": -0.129,
+   "within_5": 0.851,
+   "error_as_share": 0.342,
    "inside": 0.846
   },
   {
    "average_intake": "12 to 19",
    "forecasts": 7375,
-   "typical_error": 3.639,
-   "too_high_by": 0.831,
-   "within_5": 0.74,
-   "error_as_share": 0.248,
-   "inside": 0.804
+   "typical_error": 3.556,
+   "too_high_by": 0.123,
+   "within_5": 0.749,
+   "error_as_share": 0.243,
+   "inside": 0.806
   },
   {
    "average_intake": "20 to 27",
    "forecasts": 8998,
-   "typical_error": 4.585,
-   "too_high_by": 1.326,
-   "within_5": 0.663,
-   "error_as_share": 0.198,
+   "typical_error": 4.453,
+   "too_high_by": 0.412,
+   "within_5": 0.645,
+   "error_as_share": 0.192,
    "inside": 0.829
   },
   {
    "average_intake": "28 to 39",
    "forecasts": 14388,
-   "typical_error": 3.909,
-   "too_high_by": 1.795,
-   "within_5": 0.721,
-   "error_as_share": 0.133,
-   "inside": 0.832
+   "typical_error": 3.712,
+   "too_high_by": 0.646,
+   "within_5": 0.738,
+   "error_as_share": 0.127,
+   "inside": 0.83
   },
   {
    "average_intake": "40 to 54",
    "forecasts": 9539,
-   "typical_error": 7.723,
-   "too_high_by": 3.615,
-   "within_5": 0.435,
-   "error_as_share": 0.176,
-   "inside": 0.794
+   "typical_error": 7.239,
+   "too_high_by": 0.378,
+   "within_5": 0.446,
+   "error_as_share": 0.165,
+   "inside": 0.79
   },
   {
    "average_intake": "55 to 69",
    "forecasts": 11255,
-   "typical_error": 4.982,
-   "too_high_by": 3.254,
-   "within_5": 0.69,
-   "error_as_share": 0.089,
-   "inside": 0.834
+   "typical_error": 4.745,
+   "too_high_by": 1.536,
+   "within_5": 0.697,
+   "error_as_share": 0.085,
+   "inside": 0.831
   },
   {
    "average_intake": "70 or more",
    "forecasts": 6066,
-   "typical_error": 9.647,
-   "too_high_by": 6.962,
-   "within_5": 0.468,
-   "error_as_share": 0.117,
-   "inside": 0.804
+   "typical_error": 8.776,
+   "too_high_by": 2.389,
+   "within_5": 0.476,
+   "error_as_share": 0.106,
+   "inside": 0.806
   }
  ],
  "by_finer_size_3_years": [
@@ -520,51 +714,51 @@
    "from": 0,
    "to_below": 4,
    "forecasts": 319,
-   "typical_error": 1.713,
-   "too_high_by": -0.941,
+   "typical_error": 1.717,
+   "too_high_by": -0.981,
    "within_5": 0.962,
-   "inside": 0.727,
+   "inside": 0.73,
    "below": 0.06,
-   "above": 0.213,
+   "above": 0.21,
    "typical_width": 3.6,
-   "range_score": 0.424
+   "range_score": 0.421
   },
   {
    "from": 4,
    "to_below": 6,
    "forecasts": 704,
-   "typical_error": 2.237,
-   "too_high_by": -0.426,
-   "within_5": 0.933,
-   "inside": 0.778,
-   "below": 0.089,
-   "above": 0.132,
+   "typical_error": 2.249,
+   "too_high_by": -0.488,
+   "within_5": 0.925,
+   "inside": 0.777,
+   "below": 0.088,
+   "above": 0.135,
    "typical_width": 5.8,
-   "range_score": 0.515
+   "range_score": 0.514
   },
   {
    "from": 6,
    "to_below": 8,
    "forecasts": 1067,
-   "typical_error": 2.734,
-   "too_high_by": -0.095,
-   "within_5": 0.887,
+   "typical_error": 2.749,
+   "too_high_by": -0.21,
+   "within_5": 0.87,
    "inside": 0.809,
-   "below": 0.101,
-   "above": 0.09,
+   "below": 0.103,
+   "above": 0.088,
    "typical_width": 8.1,
-   "range_score": 0.631
+   "range_score": 0.63
   },
   {
    "from": 8,
    "to_below": 12,
    "forecasts": 3143,
-   "typical_error": 3.11,
-   "too_high_by": 0.151,
-   "within_5": 0.827,
-   "inside": 0.885,
-   "below": 0.076,
-   "above": 0.038,
+   "typical_error": 3.098,
+   "too_high_by": 0.065,
+   "within_5": 0.816,
+   "inside": 0.886,
+   "below": 0.075,
+   "above": 0.039,
    "typical_width": 11.6,
    "range_score": 0.725
   },
@@ -572,10 +766,10 @@
    "from": 12,
    "to_below": 14,
    "forecasts": 2059,
-   "typical_error": 3.284,
-   "too_high_by": 0.68,
-   "within_5": 0.796,
-   "inside": 0.796,
+   "typical_error": 3.213,
+   "too_high_by": 0.106,
+   "within_5": 0.803,
+   "inside": 0.797,
    "below": 0.113,
    "above": 0.091,
    "typical_width": 9.0,
@@ -585,39 +779,39 @@
    "from": 14,
    "to_below": 20,
    "forecasts": 5316,
-   "typical_error": 3.777,
-   "too_high_by": 0.889,
-   "within_5": 0.718,
-   "inside": 0.807,
-   "below": 0.089,
-   "above": 0.104,
+   "typical_error": 3.689,
+   "too_high_by": 0.129,
+   "within_5": 0.728,
+   "inside": 0.809,
+   "below": 0.088,
+   "above": 0.103,
    "typical_width": 11.1,
-   "range_score": 0.882
+   "range_score": 0.88
   },
   {
    "from": 20,
    "to_below": 24,
    "forecasts": 3369,
-   "typical_error": 4.683,
-   "too_high_by": 0.916,
-   "within_5": 0.601,
+   "typical_error": 4.554,
+   "too_high_by": 0.066,
+   "within_5": 0.597,
    "inside": 0.749,
    "below": 0.091,
    "above": 0.16,
    "typical_width": 12.4,
-   "range_score": 1.029
+   "range_score": 1.032
   },
   {
    "from": 24,
    "to_below": 28,
    "forecasts": 5629,
-   "typical_error": 4.527,
-   "too_high_by": 1.572,
-   "within_5": 0.701,
+   "typical_error": 4.392,
+   "too_high_by": 0.619,
+   "within_5": 0.673,
    "inside": 0.877,
-   "below": 0.083,
-   "above": 0.04,
-   "typical_width": 14.7,
+   "below": 0.082,
+   "above": 0.041,
+   "typical_width": 14.8,
    "range_score": 0.978
   },
   {
@@ -625,36 +819,36 @@
    "to_below": 31,
    "forecasts": 10498,
    "typical_error": 2.715,
-   "too_high_by": 1.504,
-   "within_5": 0.822,
-   "inside": 0.87,
-   "below": 0.081,
+   "too_high_by": 0.76,
+   "within_5": 0.827,
+   "inside": 0.868,
+   "below": 0.083,
    "above": 0.049,
-   "typical_width": 9.1,
+   "typical_width": 9.0,
    "range_score": 0.744
   },
   {
    "from": 31,
    "to_below": 35,
    "forecasts": 1581,
-   "typical_error": 6.472,
-   "too_high_by": 2.175,
-   "within_5": 0.528,
-   "inside": 0.736,
+   "typical_error": 5.827,
+   "too_high_by": 0.187,
+   "within_5": 0.57,
+   "inside": 0.738,
    "below": 0.116,
-   "above": 0.147,
-   "typical_width": 14.7,
-   "range_score": 1.566
+   "above": 0.146,
+   "typical_width": 14.6,
+   "range_score": 1.565
   },
   {
    "from": 35,
    "to_below": 40,
    "forecasts": 2309,
-   "typical_error": 7.581,
-   "too_high_by": 2.856,
-   "within_5": 0.394,
-   "inside": 0.721,
-   "below": 0.117,
+   "typical_error": 6.794,
+   "too_high_by": 0.441,
+   "within_5": 0.45,
+   "inside": 0.718,
+   "below": 0.121,
    "above": 0.162,
    "typical_width": 17.1,
    "range_score": 1.637
@@ -663,173 +857,184 @@
    "from": 40,
    "to_below": 47,
    "forecasts": 4606,
-   "typical_error": 7.034,
-   "too_high_by": 3.118,
-   "within_5": 0.503,
-   "inside": 0.795,
-   "below": 0.094,
-   "above": 0.111,
-   "typical_width": 20.1,
-   "range_score": 1.534
+   "typical_error": 6.612,
+   "too_high_by": 0.267,
+   "within_5": 0.508,
+   "inside": 0.792,
+   "below": 0.095,
+   "above": 0.113,
+   "typical_width": 20.0,
+   "range_score": 1.535
   },
   {
    "from": 47,
    "to_below": 55,
    "forecasts": 4933,
-   "typical_error": 8.365,
-   "too_high_by": 4.079,
-   "within_5": 0.371,
-   "inside": 0.792,
-   "below": 0.102,
-   "above": 0.106,
-   "typical_width": 24.2,
+   "typical_error": 7.823,
+   "too_high_by": 0.482,
+   "within_5": 0.388,
+   "inside": 0.788,
+   "below": 0.103,
+   "above": 0.109,
+   "typical_width": 24.1,
    "range_score": 1.676
   },
   {
    "from": 55,
    "to_below": 61,
    "forecasts": 10024,
-   "typical_error": 4.43,
-   "too_high_by": 2.979,
-   "within_5": 0.73,
-   "inside": 0.84,
+   "typical_error": 4.389,
+   "too_high_by": 1.524,
+   "within_5": 0.721,
+   "inside": 0.836,
    "below": 0.073,
-   "above": 0.087,
+   "above": 0.091,
    "typical_width": 15.6,
-   "range_score": 1.127
+   "range_score": 1.129
   },
   {
    "from": 61,
    "to_below": 70,
    "forecasts": 1231,
-   "typical_error": 9.473,
-   "too_high_by": 5.492,
-   "within_5": 0.361,
+   "typical_error": 7.644,
+   "too_high_by": 1.637,
+   "within_5": 0.502,
    "inside": 0.784,
    "below": 0.088,
    "above": 0.128,
-   "typical_width": 22.4,
-   "range_score": 1.952
+   "typical_width": 22.3,
+   "range_score": 1.95
   },
   {
    "from": 70,
    "to_below": 90,
    "forecasts": 4433,
-   "typical_error": 9.381,
-   "too_high_by": 6.462,
-   "within_5": 0.454,
-   "inside": 0.779,
-   "below": 0.088,
-   "above": 0.133,
-   "typical_width": 26.8,
-   "range_score": 1.927
+   "typical_error": 8.686,
+   "too_high_by": 2.106,
+   "within_5": 0.456,
+   "inside": 0.781,
+   "below": 0.087,
+   "above": 0.132,
+   "typical_width": 26.9,
+   "range_score": 1.92
   },
   {
    "from": 90,
    "to_below": null,
    "forecasts": 1633,
-   "typical_error": 10.369,
-   "too_high_by": 8.321,
-   "within_5": 0.506,
-   "inside": 0.873,
-   "below": 0.059,
-   "above": 0.069,
-   "typical_width": 34.2,
-   "range_score": 2.32
+   "typical_error": 9.021,
+   "too_high_by": 3.159,
+   "within_5": 0.532,
+   "inside": 0.874,
+   "below": 0.058,
+   "above": 0.068,
+   "typical_width": 34.3,
+   "range_score": 2.324
   }
  ],
  "by_region_3_years": {
   "East Midlands": {
    "forecasts": 6027,
-   "typical_error": 5.091,
-   "too_high_by": 2.438,
-   "within_5": 0.654,
+   "typical_error": 4.844,
+   "too_high_by": 0.713,
+   "within_5": 0.664,
+   "average": 5.091,
    "last": 5.298,
-   "trees": 4.68,
-   "inside": 0.817
+   "trees": 4.685,
+   "inside": 0.816
   },
   "East of England": {
    "forecasts": 7317,
-   "typical_error": 5.161,
-   "too_high_by": 1.947,
-   "within_5": 0.663,
+   "typical_error": 4.918,
+   "too_high_by": 0.404,
+   "within_5": 0.67,
+   "average": 5.161,
    "last": 5.178,
    "trees": 4.759,
-   "inside": 0.82
+   "inside": 0.819
   },
   "London": {
    "forecasts": 6809,
-   "typical_error": 7.051,
-   "too_high_by": 4.719,
-   "within_5": 0.574,
+   "typical_error": 6.335,
+   "too_high_by": 2.183,
+   "within_5": 0.599,
+   "average": 7.051,
    "last": 6.693,
-   "trees": 6.078,
-   "inside": 0.798
+   "trees": 6.087,
+   "inside": 0.796
   },
   "North East": {
    "forecasts": 3329,
-   "typical_error": 5.035,
-   "too_high_by": 2.275,
-   "within_5": 0.631,
+   "typical_error": 4.83,
+   "too_high_by": 0.595,
+   "within_5": 0.635,
+   "average": 5.035,
    "last": 5.345,
-   "trees": 4.651,
-   "inside": 0.814
+   "trees": 4.653,
+   "inside": 0.813
   },
   "North West": {
    "forecasts": 9490,
-   "typical_error": 4.467,
-   "too_high_by": 2.027,
+   "typical_error": 4.302,
+   "too_high_by": 0.625,
    "within_5": 0.689,
+   "average": 4.467,
    "last": 4.731,
    "trees": 4.157,
    "inside": 0.84
   },
   "South East": {
    "forecasts": 9260,
-   "typical_error": 5.369,
-   "too_high_by": 2.224,
-   "within_5": 0.652,
+   "typical_error": 5.195,
+   "too_high_by": 0.419,
+   "within_5": 0.653,
+   "average": 5.369,
    "last": 5.353,
-   "trees": 5.014,
-   "inside": 0.817
+   "trees": 5.018,
+   "inside": 0.815
   },
   "South West": {
    "forecasts": 7086,
-   "typical_error": 5.127,
-   "too_high_by": 2.593,
-   "within_5": 0.657,
+   "typical_error": 4.781,
+   "too_high_by": 0.999,
+   "within_5": 0.659,
+   "average": 5.127,
    "last": 5.217,
-   "trees": 4.605,
-   "inside": 0.809
+   "trees": 4.603,
+   "inside": 0.806
   },
   "West Midlands": {
    "forecasts": 6760,
-   "typical_error": 4.762,
-   "too_high_by": 1.993,
-   "within_5": 0.678,
+   "typical_error": 4.657,
+   "too_high_by": 0.458,
+   "within_5": 0.675,
+   "average": 4.762,
    "last": 4.972,
-   "trees": 4.504,
-   "inside": 0.834
+   "trees": 4.507,
+   "inside": 0.833
   },
   "Yorkshire and the Humber": {
    "forecasts": 6776,
-   "typical_error": 4.951,
-   "too_high_by": 2.461,
-   "within_5": 0.655,
+   "typical_error": 4.65,
+   "too_high_by": 0.667,
+   "within_5": 0.659,
+   "average": 4.951,
    "last": 5.145,
-   "trees": 4.468,
-   "inside": 0.833
+   "trees": 4.479,
+   "inside": 0.832
   }
  },
  "councils_3_years": {
   "councils": 153,
   "average_beats_last_in": 95,
-  "trees_beat_average_in": 141,
-  "trees_beat_average_by_a_tenth_in": 56,
+  "published_beats_average_in": 133,
+  "half_births_beats_average_in": 117,
+  "trees_beat_published_in": 139,
+  "trees_beat_published_by_a_tenth_in": 3,
   "with_100_forecasts": 150,
   "inside_lowest_and_highest": [
    0.67,
-   0.9
+   0.89
   ]
  },
  "range": {
@@ -839,33 +1044,33 @@
     "inside": 0.835,
     "below": 0.077,
     "above": 0.088,
-    "typical_width": 15.5,
-    "range_score": 1.141
+    "typical_width": 15.6,
+    "range_score": 1.142
    },
    "2024": {
-    "inside": 0.828,
+    "inside": 0.825,
     "below": 0.078,
-    "above": 0.095,
+    "above": 0.097,
     "typical_width": 15.7,
-    "range_score": 1.168
+    "range_score": 1.166
    },
    "2025": {
-    "inside": 0.819,
-    "below": 0.09,
+    "inside": 0.818,
+    "below": 0.091,
     "above": 0.091,
     "typical_width": 15.7,
-    "range_score": 1.183
+    "range_score": 1.184
    },
    "2026": {
     "inside": 0.802,
     "below": 0.104,
-    "above": 0.094,
+    "above": 0.095,
     "typical_width": 15.5,
     "range_score": 1.22
    }
   },
   "years_ahead_1": {
-   "inside": 0.824,
+   "inside": 0.825,
    "below": 0.091,
    "above": 0.084,
    "typical_width": 13.0,
@@ -874,14 +1079,14 @@
   "years_ahead_2": {
    "inside": 0.82,
    "below": 0.092,
-   "above": 0.089,
+   "above": 0.088,
    "typical_width": 14.1,
    "range_score": 1.081
   },
   "years_ahead_3": {
-   "inside": 0.821,
+   "inside": 0.82,
    "below": 0.087,
-   "above": 0.092,
+   "above": 0.093,
    "typical_width": 15.6,
    "range_score": 1.178
   },
@@ -890,29 +1095,50 @@
    "below": 0.108,
    "above": 0.077,
    "typical_width": 15.4,
-   "range_score": 1.228
+   "range_score": 1.228,
+   "middle_out_by": 5.108
   },
   "size_and_last_intake_3_years": {
    "inside": 0.814,
    "below": 0.109,
    "above": 0.077,
    "typical_width": 15.2,
-   "range_score": 1.193
+   "range_score": 1.193,
+   "middle_out_by": 4.984
   },
   "councils_left_out_3_years": {
    "inside": 0.82,
    "below": 0.088,
    "above": 0.092,
    "typical_width": 15.6,
-   "range_score": 1.179
+   "range_score": 1.178,
+   "middle_out_by": 4.936
   }
  },
- "read_too_high_share_3_years": 0.572,
- "read_too_low_share_3_years": 0.367,
+ "average_times_one_number_for_all_3_years": {
+  "typical_error": 5.129,
+  "too_high_by": 1.974,
+  "within_5": 0.65
+ },
+ "middle_other_settings_3_years": {
+  "latest year only": {
+   "typical_error": 4.944,
+   "too_high_by": 0.879,
+   "within_5": 0.656,
+   "inside": 0.818
+  },
+  "latest three years": {
+   "typical_error": 4.928,
+   "too_high_by": 0.767,
+   "within_5": 0.658,
+   "inside": 0.824
+  }
+ },
  "england": {
   "schools_with_a_forecast": 15715,
   "withheld_register_says_closed_or_closing": 56,
-  "withheld_too_new": 84,
+  "withheld_a_0_in_2024_or_2025": 45,
+  "withheld_too_new": 39,
   "schools_with_a_reception_2026": 15855,
   "children_2026": 568310,
   "highest_year": 2017,
@@ -926,178 +1152,179 @@
   },
   "schools_averaging_28_to_32": 2382,
   "their_middle_range_2029": [
-   22,
+   23,
    31
-  ]
+  ],
+  "their_middle_2029": 29
  },
  "births_for_2029_by_region": {
-  "East Midlands": -0.048,
-  "East of England": -0.035,
-  "London": -0.074,
-  "North East": -0.032,
-  "North West": -0.054,
-  "South East": -0.052,
-  "South West": -0.083,
-  "West Midlands": -0.019,
-  "Yorkshire and the Humber": -0.04
+  "East Midlands": -0.04984,
+  "East of England": -0.03606,
+  "London": -0.07469,
+  "North East": -0.03274,
+  "North West": -0.05392,
+  "South East": -0.05309,
+  "South West": -0.08397,
+  "West Midlands": -0.01941,
+  "Yorkshire and the Humber": -0.04067
  },
  "births_for_2029_by_council": {
-  "Barking and Dagenham": 0.001,
-  "Barnet": -0.089,
-  "Barnsley": -0.054,
-  "Bath and North East Somerset": -0.094,
-  "Bedford": -0.005,
-  "Bexley": -0.078,
-  "Birmingham": -0.012,
-  "Blackburn with Darwen": -0.025,
-  "Blackpool": -0.098,
-  "Bolton": 0.015,
-  "Bournemouth, Christchurch and Poole": -0.146,
-  "Bracknell Forest": -0.035,
-  "Bradford": 0.012,
-  "Brent": -0.07,
-  "Brighton and Hove": -0.1,
-  "Bristol, City of": -0.095,
+  "Barking and Dagenham": 0.00076,
+  "Barnet": -0.08894,
+  "Barnsley": -0.05456,
+  "Bath and North East Somerset": -0.09367,
+  "Bedford": -0.00393,
+  "Bexley": -0.07758,
+  "Birmingham": -0.0125,
+  "Blackburn with Darwen": -0.02522,
+  "Blackpool": -0.09727,
+  "Bolton": 0.01484,
+  "Bournemouth, Christchurch and Poole": -0.14825,
+  "Bracknell Forest": -0.03598,
+  "Bradford": 0.00963,
+  "Brent": -0.07186,
+  "Brighton and Hove": -0.09983,
+  "Bristol, City of": -0.09519,
   "Bromley": -0.106,
-  "Buckinghamshire": -0.018,
-  "Bury": -0.05,
-  "Calderdale": -0.066,
-  "Cambridgeshire": -0.046,
-  "Camden": -0.157,
-  "Central Bedfordshire": 0.048,
-  "Cheshire East": -0.023,
-  "Cheshire West and Chester": -0.053,
+  "Buckinghamshire": -0.0181,
+  "Bury": -0.05074,
+  "Calderdale": -0.06631,
+  "Cambridgeshire": -0.04649,
+  "Camden": -0.15752,
+  "Central Bedfordshire": 0.04779,
+  "Cheshire East": -0.02298,
+  "Cheshire West and Chester": -0.05302,
   "City of London": -0.02,
-  "Cornwall": -0.111,
-  "County Durham": -0.024,
-  "Coventry": 0.027,
-  "Croydon": -0.061,
-  "Cumberland": -0.064,
-  "Darlington": -0.021,
-  "Derby": -0.014,
-  "Derbyshire": -0.04,
-  "Devon": -0.076,
-  "Doncaster": -0.044,
-  "Dorset": -0.099,
-  "Dudley": -0.004,
-  "Ealing": -0.006,
-  "East Riding of Yorkshire": -0.034,
-  "East Sussex": -0.069,
-  "Enfield": -0.135,
-  "Essex": -0.024,
-  "Gateshead": -0.057,
-  "Gloucestershire": -0.019,
-  "Greenwich": -0.1,
-  "Hackney": -0.138,
-  "Halton": -0.097,
-  "Hammersmith and Fulham": -0.069,
-  "Hampshire": -0.057,
-  "Haringey": -0.113,
-  "Harrow": -0.089,
-  "Hartlepool": -0.048,
-  "Havering": 0.006,
-  "Herefordshire, County of": -0.043,
-  "Hertfordshire": -0.062,
-  "Hillingdon": 0.022,
-  "Hounslow": -0.022,
-  "Isle of Wight": -0.101,
+  "Cornwall": -0.11084,
+  "County Durham": -0.02412,
+  "Coventry": 0.02646,
+  "Croydon": -0.06227,
+  "Cumberland": -0.06494,
+  "Darlington": -0.02178,
+  "Derby": -0.01645,
+  "Derbyshire": -0.04096,
+  "Devon": -0.07806,
+  "Doncaster": -0.04438,
+  "Dorset": -0.09937,
+  "Dudley": -0.00414,
+  "Ealing": -0.00802,
+  "East Riding of Yorkshire": -0.0347,
+  "East Sussex": -0.06913,
+  "Enfield": -0.13536,
+  "Essex": -0.02467,
+  "Gateshead": -0.05747,
+  "Gloucestershire": -0.01989,
+  "Greenwich": -0.10128,
+  "Hackney": -0.14009,
+  "Halton": -0.0993,
+  "Hammersmith and Fulham": -0.06672,
+  "Hampshire": -0.0584,
+  "Haringey": -0.11305,
+  "Harrow": -0.08945,
+  "Hartlepool": -0.05019,
+  "Havering": 0.00498,
+  "Herefordshire, County of": -0.04235,
+  "Hertfordshire": -0.06286,
+  "Hillingdon": 0.02269,
+  "Hounslow": -0.02168,
+  "Isle of Wight": -0.10179,
   "Isles of Scilly": -0.106,
-  "Islington": -0.15,
-  "Kensington and Chelsea": -0.146,
-  "Kent": -0.056,
-  "Kingston upon Hull, City of": -0.004,
-  "Kingston upon Thames": -0.144,
-  "Kirklees": -0.048,
-  "Knowsley": -0.059,
-  "Lambeth": -0.104,
-  "Lancashire": -0.048,
-  "Leeds": -0.059,
-  "Leicester": 0.027,
-  "Leicestershire": -0.029,
-  "Lewisham": -0.134,
-  "Lincolnshire": -0.093,
-  "Liverpool": -0.079,
-  "Luton": 0.14,
-  "Manchester": -0.046,
-  "Medway": -0.052,
-  "Merton": -0.122,
-  "Middlesbrough": 0.053,
-  "Milton Keynes": -0.053,
-  "Newcastle upon Tyne": -0.037,
-  "Newham": 0.012,
-  "Norfolk": -0.057,
-  "North East Lincolnshire": -0.101,
-  "North Lincolnshire": -0.041,
-  "North Northamptonshire": -0.082,
-  "North Somerset": -0.098,
-  "North Tyneside": -0.122,
-  "North Yorkshire": -0.055,
-  "Northumberland": -0.024,
-  "Nottingham": -0.085,
-  "Nottinghamshire": -0.065,
-  "Oldham": 0.002,
-  "Oxfordshire": -0.006,
-  "Peterborough": -0.07,
-  "Plymouth": -0.092,
-  "Portsmouth": -0.065,
-  "Reading": -0.062,
-  "Redbridge": -0.019,
-  "Redcar and Cleveland": -0.063,
-  "Richmond upon Thames": -0.167,
-  "Rochdale": -0.035,
+  "Islington": -0.1488,
+  "Kensington and Chelsea": -0.14852,
+  "Kent": -0.05694,
+  "Kingston upon Hull, City of": -0.00596,
+  "Kingston upon Thames": -0.14507,
+  "Kirklees": -0.04811,
+  "Knowsley": -0.05921,
+  "Lambeth": -0.10412,
+  "Lancashire": -0.04851,
+  "Leeds": -0.05912,
+  "Leicester": 0.02442,
+  "Leicestershire": -0.03028,
+  "Lewisham": -0.13429,
+  "Lincolnshire": -0.09479,
+  "Liverpool": -0.07862,
+  "Luton": 0.13859,
+  "Manchester": -0.04561,
+  "Medway": -0.05232,
+  "Merton": -0.12206,
+  "Middlesbrough": 0.05319,
+  "Milton Keynes": -0.05312,
+  "Newcastle upon Tyne": -0.03799,
+  "Newham": 0.0098,
+  "Norfolk": -0.05757,
+  "North East Lincolnshire": -0.10155,
+  "North Lincolnshire": -0.03989,
+  "North Northamptonshire": -0.08249,
+  "North Somerset": -0.09863,
+  "North Tyneside": -0.12371,
+  "North Yorkshire": -0.05742,
+  "Northumberland": -0.02393,
+  "Nottingham": -0.08568,
+  "Nottinghamshire": -0.06524,
+  "Oldham": 0.0029,
+  "Oxfordshire": -0.00694,
+  "Peterborough": -0.07123,
+  "Plymouth": -0.0925,
+  "Portsmouth": -0.06481,
+  "Reading": -0.06195,
+  "Redbridge": -0.0189,
+  "Redcar and Cleveland": -0.0718,
+  "Richmond upon Thames": -0.17031,
+  "Rochdale": -0.03482,
   "Rotherham": -0.004,
-  "Rutland": -0.083,
-  "Salford": -0.026,
-  "Sandwell": 0.057,
-  "Sefton": -0.062,
-  "Sheffield": -0.028,
-  "Shropshire": -0.044,
-  "Slough": 0.032,
-  "Solihull": -0.056,
-  "Somerset": -0.06,
-  "South Gloucestershire": -0.079,
-  "South Tyneside": -0.099,
-  "Southampton": -0.096,
-  "Southend-on-Sea": -0.078,
-  "Southwark": -0.132,
-  "St. Helens": -0.023,
-  "Staffordshire": -0.05,
-  "Stockport": -0.079,
-  "Stockton-on-Tees": -0.004,
-  "Stoke-on-Trent": -0.025,
-  "Suffolk": -0.069,
-  "Sunderland": 0.012,
-  "Surrey": -0.06,
-  "Sutton": -0.133,
-  "Swindon": -0.083,
-  "Tameside": -0.059,
-  "Telford and Wrekin": -0.049,
-  "Thurrock": -0.076,
-  "Torbay": -0.164,
-  "Tower Hamlets": 0.009,
-  "Trafford": -0.125,
-  "Wakefield": -0.043,
-  "Walsall": -0.015,
-  "Waltham Forest": -0.08,
-  "Wandsworth": -0.12,
-  "Warrington": -0.131,
-  "Warwickshire": -0.039,
-  "West Berkshire": -0.061,
-  "West Northamptonshire": -0.03,
-  "West Sussex": -0.07,
-  "Westminster": -0.161,
-  "Westmorland and Furness": -0.101,
-  "Wigan": -0.036,
-  "Wiltshire": -0.075,
-  "Windsor and Maidenhead": -0.043,
-  "Wirral": -0.102,
-  "Wokingham": -0.039,
-  "Wolverhampton": 0.06,
-  "Worcestershire": -0.068,
-  "York": -0.119
+  "Rutland": -0.08777,
+  "Salford": -0.02671,
+  "Sandwell": 0.05709,
+  "Sefton": -0.06184,
+  "Sheffield": -0.02872,
+  "Shropshire": -0.04424,
+  "Slough": 0.02963,
+  "Solihull": -0.05678,
+  "Somerset": -0.05979,
+  "South Gloucestershire": -0.07966,
+  "South Tyneside": -0.09861,
+  "Southampton": -0.09717,
+  "Southend-on-Sea": -0.07802,
+  "Southwark": -0.13311,
+  "St. Helens": -0.02295,
+  "Staffordshire": -0.0497,
+  "Stockport": -0.07918,
+  "Stockton-on-Tees": -0.00533,
+  "Stoke-on-Trent": -0.02591,
+  "Suffolk": -0.07157,
+  "Sunderland": 0.01305,
+  "Surrey": -0.06096,
+  "Sutton": -0.13304,
+  "Swindon": -0.08387,
+  "Tameside": -0.06008,
+  "Telford and Wrekin": -0.05021,
+  "Thurrock": -0.07496,
+  "Torbay": -0.16388,
+  "Tower Hamlets": 0.00999,
+  "Trafford": -0.12651,
+  "Wakefield": -0.04419,
+  "Walsall": -0.01421,
+  "Waltham Forest": -0.08088,
+  "Wandsworth": -0.1204,
+  "Warrington": -0.13186,
+  "Warwickshire": -0.03995,
+  "West Berkshire": -0.06161,
+  "West Northamptonshire": -0.03285,
+  "West Sussex": -0.07068,
+  "Westminster": -0.1596,
+  "Westmorland and Furness": -0.10112,
+  "Wigan": -0.03611,
+  "Wiltshire": -0.07605,
+  "Windsor and Maidenhead": -0.04815,
+  "Wirral": -0.10244,
+  "Wokingham": -0.0404,
+  "Wolverhampton": 0.05958,
+  "Worcestershire": -0.06806,
+  "York": -0.1195
  },
  "births_for_2029_near_schools": {
-  "england": -0.05,
+  "england": -0.05104,
   "schools_with_fewer": 0.837
  }
 }
