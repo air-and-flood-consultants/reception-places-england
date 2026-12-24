@@ -36,6 +36,11 @@ def level(v) -> str:
     return _apply(v, NAME)
 
 
+def level_query(v) -> str:
+    """What was typed to find a school, which may have a council in it: the same as ``level``, without "Council" and "London Borough of"."""
+    return _apply(level(v), COUNCIL)
+
+
 def level_council(v) -> str:
     """The same for a council, without "Council", "London Borough of", "City of" and the like. "City of London" stays whole, because London is not one council."""
     return _apply(level(v), COUNCIL + ONLY_COUNCIL)

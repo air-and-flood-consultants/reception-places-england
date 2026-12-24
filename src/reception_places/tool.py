@@ -10,12 +10,13 @@ from __future__ import annotations
 import math
 import re
 from functools import lru_cache
+from typing import NamedTuple
 
 import numpy as np
 import pandas as pd
 
 from . import tables
-from .names import level, level_council
+from .names import ONLY_COUNCIL, _apply, level, level_council, level_query
 
 LAST = 2026
 AHEAD = (2027, 2028, 2029)
@@ -116,16 +117,71 @@ def _tidy(q) -> str:
     return " ".join(str(q).split())
 
 
+class Names(NamedTuple):
+    """How one school can be found. ``row`` is its row in the table, the rest is levelled."""
+
+    row: int
+    name: str
+    full: str  # the name and the council
+    council: str
+    postcode: str
+
+
 @lru_cache(maxsize=1)
-def _levelled() -> pd.Series:
-    """Every school's name, levelled, in the order of the table."""
-    return tables.schools().name.map(level)
+def _levelled() -> list[Names]:
+    """Every school, in the order of the alphabet."""
+    s = tables.schools().sort_values(["name", "council", "urn"])
+    towns = {c: level_council(c) for c in s.council.unique()}
+    codes = s.postcode.fillna("").str.replace(" ", "").str.lower()
+    return [Names(i, level(a), level(f"{a} {c}"), towns[c], p) for i, a, c, p in zip(s.index, s.name, s.council, codes)]
+
+
+def _holds(name: str, words: list[str]) -> bool:
+    """Whether every one of the words is somewhere in the name, in any order."""
+    return all(w in name for w in words)
+
+
+def _find(among: list[Names], typed: str, in_one_council: bool = False) -> tuple[list[int], int]:
+    """The rows of the schools that typed words can mean, best first, and how many more have all the words in their names when the first ones have exactly that name.
+
+    ``among`` is all or some of ``_levelled()``. The page's search box goes by the same rule: every word must be in the school's name or its council's. So
+    "St Joseph's Primary School" finds St Joseph's Catholic Primary School. The page lists the exact names first and the others after them.
+    """
+    want, words, town = level(typed), level_query(typed), level_council(typed)
+    each = words.split()
+    exact = [r for r in among if want in (r.name, r.full)]
+    if exact:
+        # when the council was typed too, the others are those of that council
+        with_council = any(r.name != want for r in exact)
+        return _best_first(exact, want), sum(_holds(r.full if with_council else r.name, each) for r in among if want not in (r.name, r.full))
+    if in_one_council and each:  # "York Road" in York: the council's own name must not stand in for a word
+        hit = [r for r in among if _holds(r.name, each)]
+        if hit:
+            return _best_first(hit, words), 0
+    for w in (words, _apply(words, ONLY_COUNCIL)):  # then "City of York" as "York"
+        each = w.split()
+        hit = [r for r in among if each and (_holds(r.full, each) or r.council == town)]
+        if hit:
+            return _best_first(hit, w), 0
+    return [], 0
+
+
+def _best_first(rows: list[Names], words: str) -> list[int]:
+    """Names that start with the words, then schools of the council of that name, then names that hold the words, then the rest. Each group stays in the order of the alphabet."""
+    town, each = _apply(words, ONLY_COUNCIL), words.split()
+    return [r.row for r in sorted(rows, key=lambda r: 1 if r.name.startswith(words) else 2 if r.council == town else 3 if _holds(r.name, each) else 4)]
+
+
+@lru_cache(maxsize=1)
+def _councils() -> dict[str, str]:
+    """Every council in the table by its levelled name."""
+    return {level_council(c): c for c in sorted(tables.schools().council.unique())}
 
 
 def _council(name: str) -> str:
     if not _tidy(name):
         raise NotFound("Give the name of a council.")
-    names = {level_council(c): c for c in sorted(tables.schools().council.unique())}
+    names = _councils()
     want = level_council(name)
     if want in names:
         return names[want]
@@ -138,7 +194,7 @@ def _council(name: str) -> str:
 
 
 def school(query: str, council: str | None = None) -> dict:
-    """One school by its number (URN), full postcode or name. Several matches come back as a short list to choose from."""
+    """One school by its number (URN), full postcode or name, or by words of its name and council. Several matches come back as a short list to choose from."""
     s, q, more = tables.schools(), _tidy(query), 0
     area = _council(council) if council else None
     if len(level(q)) < 3:
@@ -149,27 +205,28 @@ def school(query: str, council: str | None = None) -> dict:
     elif re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]?", joined):
         raise NotFound(f"{q} is a postcode district, not one place. Give a full postcode such as SE1 6HR, or a school's name.")
     elif re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}", joined):
-        hit = s[s.postcode.fillna("").str.replace(" ", "").str.upper() == joined]
+        hit = s[s.postcode.fillna("").str.replace(" ", "").str.upper() == joined].sort_values(["name", "council", "urn"])
         if hit.empty:
             raise NotFound(f"No school in the table has the postcode {q}. This tool looks up schools' own postcodes, not homes. For the schools around a spot, "
                            f"use 'near' with its latitude and longitude. It covers {COVERS}.")
     else:
-        names, want = _levelled(), level(q)
+        among, words = _levelled(), q
+        code = re.search(r"\b([a-z]{1,2}\d[a-z\d]?) ?(\d[a-z]{2})\b", level(q))
+        if code:  # a name and a postcode
+            among, words = [r for r in among if r.postcode == code[1] + code[2]], level(q).replace(code[0], " ")
         if area:
-            s = s[s.council == area]
-            names = names[s.index]
-        hit, holds = s[names == want], s[names.str.contains(want, regex=False)]
-        if hit.empty:
-            hit = holds
-        more = len(holds) - len(hit)
+            here = level_council(area)
+            among = [r for r in among if r.council == here]
+        found, more = _find(among, words, bool(area))
+        hit = s.loc[found]
     if area:
         hit = hit[hit.council == area]
     if hit.empty:
-        raise NotFound(f"No school in the table matches {q}{f' in {area}' if area else ''}. It covers {COVERS}.")
-    # the whole name was typed, and longer names hold it too: say so, because one of those may be meant
-    others = {"other_schools_with_this_in_a_longer_name": more} if more else {}
+        fewer = "" if q.isdecimal() else " Try fewer words of the name, or the school's full postcode."
+        raise NotFound(f"No school in the table matches {q}{f' in {area}' if area else ''}.{fewer} It covers {COVERS}.")
+    # schools with exactly the typed name were found, and other names hold all its words too: say so, because one of those may be meant
+    others = {"other_schools_with_all_these_words": more} if more else {}
     if len(hit) > 1:
-        hit = hit.sort_values(["name", "council", "urn"])
         return {"matches": len(hit), **others, "choose_one": [{"urn": int(r.urn), "school": r["name"], "council": r.council, "postcode": r.postcode if isinstance(r.postcode, str) else None}
                                                     for _, r in hit.head(20).iterrows()]}
     return {**_full(hit.iloc[0]), **others}

@@ -84,7 +84,8 @@ The examples below leave out the `reception/bin/` or `reception\Scripts\` in fro
 reception-places school "SE1 1AF"
 ```
 
-Many schools share a name. Then you get a list to choose from, and `--council Southwark` makes it shorter. It does not matter whether you write "St", "St." or "Saint", "&" or "and", or "CofE" or "Church of England".
+Many schools share a name. Then you get a list to choose from, and `--council Southwark` makes it shorter. You need not type the whole name: "St Joseph's Primary School" also finds
+St Joseph's Catholic Primary School. If one school has exactly the name you typed, you get its answer, and a line on top says how many others have all those words. It does not matter whether you write "St", "St." or "Saint", "&" or "and", or "CofE" or "Church of England".
 
 **Every school in a council area**, in alphabetical order. It is not a ranking. Add `--csv` for a spreadsheet:
 

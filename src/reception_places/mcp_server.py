@@ -28,7 +28,7 @@ def _ask(question, *args) -> dict:
 def school_reception(query: str, council: str | None = None) -> dict:
     """One state primary school in England, by name, full postcode or URN: the likely range for reception in each of the next three years, every
     intake since 2012, and what past forecasts said against what happened. Several matches come back as a list: ask the user which one. If the answer
-    says that other schools have this in a longer name, ask the user whether it is the right school."""
+    says that other schools have all these words, or its name is not the one the user gave, ask the user whether it is the right school."""
     return _ask(tool.school, query, council)
 
 

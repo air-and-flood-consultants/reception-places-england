@@ -44,9 +44,10 @@ def _school(r):
 
 
 def _others(r):
-    n = r.get("other_schools_with_this_in_a_longer_name")
+    n = r.get("other_schools_with_all_these_words")
     if n:
-        print(f"{_n(n, 'other school has', 'other schools have')} these words in a longer name. If you meant one of those, type more of its name, its postcode or its number (URN).")
+        print(f"{_n(n, 'other school has', 'other schools have')} all these words in a longer name, such as one with \"Catholic\" or \"CofE\" in it. "
+              "If you meant one of those, type more of its name, its postcode or its number (URN).")
 
 
 def _table(rows, extra=None):
@@ -80,7 +81,7 @@ def main(argv=None) -> int:
             try:
                 d.to_csv(a.csv, index=False, encoding="utf-8-sig")
             except OSError as e:
-                print(f"Could not write {a.csv}: {e.strerror}", file=sys.stderr)
+                print(f"Could not write {a.csv}: {e.strerror or e}", file=sys.stderr)
                 return 1
             print(f"{_n(len(d))} written to {a.csv}")
             return 0
@@ -92,7 +93,7 @@ def main(argv=None) -> int:
         print(json.dumps(r, indent=2, ensure_ascii=False))
         return 0
     if "choose_one" in r:
-        print(f"{r['matches']:,} schools match. Use the number (URN) or add --council:")
+        print(f"{r['matches']:,} schools match. Use the number (URN){'' if a.council else ' or add --council'}:")
         for m in r["choose_one"]:
             print(f"  {m['urn']}  {m['school']}, {m['council']}, {m['postcode']}")
         if r["matches"] > len(r["choose_one"]):

@@ -256,16 +256,69 @@ def test_councils_as_people_write_them():
         tool.school("Hogwarts", "London Borough of Camden")
 
 
-def test_one_whole_name_says_that_longer_names_hold_it(capsys):
-    from reception_places.names import level
+CHURCH = r"\b(?:CofE|C of E|C\.E\.|CE|Church of England|RC|R\.C\.|Roman Catholic|Catholic)\b\.?"
 
-    n = tables.schools().name.map(level)
-    once = n[~n.duplicated(keep=False)]
-    name = next(v for v in once if n.str.contains(v, regex=False).sum() > 1)
-    r = tool.school(name)
-    assert r["other_schools_with_this_in_a_longer_name"] == n.str.contains(name, regex=False).sum() - 1
-    assert cli.main(["school", name]) == 0 and "in a longer name" in capsys.readouterr().out.splitlines()[0]
-    assert "other_schools_with_this_in_a_longer_name" not in tool.school(str(r["urn"]))
+
+def church_schools():
+    """Every school with a church in its name, and the name as people say it, without those words."""
+    s = tables.schools()
+    d = s[s.name.str.contains(CHURCH)]
+    d = d.assign(typed=d.name.str.replace(CHURCH, " ", regex=True).str.split().str.join(" "))
+    return d[d.typed.str.len() > 8]
+
+
+def test_a_church_school_is_found_without_the_words_catholic_or_cofe():
+    from reception_places.names import level, level_council
+
+    d = church_schools()
+    assert len(d) > 5_500
+    n = tool._levelled()
+    name = {r.row: r.name for r in n}
+
+    def reached(i, typed, among, one=False):
+        """In the list, or counted beside the school that has exactly that name."""
+        found, more = tool._find(among, typed, one)
+        return i in found or (more > 0 and all(w in name[i] for w in level(typed).split()))
+
+    schools_of = {}
+    for r in n:
+        schools_of.setdefault(r.council, []).append(r)
+    for council, group in d.groupby("council"):
+        here = schools_of[level_council(council)]
+        assert not [(council, v) for i, v in group.typed.items() if not reached(i, v, here, True)]
+    assert not [v for i, v in d.typed.iloc[::60].items() if not reached(i, v, n)]
+
+
+def test_the_same_through_the_tool_itself(capsys):
+    for typed, council in (("St Joseph's Primary School", "Birmingham"), ("St Peter's Primary School", "Southwark"), ("St Mary's Primary School", "Camden")):
+        r = tool.school(typed, council)
+        rows = r.get("choose_one", [r])
+        assert all(v["council"] == council for v in rows) and any("Catholic" in v["school"] or "Church of England" in v["school"] or "CofE" in v["school"] for v in rows)
+    for typed in ("St Joseph's Primary School", "St Paul's Primary School"):
+        r = tool.school(typed)
+        assert r["school"] == typed and r["other_schools_with_all_these_words"] > 50
+        assert cli.main(["school", typed]) == 0
+        first = capsys.readouterr().out.splitlines()[0]
+        assert first.startswith(f"{r['other_schools_with_all_these_words']} other schools have all these words")
+        assert "other_schools_with_all_these_words" not in tool.school(str(r["urn"]))
+
+
+def test_words_of_the_name_and_the_council_together():
+    r = tool.school("St Joseph's Primary School Birmingham")
+    assert r["matches"] > 1 and all(v["council"] == "Birmingham" for v in r["choose_one"])
+    # one school has exactly the name and council typed, and one more there has all those words
+    r = tool.school("St Michael's Primary School East Sussex")
+    assert r["council"] == "East Sussex" and r["other_schools_with_all_these_words"] >= 1
+    assert {v["council"] for v in tool.school("City of York")["choose_one"]} == {"York"}
+    a = tool.school("SE1 6HR")
+    assert tool.school(f"{a['school'].split()[0]} se16hr")["urn"] == a["urn"]
+    # with a council given, its own name does not stand in for a word when a school there has them all in its name
+    r = tool.school("Southwark Park", "Southwark")
+    assert all("southwark" in v["school"].lower() and "park" in v["school"].lower() for v in r.get("choose_one", [r]))
+    with pytest.raises(tool.NotFound, match="Try fewer words"):
+        tool.school("St Joseph's Hogwarts", "Birmingham")
+    with pytest.raises(tool.NotFound, match="No school"):
+        tool.school("Council")
 
 
 def test_an_answer_gives_the_range_its_past_and_its_limits():
@@ -362,7 +415,8 @@ def test_the_spreadsheet_carries_its_warning_in_every_row(tmp_path, capsys):
     blank = d[d.likely_low_january_2029.isna()]
     assert blank.no_forecast_because.notna().all()
     assert cli.main(["council", "Southwark", "--csv", str(tmp_path / "missing" / "a.csv")]) == 1
-    assert "Could not write" in capsys.readouterr().err
+    said = capsys.readouterr().err
+    assert "Could not write" in said and "None" not in said and "directory" in said
 
 
 def test_command_line(capsys):

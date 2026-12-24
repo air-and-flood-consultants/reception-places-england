@@ -178,12 +178,12 @@ def test_the_page_can_reach_every_school():
     data = json.loads(PAGE[PAGE.index("const DATA=") + 11 : PAGE.index(";\nconst map=")].replace("<\\/", "</"))
     points, councils = data["points"], data["councils"]
     assert len(points) == len(tool._listed(tables.schools())) and all(len(q) == 13 for q in points)
-    from reception_places.names import COUNCIL, NAME, level
+    from reception_places.names import COUNCIL, NAME, ONLY_COUNCIL, level
 
     names = pd.Series([level(q[2]) for q in points])
     full = pd.Series([level(f"{q[2]} {councils[q[3]]}") for q in points])
     # the page levels names by the tool's own rules
-    assert f"const RULES={json.dumps(NAME)},AREA={json.dumps(COUNCIL)};" in PAGE
+    assert f"const RULES={json.dumps(NAME)},AREA={json.dumps(COUNCIL)},ONLY={json.dumps(ONLY_COUNCIL)};" in PAGE
     # typing the full name and council puts a school in the first group, and no such group is longer than the list
     assert full.value_counts().max() <= 40 and (names.isin(full).sum() == 0)
     # schools that share their name and council have different postcodes to choose by
