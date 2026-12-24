@@ -95,8 +95,13 @@ def main():
                "half": f"{m['gain_over_average_3_years']['mean3_half_births']['gain']:.0%}"}
     t, e, k = m["test_2023_to_2026"]["years_ahead_3"], m["england"], m["range"]
     pub = t[m["published"]]
-    names = {**SIMPLE, "line": "A weighted sum of all the readings", "trees": "Boosted trees (machine learning)"}
+    # short names, so that every bar also fits in one picture; the two weakest methods are in the words above the chart
+    names = {
+        "mean3_births": "Average, moved by births nearby", "last": SIMPLE["last"], "mean3": SIMPLE["mean3"], "half_half": "Half last year, half average",
+        "mean3_half_births": "Average, half the births change", "middle": "The middle of the range", "line": "A weighted sum of all readings", "trees": "Machine learning (trees)",
+    }
     order = sorted(names, key=lambda v: -t[v]["typical_error"])
+    assert min(t[v]["typical_error"] for v in ("trend", "last_births")) > max(t[v]["typical_error"] for v in names)
     gain = m["gain_over_average_3_years"]["middle"]["gain"]
     show = [(names[v] + (" (published)" if v == m["published"] else ""), t[v]["typical_error"], v != m["published"]) for v in order]
     region = s.groupby("region")
@@ -111,7 +116,7 @@ def main():
         lede=f"The likely number of children in reception at {e['schools_with_a_forecast']:,} state primary and all-through schools in England, up to January 2029, as a range. "
         "Each range is what became of 8 in 10 earlier schools like it. It does not know about new homes, changed places or closures, and it is no reason on its own to change a school."
         '</p><p class="lede" style="max-width:none;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center"><label>Find a school: <input id="find" type="search" placeholder="Name, council or full postcode" '
-        'style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;width:235px;max-width:100%"></label> '
+        'style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px;width:275px;max-width:100%"></label> '
         '<label>Go to a council: <select id="go" style="font:inherit;padding:6px;max-width:100%"><option value="">choose</option>'
         + "".join(f'<option value="{i}">{html.escape(c)}</option>' for i, c in enumerate(councils))
         + '</select></label> <label>Colour by: <select id="layer" style="font:inherit;padding:6px;max-width:100%"><option value="width">how wide the range is</option>'
@@ -128,7 +133,8 @@ def main():
         "<h2>How far out is each method, three years ahead?</h2><p class=\"lede\">Typical error in children for each school, January 2023 to 2026, using only what was known three years "
         f"before. Shorter is better. The blue bar is the one we publish: the school's average, moved as earlier schools like it moved. It is the middle of the range, and {gain:.1%} better than the plain average. "
         f"Machine learning was {m['gain_over_best_simple_3_years']['trees']['gain']:.1%} better again. We had set 10% as the least that would make it worth having. "
-        "The published method and the two that use half of something were added after the first results had been seen.</p>"
+        "The published method and the two that use half of something were added after the first results had been seen. "
+        f"Not drawn, because they did worse: the school's own three-year trend, {t['trend']['typical_error']:.1f} children out, and last year's intake moved by births nearby, {t['last_births']['typical_error']:.1f}.</p>"
         + bars(show, top=max(v for _, v, _ in show), fmt="{:.1f}")
         + "<h2>Did the range hold?</h2><p class=\"lede\">Share of schools whose real intake fell inside the range given three years before. It was built to hold 80%.</p>"
         + table(["January", "Inside", "Fewer came", "More came", "Width of the range, children"],
